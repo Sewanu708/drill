@@ -1,0 +1,2573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+<meta name="theme-color" content="#0a0a0a">
+<title>Drill</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="drill-percentages.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --border: #222222;
+    --accent: #e8ff47;
+    --accent2: #ff4747;
+    --text: #f0f0f0;
+    --muted: #555555;
+    --correct: #47ff8a;
+    --wrong: #ff4747;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-x: hidden;
+  }
+
+  /* grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app { position: relative; z-index: 1; width: 100%; max-width: 480px; }
+
+  /* HEADER */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--accent);
+  }
+  .mode-toggle {
+    display: flex;
+    gap: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px;
+  }
+  .mode-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background: transparent;
+    color: var(--muted);
+    transition: all 0.2s;
+    letter-spacing: 1px;
+  }
+  .mode-btn.active { background: var(--accent); color: #000; font-weight: 600; }
+
+  /* STATS BAR */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+  }
+  .stat-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .stat-val.red { color: var(--wrong); }
+  .stat-val.timer { color: var(--text); }
+  .stat-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+
+  /* PROGRESS */
+  .progress-track {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-bottom: 32px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.3s ease;
+  }
+
+  /* QUESTION CARD */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 48px 32px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 16px;
+    transition: border-color 0.15s;
+  }
+
+  @media (max-height: 700px) {
+    body { justify-content: flex-start; padding: 12px 16px; }
+    .header { margin-bottom: 12px; }
+    .stats { margin-bottom: 10px; }
+    .progress-track { margin-bottom: 12px; }
+    .card { padding: 20px 24px 20px; margin-bottom: 8px; }
+    .q-number { margin-bottom: 8px; }
+    .question { font-size: 56px; margin-bottom: 16px; }
+    .answer-input { font-size: 28px; padding: 8px; width: 120px; }
+    .submit-btn { font-size: 17px; padding: 10px 18px; }
+    .countdown-track { margin-bottom: 14px; }
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .card.active::before { transform: scaleX(1); }
+  .card.correct { border-color: var(--correct); }
+  .card.wrong { border-color: var(--wrong); }
+
+  .q-number {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  .question {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    line-height: 1;
+    letter-spacing: 4px;
+    color: var(--text);
+    margin-bottom: 36px;
+    transition: transform 0.15s;
+  }
+  .question.pop { transform: scale(1.04); }
+
+  /* INPUT */
+  .input-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+  }
+  .answer-input {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 36px;
+    font-weight: 600;
+    width: 140px;
+    text-align: center;
+    background: var(--bg);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    padding: 12px;
+    outline: none;
+    transition: border-color 0.15s;
+    -moz-appearance: textfield;
+  }
+  .answer-input::-webkit-outer-spin-button,
+  .answer-input::-webkit-inner-spin-button { -webkit-appearance: none; }
+  .answer-input:focus { border-color: var(--accent); }
+  .answer-input.correct { border-color: var(--correct); color: var(--correct); }
+  .answer-input.wrong { border-color: var(--wrong); color: var(--wrong); }
+
+  .submit-btn {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    padding: 14px 24px;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .submit-btn:hover { background: #fff; transform: translateY(-1px); }
+  .submit-btn:active { transform: translateY(0); }
+
+  /* FEEDBACK */
+  .feedback {
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-top: 16px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .feedback.show { opacity: 1; }
+  .feedback.correct { color: var(--correct); }
+  .feedback.wrong { color: var(--wrong); }
+
+  /* SETTINGS */
+  .settings {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .setting-chip {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.5px;
+  }
+  .setting-chip.on { border-color: var(--accent); color: var(--accent); }
+
+  /* RESULTS SCREEN */
+  .results {
+    display: none;
+    text-align: center;
+    padding: 20px 0;
+  }
+  .results.show { display: block; }
+  .results-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+  }
+  .score-big {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 100px;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .score-sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+  .misses-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+    text-align: left;
+  }
+  .misses-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .miss-item {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .miss-item:last-child { border-bottom: none; }
+  .miss-q { color: var(--text); }
+  .miss-yours { color: var(--wrong); }
+  .miss-correct { color: var(--correct); }
+
+  .restart-btn {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    padding: 16px 48px;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+    width: 100%;
+  }
+  .restart-btn:hover { background: #fff; }
+
+  /* START SCREEN */
+  .start-screen {
+    text-align: center;
+    padding: 20px 0;
+  }
+  .start-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+  }
+  .start-sub {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+  }
+
+  .range-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .range-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 14px 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .range-btn.selected { background: var(--accent); color: #000; border-color: var(--accent); }
+
+  .count-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .count-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+  .count-select {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 16px;
+    font-weight: 600;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    padding: 8px 16px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .start-btn {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 4px;
+    padding: 18px 48px;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+    width: 100%;
+  }
+  .start-btn:hover { background: #fff; transform: translateY(-2px); }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-align: left;
+    margin-bottom: 10px;
+    margin-top: 24px;
+  }
+
+  .countdown-track {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    margin: 0 0 28px 0;
+    overflow: hidden;
+  }
+  .countdown-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    width: 100%;
+    transition: background 0.3s;
+  }
+  .countdown-fill.urgent { background: var(--wrong); }
+
+  @keyframes countdown {
+    from { width: 100%; }
+    to { width: 0%; }
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+  .shake { animation: shake 0.35s ease; }
+
+  @keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+  }
+  .pop-anim { animation: pop 0.25s ease; }
+  .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.15}
+  .fr i{font-style:normal;padding:0 3px;border-bottom:1.5px solid currentColor}
+  .fr b{font-weight:400;padding:0 3px}
+  .fr.big{margin:0 4px}.fr.big i,.fr.big b{padding:0 8px}
+  .gmat-question sup{font-size:.7em}
+  .pace{font-family:'IBM Plex Mono',monospace;font-size:11px;text-align:center;margin:-14px 0 14px;letter-spacing:1px}
+
+  /* TOPIC SELECT SCREEN */
+  .topic-screen { display: none; }
+  .topic-screen.show { display: block; }
+  .topic-grid { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+  .topic-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .topic-card:hover { border-color: var(--accent); }
+  .topic-card.locked { opacity: 0.35; cursor: not-allowed; }
+  .topic-card.locked:hover { border-color: var(--border); }
+  .topic-name {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--text);
+    letter-spacing: 0.5px;
+  }
+  .topic-meta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .topic-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    letter-spacing: 1px;
+  }
+  .topic-badge.unlocked { background: var(--accent); color: #000; }
+  .topic-badge.locked-badge { background: var(--border); color: var(--muted); }
+
+  /* GMAT PRACTICE SETTINGS */
+  .gmat-settings { display: none; }
+  .gmat-settings.show { display: block; }
+
+  /* GMAT DRILL - TYPE ANSWER */
+  .gmat-question {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--text);
+    margin-bottom: 24px;
+    text-align: left;
+  }
+  .gmat-question strong { color: var(--accent); }
+
+  /* GMAT DRILL - MULTIPLE CHOICE */
+  .mc-options { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  .mc-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    padding: 14px 16px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s;
+    letter-spacing: 0.3px;
+  }
+  .mc-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .mc-btn.selected { border-color: var(--accent); background: rgba(232,255,71,0.08); color: var(--accent); }
+
+  /* RESULTS MISS with explanation */
+  .miss-explanation {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+
+  /* STATS SCREEN */
+  .stats-screen { display: none; }
+  .stats-screen.show { display: block; }
+  .stats-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .back-btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    letter-spacing: 1px;
+  }
+  .stats-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--accent);
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .stats-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .stats-card-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stats-card-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+  .weak-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .weak-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .weak-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+  }
+  .weak-item:last-child { border-bottom: none; }
+  .weak-pair { color: var(--text); }
+  .weak-bar-wrap { flex: 1; margin: 0 12px; height: 4px; background: var(--border); border-radius: 2px; }
+  .weak-bar { height: 100%; background: var(--wrong); border-radius: 2px; }
+  .weak-score { color: var(--wrong); font-size: 11px; }
+  .trend-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .trend-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .trend-dots {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 50px;
+  }
+  .trend-dot-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; flex: 1; }
+  .trend-bar { width: 100%; background: var(--accent); border-radius: 2px 2px 0 0; opacity: 0.8; }
+  .trend-label { font-family: 'IBM Plex Mono', monospace; font-size: 9px; color: var(--muted); }
+  .retry-btn {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 3px;
+    padding: 16px;
+    background: var(--wrong);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    width: 100%;
+    margin-bottom: 8px;
+    transition: opacity 0.15s;
+  }
+  .retry-btn:hover { opacity: 0.85; }
+  .retry-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .no-data {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+    padding: 40px 0;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="header">
+    <div class="logo">DRILL</div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="back-btn" onclick="showStats()" style="color:var(--accent);border-color:var(--accent)">STATS</button>
+      <div class="mode-toggle">
+        <button class="mode-btn active" onclick="setAppMode('tables')" id="btn-tables">TABLES</button>
+        <button class="mode-btn" onclick="setAppMode('gmat')" id="btn-gmat">GMAT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPIC SELECT SCREEN -->
+  <div class="topic-screen" id="topicScreen">
+    <div class="section-label" style="margin-top:0">PICK A TOPIC</div>
+    <div class="topic-grid">
+      <div class="topic-card" onclick="selectTopic('factors')">
+        <div>
+          <div class="topic-name">Factors & Primes</div>
+          <div class="topic-meta">Prime factorization · Factor count · Primes</div>
+        </div>
+        <span class="topic-badge unlocked">OPEN</span>
+      </div>
+      <div class="topic-card" onclick="selectTopic('divisibility')">
+        <div>
+          <div class="topic-name">Divisibility</div>
+          <div class="topic-meta">Rules for 2,3,4,5,6,7,8,9,11</div>
+        </div>
+        <span class="topic-badge unlocked">OPEN</span>
+      </div>
+      <div class="topic-card" onclick="selectTopic('longdivision')">
+        <div>
+          <div class="topic-name">Long Division</div>
+          <div class="topic-meta">3–5 digit ÷ 1–2 digit · Quotient & remainder</div>
+        </div>
+        <span class="topic-badge unlocked">OPEN</span>
+      </div>
+      <div class="topic-card" onclick="selectTopic('numops')">
+        <div>
+          <div class="topic-name">Number Operations</div>
+          <div class="topic-meta">Fractions · Decimals · Order of ops · Approximation</div>
+        </div>
+        <span class="topic-badge unlocked">OPEN</span>
+      </div>
+      <div class="topic-card" onclick="selectTopic('percentages')">
+        <div>
+          <div class="topic-name">Percentages</div>
+          <div class="topic-meta">Percent change · reverse percent · DS · traps</div>
+        </div>
+        <span class="topic-badge unlocked">OPEN</span>
+      </div>
+      <div class="topic-card locked">
+        <div>
+          <div class="topic-name">GCD & LCM</div>
+          <div class="topic-meta">Coming soon</div>
+        </div>
+        <span class="topic-badge locked-badge">LOCKED</span>
+      </div>
+      <div class="topic-card locked">
+        <div>
+          <div class="topic-name">Fractions</div>
+          <div class="topic-meta">Coming soon</div>
+        </div>
+        <span class="topic-badge locked-badge">LOCKED</span>
+      </div>
+      <div class="topic-card locked">
+        <div>
+          <div class="topic-name">Ratios & Proportions</div>
+          <div class="topic-meta">Coming soon</div>
+        </div>
+        <span class="topic-badge locked-badge">LOCKED</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GMAT SETTINGS SCREEN -->
+  <div class="gmat-settings" id="gmatSettings">
+    <div class="section-label" style="margin-top:0" id="gmatTopicLabel">FACTORS & PRIMES</div>
+    <div class="section-label">ANSWER MODE</div>
+    <div class="mode-toggle" style="width:100%;margin-bottom:16px">
+      <button class="mode-btn active" style="flex:1" onclick="setAnswerMode('type')" id="btn-type">TYPE ANSWER</button>
+      <button class="mode-btn" style="flex:1" onclick="setAnswerMode('mc')" id="btn-mc">MULTIPLE CHOICE</button>
+    </div>
+
+    <!-- Long division level selector — shown only for longdivision topic -->
+    <div id="ldLevelWrap" style="display:none">
+      <div class="section-label">LEVEL</div>
+      <div class="range-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:16px" id="ldLevelGrid">
+        <button class="range-btn selected" data-level="1" onclick="selectLdLevel(this)">L1<div style="font-size:9px;margin-top:2px">3÷1</div></button>
+        <button class="range-btn" data-level="2" onclick="selectLdLevel(this)">L2<div style="font-size:9px;margin-top:2px">4÷1</div></button>
+        <button class="range-btn" data-level="3" onclick="selectLdLevel(this)">L3<div style="font-size:9px;margin-top:2px">5÷1</div></button>
+        <button class="range-btn" data-level="4" onclick="selectLdLevel(this)">L4<div style="font-size:9px;margin-top:2px">3÷2</div></button>
+        <button class="range-btn" data-level="5" onclick="selectLdLevel(this)">L5<div style="font-size:9px;margin-top:2px">4÷2</div></button>
+        <button class="range-btn" data-level="6" onclick="selectLdLevel(this)">L6<div style="font-size:9px;margin-top:2px">Mixed</div></button>
+      </div>
+    </div>
+    <div id="noLevelWrap" style="display:none">
+      <div class="section-label">LEVEL</div>
+      <div class="range-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:8px" id="noLevelGrid">
+        <button class="range-btn selected" data-level="1" onclick="selectNoLevel(this)">L1</button>
+        <button class="range-btn" data-level="2" onclick="selectNoLevel(this)">L2</button>
+        <button class="range-btn" data-level="3" onclick="selectNoLevel(this)">L3</button>
+        <button class="range-btn" data-level="4" onclick="selectNoLevel(this)">L4</button>
+        <button class="range-btn" data-level="5" onclick="selectNoLevel(this)">L5</button>
+        <button class="range-btn" data-level="6" onclick="selectNoLevel(this)">L6</button>
+        <button class="range-btn" data-level="7" onclick="selectNoLevel(this)">MIX</button>
+      </div>
+      <div class="count-label" id="noLevelHint" style="text-align:center;margin-bottom:12px">L1 · frac add/sub</div>
+    </div>
+    <div class="section-label">NUMBER OF QUESTIONS</div>
+    <div class="count-row">
+      <select class="count-select" id="gmatCountSelect">
+        <option value="5">5</option>
+        <option value="10" selected>10</option>
+        <option value="20">20</option>
+        <option value="30">30</option>
+        <option value="50">50</option>
+      </select>
+      <span class="count-label">QUESTIONS</span>
+    </div>
+    <div class="section-label">TIMER</div>
+    <div class="mode-toggle" style="width:100%;margin-bottom:12px">
+      <button class="mode-btn active" style="flex:1" id="btn-per" onclick="setTimerMode('per')">PER QUESTION</button>
+      <button class="mode-btn" style="flex:1" id="btn-total" onclick="setTimerMode('total')">TOTAL TIME</button>
+    </div>
+    <div class="section-label" id="perQLabel">TIME PER QUESTION</div>
+    <div class="count-row" id="perQRow">
+      <select class="count-select" id="gmatTimeSelect">
+        <option value="0" selected>No limit</option>
+        <option value="30">30s</option>
+        <option value="60">60s</option>
+        <option value="90">90s</option>
+        <option value="120">120s</option>
+      </select>
+      <span class="count-label">PER QUESTION</span>
+    </div>
+    <div id="totalWrap" style="display:none">
+      <div class="section-label">TOTAL TIME (MINUTES) · FORWARD ONLY</div>
+      <div class="count-row">
+        <input type="number" class="count-select" id="totalMinutes" min="1" value="10" style="width:90px;text-align:center" oninput="minsEdited=true">
+        <span class="count-label" id="suggestTxt"></span>
+      </div>
+    </div>
+    <button class="start-btn" onclick="startGmatDrill()">START →</button>
+    <button class="back-btn" style="width:100%;margin-top:8px;text-align:center;padding:10px" onclick="backToTopics()">← TOPICS</button>
+  </div>
+
+  <!-- STATS SCREEN -->
+  <div class="stats-screen" id="statsScreen">
+    <div class="stats-header">
+      <button class="back-btn" onclick="hideStats()">← BACK</button>
+      <div class="stats-title">YOUR STATS</div>
+    </div>
+    <div id="statsContent"></div>
+  </div>
+
+  <!-- START SCREEN -->
+  <div class="start-screen" id="startScreen">
+    <div class="start-title">READY?</div>
+    <div class="start-sub">SELECT YOUR RANGE + COUNT</div>
+
+    <div class="section-label">TABLES TO INCLUDE</div>
+    <div class="range-grid" id="rangeGrid">
+      <button class="range-btn selected" data-val="2" onclick="toggleRange(this)">×2</button>
+      <button class="range-btn selected" data-val="3" onclick="toggleRange(this)">×3</button>
+      <button class="range-btn selected" data-val="4" onclick="toggleRange(this)">×4</button>
+      <button class="range-btn selected" data-val="5" onclick="toggleRange(this)">×5</button>
+      <button class="range-btn selected" data-val="6" onclick="toggleRange(this)">×6</button>
+      <button class="range-btn selected" data-val="7" onclick="toggleRange(this)">×7</button>
+      <button class="range-btn selected" data-val="8" onclick="toggleRange(this)">×8</button>
+      <button class="range-btn selected" data-val="9" onclick="toggleRange(this)">×9</button>
+      <button class="range-btn selected" data-val="10" onclick="toggleRange(this)">×10</button>
+      <button class="range-btn selected" data-val="11" onclick="toggleRange(this)">×11</button>
+      <button class="range-btn selected" data-val="12" onclick="toggleRange(this)">×12</button>
+    </div>
+
+    <div class="section-label">NUMBER OF QUESTIONS</div>
+    <div class="count-row">
+      <select class="count-select" id="countSelect">
+        <option value="10">10</option>
+        <option value="20">20</option>
+        <option value="30" selected>30</option>
+        <option value="50">50</option>
+        <option value="100">100</option>
+      </select>
+      <span class="count-label">QUESTIONS</span>
+    </div>
+
+    <div class="section-label">TIME PER QUESTION</div>
+    <div class="count-row">
+      <select class="count-select" id="timeSelect">
+        <option value="0">No limit</option>
+        <option value="3">3s</option>
+        <option value="4">4s</option>
+        <option value="5" selected>5s</option>
+        <option value="8">8s</option>
+        <option value="10">10s</option>
+        <option value="15">15s</option>
+      </select>
+      <span class="count-label">PER QUESTION</span>
+    </div>
+
+    <button class="start-btn" onclick="startDrill()">START →</button>
+  </div>
+
+  <!-- DRILL SCREEN -->
+  <div id="drillScreen" style="display:none">
+    <div class="stats" style="grid-template-columns:1fr">
+      <div class="stat">
+        <div class="stat-val timer" id="statTimer">0:00</div>
+        <div class="stat-label" id="statTimerLabel">TIME</div>
+      </div>
+    </div>
+
+    <div class="pace" id="paceInfo" style="display:none"></div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+
+    <div class="card active" id="questionCard">
+      <div class="q-number" id="qNumber">Q 1 / 30</div>
+      <div class="question" id="questionText">7 × 8</div>
+      <div id="gmatQuestionText" class="gmat-question" style="display:none"></div>
+      <div class="countdown-track" id="countdownTrack" style="display:none">
+        <div class="countdown-fill" id="countdownFill"></div>
+      </div>
+      <div class="input-row" id="typeInputRow">
+        <input type="number" class="answer-input" id="answerInput" placeholder="?" autofocus autocomplete="off">
+        <button class="submit-btn" onclick="appMode==='gmat'?submitGmatAnswer():submitAnswer()">GO</button>
+      </div>
+      <!-- Long division two-part input -->
+      <div id="ldInputRow" style="display:none">
+        <div style="display:flex;gap:8px;margin-bottom:8px">
+          <div style="flex:1;text-align:center">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:1px;margin-bottom:4px">QUOTIENT</div>
+            <input type="number" class="answer-input" id="ldQuotient" placeholder="?" autocomplete="off" style="width:100%">
+          </div>
+          <div style="flex:1;text-align:center">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:1px;margin-bottom:4px">REMAINDER</div>
+            <input type="number" class="answer-input" id="ldRemainder" placeholder="R?" autocomplete="off" style="width:100%">
+          </div>
+        </div>
+        <button class="submit-btn" style="width:100%" onclick="submitLdAnswer()">CONFIRM →</button>
+      </div>
+      <div id="noInputRow" style="display:none">
+        <input type="text" class="answer-input" id="noInput" placeholder="13/12 or 1 1/12" autocomplete="off" autocapitalize="off" style="width:100%;font-size:24px">
+        <div style="display:flex;gap:8px;margin:8px 0">
+          <button class="back-btn" style="flex:1;padding:10px" onpointerdown="event.preventDefault()" onclick="insNo('/')">/</button>
+          <button class="back-btn" style="flex:1;padding:10px" onpointerdown="event.preventDefault()" onclick="insNo(' ')">space</button>
+          <button class="back-btn" style="flex:1;padding:10px" onpointerdown="event.preventDefault()" onclick="insNo('-')">−</button>
+          <button class="back-btn" style="flex:1;padding:10px" onpointerdown="event.preventDefault()" onclick="insNo('.')">.</button>
+        </div>
+        <button class="submit-btn" style="width:100%" onclick="submitNo()">CONFIRM →</button>
+      </div>
+      <div class="mc-options" id="mcOptions" style="display:none"></div>
+      <div id="noPass" style="display:none;margin-top:8px"><button class="back-btn" style="width:100%;padding:10px" onclick="passQ()">PASS · can't come back →</button></div>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+  </div>
+
+  <!-- RESULTS SCREEN -->
+  <div class="results" id="resultsScreen">
+    <div class="results-title" id="resultsTitle">DONE</div>
+    <div class="score-big" id="scoreBig">—</div>
+    <div class="score-sub" id="scoreSub"></div>
+
+    <div id="skillBreakdown"></div>
+    <div class="misses-section" id="missesSection" style="display:none">
+      <div class="misses-title">MISSED — DRILL THESE</div>
+      <div id="missesList"></div>
+    </div>
+
+    <button class="retry-btn" id="retryBtn" onclick="startRetryDrill()">🎯 RETRY WEAK PAIRS →</button>
+    <button class="restart-btn" onclick="showStart()">AGAIN →</button>
+  </div>
+
+</div>
+
+<script>
+  let mode = 'practice';
+  let questions = [];
+  let current = 0;
+  let correct = 0;
+  let wrong = 0;
+  let misses = [];
+  let missedIndices = new Set();
+  let timerInterval = null;
+  let qTimerInterval = null;
+  let elapsed = 0;
+  let timeLimit = 5;
+  let selectedRanges = new Set([2,3,4,5,6,7,8,9,10,11,12]);
+
+  // ── APP MODE ─────────────────────────────────────────────
+  let appMode = 'tables'; // 'tables' | 'gmat'
+  let answerMode = 'type'; // 'type' | 'mc'
+  let currentTopic = null;
+  let gmatQuestions = [];
+  let selectedMcAnswer = null;
+
+  function setAppMode(m) {
+    appMode = m;
+    document.getElementById('statsScreen').classList.remove('show');
+    document.getElementById('resultsScreen').classList.remove('show');
+    document.getElementById('btn-tables').classList.toggle('active', m === 'tables');
+    document.getElementById('btn-gmat').classList.toggle('active', m === 'gmat');
+    if (m === 'tables') {
+      document.getElementById('startScreen').style.display = 'block';
+      document.getElementById('topicScreen').classList.remove('show');
+      document.getElementById('gmatSettings').classList.remove('show');
+    } else {
+      document.getElementById('startScreen').style.display = 'none';
+      document.getElementById('topicScreen').classList.add('show');
+      document.getElementById('gmatSettings').classList.remove('show');
+    }
+  }
+
+  function setAnswerMode(m) {
+    answerMode = m;
+    document.getElementById('btn-type').classList.toggle('active', m === 'type');
+    document.getElementById('btn-mc').classList.toggle('active', m === 'mc');
+  }
+
+  // ── LONG DIVISION ────────────────────────────────────────
+  let ldLevel = 1;
+  const LD_LEVELS = {
+    1: { dividendDigits: 3, divisorDigits: 1, label: '3÷1', target: 20 },
+    2: { dividendDigits: 4, divisorDigits: 1, label: '4÷1', target: 35 },
+    3: { dividendDigits: 5, divisorDigits: 1, label: '5÷1', target: 50 },
+    4: { dividendDigits: 3, divisorDigits: 2, label: '3÷2', target: 40 },
+    5: { dividendDigits: 4, divisorDigits: 2, label: '4÷2', target: 60 },
+    6: { dividendDigits: null, divisorDigits: null, label: 'Mixed', target: 90 }
+  };
+
+  function selectLdLevel(btn) {
+    document.querySelectorAll('#ldLevelGrid .range-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    ldLevel = parseInt(btn.dataset.level);
+  }
+
+  function genLdQuestion() {
+    let cfg = LD_LEVELS[ldLevel];
+    if (ldLevel === 6) {
+      const lvl = pick([1,2,3,4,5]);
+      cfg = LD_LEVELS[lvl];
+    }
+    const dMin = Math.pow(10, cfg.dividendDigits-1);
+    const dMax = Math.pow(10, cfg.dividendDigits) - 1;
+    const dividend = rand(dMin, dMax);
+    let divisor;
+    if (cfg.divisorDigits === 1) {
+      divisor = rand(2, 9);
+    } else {
+      divisor = rand(11, 99);
+      // avoid trivial cases
+      while (divisor % 10 === 0) divisor = rand(11, 99);
+    }
+    const quotient = Math.floor(dividend / divisor);
+    const remainder = dividend % divisor;
+    const level = cfg;
+    return {
+      q: `<span style="font-size:13px;color:var(--muted);font-family:'IBM Plex Mono',monospace">LEVEL ${ldLevel} · TARGET ${level.target}s</span><br><br>What is <strong>${dividend} ÷ ${divisor}</strong>?<br><span style="font-size:13px;color:var(--muted)">Enter quotient and remainder</span>`,
+      answer: { quotient, remainder },
+      explanation: `${dividend} ÷ ${divisor} = ${quotient} remainder ${remainder}<br>${divisor} × ${quotient} = ${divisor*quotient}, and ${dividend} - ${divisor*quotient} = ${remainder}`,
+      isLd: true
+    };
+  }
+
+  function submitLdAnswer() {
+    const q = parseInt(document.getElementById('ldQuotient').value);
+    const r = parseInt(document.getElementById('ldRemainder').value);
+    if (isNaN(q) || isNaN(r)) {
+      document.getElementById('ldQuotient').focus();
+      return;
+    }
+    if (qTimerInterval) clearInterval(qTimerInterval);
+    const curr = gmatQuestions[current];
+    const isCorrect = q === curr.answer.quotient && r === curr.answer.remainder;
+    logQ(isCorrect);
+    if (isCorrect) {
+      correct++;
+    } else {
+      wrong++;
+      missedIndices.add(current);
+      misses.push({
+        q: curr.q.replace(/<[^>]+>/g, '').trim(),
+        yours: `Q:${q} R:${r}`,
+        correct: `Q:${curr.answer.quotient} R:${curr.answer.remainder}`,
+        explanation: curr.explanation.replace(/<br>/g,' ')
+      });
+    }
+    current++;
+    if (current >= gmatQuestions.length) setTimeout(showGmatResults, 200);
+    else setTimeout(loadGmatQuestion, 200);
+  }
+
+  // ── LONG DIVISION ────────────────────────────────────────
+
+  function selectTopic(topic) {
+    currentTopic = topic;
+    document.getElementById('topicScreen').classList.remove('show');
+    document.getElementById('gmatSettings').classList.add('show');
+    const labels = { factors: 'FACTORS & PRIMES', divisibility: 'DIVISIBILITY', longdivision: 'LONG DIVISION', numops: 'NUMBER OPERATIONS' };
+    document.getElementById('gmatTopicLabel').textContent = labels[topic] || topic.toUpperCase();
+    // show level selector only for long division
+    document.getElementById('ldLevelWrap').style.display = topic === 'longdivision' ? 'block' : 'none';
+    // hide MC for long division — type only
+    document.getElementById('btn-mc').style.display = topic === 'longdivision' ? 'none' : 'inline-block';
+    if (topic === 'longdivision') setAnswerMode('type');
+    document.getElementById('noLevelWrap').style.display = topic === 'numops' ? 'block' : 'none';
+    updateSuggest();
+  }
+
+  function backToTopics() {
+    document.getElementById('gmatSettings').classList.remove('show');
+    document.getElementById('topicScreen').classList.add('show');
+  }
+
+  // ── QUESTION GENERATORS ──────────────────────────────────
+  const PRIMES = [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97];
+  const SUP = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+
+  function toSup(n) { return String(n).split('').map(c => SUP[c]||c).join(''); }
+  function rand(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function isPrime(n) { if (n < 2) return false; for (let i=2;i<=Math.sqrt(n);i++) if(n%i===0) return false; return true; }
+  function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+
+  function primeFactorize(n) {
+    const factors = {};
+    let d = 2;
+    while (n > 1) {
+      while (n % d === 0) { factors[d] = (factors[d]||0)+1; n /= d; }
+      d++;
+    }
+    return factors; // e.g. {2:3, 3:2}
+  }
+
+  function factorCount(factors) {
+    return Object.values(factors).reduce((p, e) => p * (e+1), 1);
+  }
+
+  function factorsToString(factors) {
+    return Object.entries(factors).map(([p,e]) => e===1 ? p : `${p}${toSup(e)}`).join(' × ');
+  }
+
+  function wrongOptions(correct, count=3) {
+    const correctNum = Number(correct);
+    const opts = new Set([correctNum]);
+    const deltas = [-6,-5,-4,-3,-2,-1,1,2,3,4,5,6,8,10,12];
+    let attempts = 0;
+    while (opts.size < count+1 && attempts < 200) {
+      const delta = pick(deltas);
+      const w = correctNum + delta;
+      if (w > 0) opts.add(w);
+      attempts++;
+    }
+    // fallback: just add sequential numbers if still not enough
+    let fallback = correctNum + 1;
+    while (opts.size < count+1) { opts.add(fallback++); }
+    return shuffle([...opts]).slice(0, count+1);
+  }
+
+  // Generator types
+  const generators = {
+    factors: [
+
+      // TYPE 1: How many factors does N have? (2-prime factorization)
+      () => {
+        const p1 = pick([2,3,2,2,3,5,2,3]);
+        const p2 = pick([3,5,7,5,7,3,5,7].filter(p=>p!==p1));
+        const e1 = rand(1,4), e2 = rand(1,3);
+        const n = Math.pow(p1,e1) * Math.pow(p2,e2);
+        if (n > 5000) return null;
+        const fc = (e1+1)*(e2+1);
+        const factors = {[p1]:e1,[p2]:e2};
+        return {
+          q: `How many factors does <strong>${n}</strong> have?`,
+          answer: fc,
+          explanation: `${n} = ${factorsToString(factors)} → (${e1}+1)(${e2}+1) = ${fc}`,
+          options: wrongOptions(fc, 5)
+        };
+      },
+
+      // TYPE 2: How many factors does N have? (3-prime factorization)
+      () => {
+        const primes = shuffle([2,3,5,7]).slice(0,3);
+        const exps = primes.map(() => rand(1,3));
+        const n = primes.reduce((acc,p,i) => acc * Math.pow(p,exps[i]), 1);
+        if (n > 10000) return null;
+        const fc = exps.reduce((p,e) => p*(e+1), 1);
+        const factors = Object.fromEntries(primes.map((p,i)=>[p,exps[i]]));
+        return {
+          q: `How many factors does <strong>${n}</strong> have?`,
+          answer: fc,
+          explanation: `${n} = ${factorsToString(factors)} → ${exps.map(e=>`(${e}+1)`).join('×')} = ${fc}`,
+          options: wrongOptions(fc, 5)
+        };
+      },
+
+      // TYPE 3: Abstract — n = p^a × q^b, how many factors?
+      () => {
+        const p1 = pick(PRIMES.slice(0,8));
+        let p2 = pick(PRIMES.slice(0,8));
+        while (p2===p1) p2 = pick(PRIMES.slice(0,8));
+        const e1 = rand(1,5), e2 = rand(1,4);
+        const fc = (e1+1)*(e2+1);
+        const s1 = e1===1?`${p1}`:`${p1}${toSup(e1)}`;
+        const s2 = e2===1?`${p2}`:`${p2}${toSup(e2)}`;
+        return {
+          q: `If <strong>n = ${s1} × ${s2}</strong>, how many factors does n have?`,
+          answer: fc,
+          explanation: `(${e1}+1)(${e2}+1) = ${e1+1} × ${e2+1} = ${fc}`,
+          options: wrongOptions(fc, 5)
+        };
+      },
+
+      // TYPE 4: Abstract — 3 primes
+      () => {
+        const ps = shuffle(PRIMES.slice(0,8)).slice(0,3);
+        const es = ps.map(() => rand(1,3));
+        const fc = es.reduce((p,e)=>p*(e+1),1);
+        const str = ps.map((p,i)=>es[i]===1?`${p}`:`${p}${toSup(es[i])}`).join(' × ');
+        return {
+          q: `If <strong>n = ${str}</strong>, how many factors does n have?`,
+          answer: fc,
+          explanation: `${es.map((e,i)=>`(${e}+1)`).join(' × ')} = ${es.map(e=>e+1).join(' × ')} = ${fc}`,
+          options: wrongOptions(fc, 5)
+        };
+      },
+
+      // TYPE 5: How many DISTINCT prime factors?
+      () => {
+        const ps = shuffle([2,3,5,7,11]).slice(0, rand(2,4));
+        const es = ps.map(() => rand(1,3));
+        const n = ps.reduce((acc,p,i)=>acc*Math.pow(p,es[i]),1);
+        if (n > 10000) return null;
+        const factors = Object.fromEntries(ps.map((p,i)=>[p,es[i]]));
+        return {
+          q: `How many <strong>distinct prime factors</strong> does <strong>${n}</strong> have?`,
+          answer: ps.length,
+          explanation: `${n} = ${factorsToString(factors)} — ${ps.length} distinct prime${ps.length>1?'s':''}: ${ps.join(', ')}`,
+          options: wrongOptions(ps.length, 4)
+        };
+      },
+
+      // TYPE 6: Is N prime? (MC only)
+      () => {
+        const usePrime = Math.random() > 0.4;
+        const n = usePrime
+          ? pick(PRIMES.filter(p => p > 10 && p < 100))
+          : (() => { let c; do { c = rand(15,99); } while (isPrime(c)); return c; })();
+        const factors = primeFactorize(n);
+        const exp = usePrime ? `${n} has no divisors other than 1 and itself`
+          : `${n} = ${factorsToString(factors)}`;
+        return {
+          q: `Is <strong>${n}</strong> a prime number?`,
+          answer: usePrime ? 'Yes' : 'No',
+          explanation: exp,
+          options: ['Yes', 'No'],
+          type: 'mc-only'
+        };
+      },
+
+      // TYPE 7: Which is NOT prime? (MC only)
+      () => {
+        const primeOpts = shuffle(PRIMES.filter(p=>p>10&&p<80)).slice(0,3);
+        let composite; do { composite = rand(15,80); } while (isPrime(composite));
+        const allOpts = shuffle([...primeOpts, composite]);
+        const factors = primeFactorize(composite);
+        return {
+          q: `Which of the following is <strong>NOT</strong> a prime number?`,
+          answer: String(composite),
+          explanation: `${composite} = ${factorsToString(factors)}`,
+          options: allOpts.map(String),
+          type: 'mc-only'
+        };
+      },
+
+      // TYPE 8: Which IS prime? (MC only)
+      () => {
+        const primeAns = pick(PRIMES.filter(p=>p>10&&p<80));
+        const composites = [];
+        while (composites.length < 3) {
+          const c = rand(15,80);
+          if (!isPrime(c) && !composites.includes(c) && c!==primeAns) composites.push(c);
+        }
+        const allOpts = shuffle([primeAns, ...composites]);
+        return {
+          q: `Which of the following <strong>IS</strong> a prime number?`,
+          answer: String(primeAns),
+          explanation: `${primeAns} has no factors other than 1 and itself`,
+          options: allOpts.map(String),
+          type: 'mc-only'
+        };
+      },
+
+      // TYPE 9: p^a — how many factors?
+      () => {
+        const p = pick(PRIMES.slice(0,6));
+        const e = rand(2,6);
+        const fc = e+1;
+        const n = Math.pow(p,e);
+        return {
+          q: `How many factors does <strong>${p}${toSup(e)}</strong> have?`,
+          answer: fc,
+          explanation: `${p}${toSup(e)} → (${e}+1) = ${fc} factors`,
+          options: wrongOptions(fc, 4)
+        };
+      },
+
+      // TYPE 10: Largest prime factor
+      () => {
+        const ps = shuffle([2,3,5,7,11,13]).slice(0,rand(2,3));
+        const es = ps.map(()=>rand(1,2));
+        const n = ps.reduce((a,p,i)=>a*Math.pow(p,es[i]),1);
+        if (n>5000) return null;
+        const largest = Math.max(...ps);
+        const factors = Object.fromEntries(ps.map((p,i)=>[p,es[i]]));
+        const wrongPs = shuffle(PRIMES.filter(p=>!ps.includes(p)&&p<50)).slice(0,3);
+        const allOpts = shuffle([largest, ...wrongPs]).slice(0,4);
+        return {
+          q: `What is the <strong>largest prime factor</strong> of <strong>${n}</strong>?`,
+          answer: largest,
+          explanation: `${n} = ${factorsToString(factors)}. Largest prime factor is ${largest}.`,
+          options: allOpts
+        };
+      },
+
+      // TYPE 11: How many EVEN factors?
+      () => {
+        const e2 = rand(1,3);
+        const p2 = pick([3,5,7]);
+        const e2b = rand(1,2);
+        const n = Math.pow(2,e2) * Math.pow(p2,e2b);
+        if (n>1000) return null;
+        // even factors: 2^1..2^e2 choices × (e2b+1) choices
+        const evenFc = e2 * (e2b+1);
+        const factors = {2:e2,[p2]:e2b};
+        return {
+          q: `How many <strong>even</strong> factors does <strong>${n}</strong> have?`,
+          answer: evenFc,
+          explanation: `${n} = ${factorsToString(factors)}. Even factors need at least one 2: ${e2} choices for 2 × ${e2b+1} choices for ${p2} = ${evenFc}`,
+          options: wrongOptions(evenFc, 4)
+        };
+      },
+
+      // TYPE 12: How many ODD factors?
+      () => {
+        const e2 = rand(1,3);
+        const p2 = pick([3,5,7]);
+        const e2b = rand(1,3);
+        const n = Math.pow(2,e2) * Math.pow(p2,e2b);
+        if (n>2000) return null;
+        const oddFc = e2b+1; // odd factors ignore the 2s completely
+        const factors = {2:e2,[p2]:e2b};
+        return {
+          q: `How many <strong>odd</strong> factors does <strong>${n}</strong> have?`,
+          answer: oddFc,
+          explanation: `${n} = ${factorsToString(factors)}. Odd factors can't include 2: only ${p2}${toSup(e2b)} contributes → (${e2b}+1) = ${oddFc}`,
+          options: wrongOptions(oddFc, 4)
+        };
+      },
+
+      // TYPE 13: Factor count from exponents given directly
+      () => {
+        const numPrimes = rand(2,3);
+        const exps = Array.from({length:numPrimes},()=>rand(1,4));
+        const fc = exps.reduce((p,e)=>p*(e+1),1);
+        const expStr = exps.map((e,i)=>`a${toSup(i+1)} = ${e}`).join(', ');
+        const formula = exps.map(e=>`(${e}+1)`).join(' × ');
+        return {
+          q: `A number n has prime factorization with <strong>${numPrimes} prime factors</strong> and exponents <strong>${exps.join(', ')}</strong>. How many total factors does n have?`,
+          answer: fc,
+          explanation: `${formula} = ${fc}`,
+          options: wrongOptions(fc, 5)
+        };
+      },
+
+      // TYPE 14: Smallest prime greater than N
+      () => {
+        const base = pick([10,15,20,25,30,40,50,60,70,80,90]);
+        const next = PRIMES.find(p=>p>base);
+        const wrongNums = [base+1,base+2,base+3,base+4].filter(n=>!isPrime(n)).slice(0,3);
+        return {
+          q: `What is the <strong>smallest prime</strong> greater than <strong>${base}</strong>?`,
+          answer: next,
+          explanation: `${PRIMES.filter(p=>p>base&&p<next+5).map(p=>`${p}${isPrime(p)?'✓':'✗'}`).slice(0,4).join(', ')}`,
+          options: wrongOptions(next, 4)
+        };
+      },
+
+      // TYPE 15: Perfect square check
+      () => {
+        const useSquare = Math.random() > 0.4;
+        let n;
+        if (useSquare) {
+          const base = rand(2,15);
+          n = base * base;
+        } else {
+          do { n = rand(10,200); } while (Number.isInteger(Math.sqrt(n)));
+        }
+        const factors = primeFactorize(n);
+        const isSquare = Object.values(factors).every(e=>e%2===0);
+        return {
+          q: `Is <strong>${n}</strong> a perfect square?`,
+          answer: isSquare ? 'Yes' : 'No',
+          explanation: `${n} = ${factorsToString(factors)}. ${isSquare ? 'All exponents are even → perfect square.' : 'Not all exponents are even → not a perfect square.'}`,
+          options: ['Yes', 'No'],
+          type: 'mc-only'
+        };
+      },
+    ]
+  };
+
+  // ── DIVISIBILITY HELPERS ─────────────────────────────────
+  function randDigits(digits) {
+    const min = Math.pow(10, digits-1);
+    const max = Math.pow(10, digits) - 1;
+    return rand(min, max);
+  }
+
+  function makeDiv(divisor, shouldDivide) {
+    // generate a number that does/doesn't divide by divisor
+    let n, attempts = 0;
+    const digits = pick([3,4,4,4,5]);
+    do {
+      n = randDigits(digits);
+      attempts++;
+      if (attempts > 500) break;
+    } while ((n % divisor === 0) === !shouldDivide);
+    return n;
+  }
+
+  function altDigitSum(n) {
+    const d = String(n).split('').reverse().map(Number);
+    return d.reduce((sum, dig, i) => sum + (i%2===0 ? dig : -dig), 0);
+  }
+
+  function div11Explanation(n) {
+    const d = String(n).split('').reverse().map(Number);
+    const terms = d.map((dig,i) => (i%2===0?'+':'-')+dig).reverse().join(' ');
+    const sum = altDigitSum(n);
+    return `Alternating sum (R→L): ${terms} = ${sum} → ${Math.abs(sum)%11===0?'divisible':'not divisible'} by 11`;
+  }
+
+  function div3or9Explanation(n, d) {
+    const s = String(n).split('').map(Number).reduce((a,b)=>a+b,0);
+    return `Digit sum: ${String(n).split('').join('+')} = ${s} → ${s%d===0?'':'not '}divisible by ${d}`;
+  }
+
+  function div4Explanation(n) {
+    const last2 = n % 100;
+    return `Last 2 digits: ${last2} ÷ 4 = ${last2/4} → ${last2%4===0?'':'not '}divisible by 4`;
+  }
+
+  function div8Explanation(n) {
+    const last3 = n % 1000;
+    return `Last 3 digits: ${last3} ÷ 8 = ${(last3/8).toFixed(1)} → ${last3%8===0?'':'not '}divisible by 8`;
+  }
+
+  function makeYesNoQuestion(n, divisor) {
+    const isDivisible = n % divisor === 0;
+    let explanation;
+    if (divisor===2) explanation = `Last digit is ${n%10} → ${n%2===0?'even, divisible':'odd, not divisible'} by 2`;
+    else if (divisor===3) explanation = div3or9Explanation(n,3);
+    else if (divisor===4) explanation = div4Explanation(n);
+    else if (divisor===5) explanation = `Last digit is ${n%10} → ${n%5===0?'':'not '}divisible by 5`;
+    else if (divisor===6) {
+      const even = n%2===0;
+      const s = String(n).split('').map(Number).reduce((a,b)=>a+b,0);
+      explanation = `÷2: last digit ${n%10} (${even?'even':'odd'}) · ÷3: digit sum ${s} (${s%3===0?'':'not '}÷3) → ${isDivisible?'both pass':'fails at least one'}`;
+    }
+    else if (divisor===7) explanation = `${n} ÷ 7 = ${(n/7).toFixed(2)} → ${isDivisible?'':'not '}divisible`;
+    else if (divisor===8) explanation = div8Explanation(n);
+    else if (divisor===9) explanation = div3or9Explanation(n,9);
+    else if (divisor===11) explanation = div11Explanation(n);
+    return {
+      q: `Is <strong>${n}</strong> divisible by <strong>${divisor}</strong>?`,
+      answer: isDivisible ? 'Yes' : 'No',
+      explanation,
+      options: ['Yes', 'No'],
+      type: 'mc-only'
+    };
+  }
+
+  // weighted divisor pool — heavier on 9 and 11 since those are your weak spots
+  const DIVISOR_POOL = [2,2,3,3,4,5,6,7,8,9,9,9,11,11,11];
+
+  generators.divisibility = [
+    // TYPE 1: Yes/No divisibility — targeted divisor
+    () => {
+      const divisor = pick(DIVISOR_POOL);
+      const shouldDivide = Math.random() > 0.45;
+      const n = makeDiv(divisor, shouldDivide);
+      return makeYesNoQuestion(n, divisor);
+    },
+
+    // TYPE 2: Which divisor applies?
+    () => {
+      const n = randDigits(4);
+      const validDivisors = [2,3,4,5,6,7,8,9,11].filter(d => n%d===0);
+      const invalidDivisors = [2,3,4,5,6,7,8,9,11].filter(d => n%d!==0);
+      if (validDivisors.length===0 || invalidDivisors.length<3) return null;
+      const correct = pick(validDivisors);
+      const wrongs = shuffle(invalidDivisors).slice(0,3);
+      return {
+        q: `Which of the following divides <strong>${n}</strong> evenly?`,
+        answer: String(correct),
+        explanation: `${n} ÷ ${correct} = ${n/correct} exactly`,
+        options: shuffle([correct,...wrongs]).map(String),
+        type: 'mc-only'
+      };
+    },
+
+    // TYPE 3: Which does NOT divide?
+    () => {
+      const n = randDigits(4);
+      const validDivisors = [2,3,4,5,6,8,9,11].filter(d => n%d===0);
+      const invalidDivisors = [2,3,4,5,6,8,9,11].filter(d => n%d!==0);
+      if (invalidDivisors.length===0 || validDivisors.length<3) return null;
+      const correct = pick(invalidDivisors);
+      const wrongs = shuffle(validDivisors).slice(0,3);
+      return {
+        q: `Which of the following does <strong>NOT</strong> divide <strong>${n}</strong> evenly?`,
+        answer: String(correct),
+        explanation: `${n} ÷ ${correct} = ${(n/correct).toFixed(2)} — not a whole number`,
+        options: shuffle([correct,...wrongs]).map(String),
+        type: 'mc-only'
+      };
+    },
+
+    // TYPE 4: Digit sum check — fill in blank
+    () => {
+      const useNine = Math.random() > 0.4;
+      const d = useNine ? 9 : 3;
+      const shouldDivide = Math.random() > 0.4;
+      const n = makeDiv(d, shouldDivide);
+      const s = String(n).split('').map(Number).reduce((a,b)=>a+b,0);
+      return {
+        q: `The digit sum of <strong>${n}</strong> is <strong>${s}</strong>. Is ${n} divisible by <strong>${d}</strong>?`,
+        answer: s%d===0 ? 'Yes' : 'No',
+        explanation: `${s} ÷ ${d} = ${s/d} → ${s%d===0?'whole number, yes':'not a whole number, no'}`,
+        options: ['Yes','No'],
+        type: 'mc-only'
+      };
+    },
+
+    // TYPE 5: Last digits check
+    () => {
+      const useEight = Math.random() > 0.5;
+      const d = useEight ? 8 : 4;
+      const shouldDivide = Math.random() > 0.4;
+      const n = makeDiv(d, shouldDivide);
+      const tail = useEight ? n%1000 : n%100;
+      return {
+        q: useEight
+          ? `The last 3 digits of <strong>${n}</strong> are <strong>${tail}</strong>. Is ${n} divisible by <strong>8</strong>?`
+          : `The last 2 digits of <strong>${n}</strong> are <strong>${String(n).slice(-2)}</strong>. Is ${n} divisible by <strong>4</strong>?`,
+        answer: tail%d===0 ? 'Yes' : 'No',
+        explanation: useEight ? div8Explanation(n) : div4Explanation(n),
+        options: ['Yes','No'],
+        type: 'mc-only'
+      };
+    },
+
+    // TYPE 6: Alternating sum — 11 focus
+    () => {
+      const shouldDivide = Math.random() > 0.4;
+      const n = makeDiv(11, shouldDivide);
+      const s = altDigitSum(n);
+      return {
+        q: `Using the alternating digit sum rule, is <strong>${n}</strong> divisible by <strong>11</strong>?`,
+        answer: Math.abs(s)%11===0 ? 'Yes' : 'No',
+        explanation: div11Explanation(n),
+        options: ['Yes','No'],
+        type: 'mc-only'
+      };
+    },
+
+    // TYPE 7: Multi-divisor — divisible by both?
+    () => {
+      const pairs = [[2,3],[3,4],[2,9],[3,9],[4,9],[2,11],[3,11]];
+      const [d1,d2] = pick(pairs);
+      const shouldDivide = Math.random() > 0.4;
+      let n;
+      if (shouldDivide) {
+        // build number divisible by both
+        const lcm = d1*d2/gcd(d1,d2);
+        const base = rand(100,999) * lcm;
+        n = base;
+      } else {
+        n = makeDiv(d1*d2, false);
+      }
+      const isDivisible = n%d1===0 && n%d2===0;
+      return {
+        q: `Is <strong>${n}</strong> divisible by both <strong>${d1}</strong> and <strong>${d2}</strong>?`,
+        answer: isDivisible ? 'Yes' : 'No',
+        explanation: `÷${d1}: ${n%d1===0?'✓':'✗'} · ÷${d2}: ${n%d2===0?'✓':'✗'} → ${isDivisible?'both pass':'at least one fails'}`,
+        options: ['Yes','No'],
+        type: 'mc-only'
+      };
+    },
+    // TYPE 8: What is N ÷ D? (exact division, type answer)
+    () => {
+      const divisor = pick([2,3,4,5,6,7,8,9,11]);
+      const quotient = rand(10, 999);
+      const n = divisor * quotient;
+      return {
+        q: `What is <strong>${n} ÷ ${divisor}</strong>?`,
+        answer: quotient,
+        explanation: `${n} ÷ ${divisor} = ${quotient}`,
+        options: wrongOptions(quotient, 3)
+      };
+    },
+
+    // TYPE 9: What is the remainder?
+    () => {
+      const divisor = pick([3,4,6,7,8,9,11]);
+      const n = makeDiv(divisor, false);
+      const remainder = n % divisor;
+      const quotient = Math.floor(n / divisor);
+      return {
+        q: `What is the <strong>remainder</strong> when <strong>${n}</strong> is divided by <strong>${divisor}</strong>?`,
+        answer: remainder,
+        explanation: `${n} = ${divisor} × ${quotient} + ${remainder}`,
+        options: wrongOptions(remainder, 3)
+      };
+    },
+
+    // TYPE 10: Missing digit to make divisible
+    () => {
+      const d = pick([3,9,11]);
+      const n = randDigits(4);
+      const nStr = String(n);
+      const pos = rand(0, nStr.length-1);
+      // find digit that makes it divisible
+      let correctDigit = -1;
+      for (let dig = 0; dig <= 9; dig++) {
+        const candidate = parseInt(nStr.slice(0,pos) + dig + nStr.slice(pos+1));
+        if (candidate % d === 0) { correctDigit = dig; break; }
+      }
+      if (correctDigit === -1) return null;
+      const masked = nStr.slice(0,pos) + '?' + nStr.slice(pos+1);
+      return {
+        q: `Replace <strong>?</strong> in <strong>${masked}</strong> to make it divisible by <strong>${d}</strong>. What is the missing digit?`,
+        answer: correctDigit,
+        explanation: d===3||d===9 ? `Digit sum must be divisible by ${d}. Try each digit 0-9 until the sum works.` : `Use the alternating digit sum rule for 11.`,
+        options: wrongOptions(correctDigit, 3)
+      };
+    },
+
+    // TYPE 11: How many times does D divide N?
+    () => {
+      const d = pick([2,3,5,7]);
+      const times = rand(2,5);
+      const extra = pick(PRIMES.filter(p=>p!==d&&p<20));
+      const n = Math.pow(d,times) * extra;
+      return {
+        q: `How many times does <strong>${d}</strong> divide into <strong>${n}</strong> before leaving a non-integer?`,
+        answer: times,
+        explanation: `${n} = ${d}^${times} × ${extra}. After dividing by ${d} exactly ${times} times you get ${extra}, which is not divisible by ${d}.`,
+        options: wrongOptions(times, 3)
+      };
+    },
+  ];
+
+  function gcd(a,b) { return b===0?a:gcd(b,a%b); }
+
+  function getGmatQuestions(topic, count) {
+    const gens = generators[topic];
+    if (!gens) return [];
+    const result = [];
+    let attempts = 0;
+    while (result.length < count && attempts < count * 10) {
+      attempts++;
+      const gen = pick(gens);
+      const q = gen();
+      if (q) result.push(q);
+    }
+    return result;
+  }
+
+  // ── NUMBER OPERATIONS ────────────────────────────────────
+  // <<PURE>>
+  const NO_SKILL=['','frac add/sub','frac ×÷','decimals','convert/compare','order of ops','complex/approx'];
+  const G2=(a,b)=>b?G2(b,a%b):Math.abs(a);
+  const R=(n,d=1)=>{if(d<0){n=-n;d=-d}const g=G2(n,d)||1;return{n:n/g,d:d/g}};
+  const add=(a,b)=>R(a.n*b.d+b.n*a.d,a.d*b.d),sub=(a,b)=>R(a.n*b.d-b.n*a.d,a.d*b.d),mul=(a,b)=>R(a.n*b.n,a.d*b.d),dvd=(a,b)=>R(a.n*b.d,a.d*b.n);
+  const val=r=>r.n/r.d,eqR=(a,b)=>a.n===b.n&&a.d===b.d,pw=(r,k)=>R(Math.pow(r.n,k),Math.pow(r.d,k));
+  const dec=s=>{const p=s.split('.'),f=p[1]||'',neg=p[0].startsWith('-');return R((neg?-1:1)*parseInt((p[0].replace('-','')||'0')+f,10),Math.pow(10,f.length))};
+  const nu=d=>rand(1,Math.max(1,d-1)),lcmA=a=>a.reduce((x,y)=>x*y/G2(x,y)),dstr=(x,p)=>String(parseFloat((x/Math.pow(10,p)).toFixed(p)));
+  const fh=(n,d)=>`<span class="fr"><i>${n}</i><b>${d}</b></span>`;
+  const X=t=>t.replace(/\{([^|}]*)\|([^}]*)\}/g,(m,a,b)=>`<span class="fr big"><i>${X(a)}</i><b>${X(b)}</b></span>`)
+    .replace(/(?:(\d+) )?(\d+)\/(\d+)/g,(m,w,a,b)=>(w?w+'&thinsp;':'')+fh(a,b)).replace(/\^(\d+)/g,'<sup>$1</sup>').replace(/\*/g,'×').replace(/ - /g,' − ');
+  const T=t=>t.replace(/\{([^|}]*)\|([^}]*)\}/g,'($1)/($2)');
+  const term=r=>{let d=r.d;while(d%2===0)d/=2;while(d%5===0)d/=5;return d===1};
+  const decStr=r=>{let k=0,p=1;while(p%r.d&&k<10){p*=10;k++}if(p%r.d)return val(r).toFixed(4);let t=String(Math.abs(r.n)*(p/r.d)).padStart(k+1,'0');if(k)t=t.slice(0,-k)+'.'+t.slice(-k);return(r.n<0?'-':'')+t};
+  const rt=r=>r.d===1?`${r.n}`:`${r.n}/${r.d}`;
+  const mixT=r=>Math.abs(r.n)>r.d&&r.d>1?`${r.n<0?'-':''}${Math.floor(Math.abs(r.n)/r.d)} ${Math.abs(r.n)%r.d}/${r.d}`:null;
+  const plain=(r,f)=>f==='dec'?decStr(r):(mixT(r)?`${mixT(r)} (${rt(r)})`:rt(r));
+  const html=(r,f)=>f==='dec'?decStr(r):(r.d===1?`${r.n}`:X(mixT(r)||rt(r)));
+  const mk=(sk,t,ans,f,traps,ex,o={})=>({isNo:1,skill:NO_SKILL[sk]||sk,q:X(t),qt:T(t),ans,fmt:f,traps:traps.filter(x=>x&&ans&&!eqR(x[0],ans)),answer:o.answer||plain(ans,f),explanation:ex,mcOnly:!!o.mc,opts:o.opts});
+  const NO_GEN={
+   1:[()=>{const ds=shuffle([2,3,4,5,6,8,12]).slice(0,3).sort((a,b)=>a-b),ns=ds.map(nu),L=lcmA(ds),sm=ns.map((n,i)=>R(n,ds[i])).reduce(add),sn=ns.reduce((a,b)=>a+b);
+      return mk(1,ns.map((n,i)=>`${n}/${ds[i]}`).join(' + '),sm,'f',[[R(sn,ds.reduce((a,b)=>a+b)),'added tops and bottoms separately'],[R(sn,L),'added the tops without converting to the LCD']],`LCD = ${L}: ${ns.map((n,i)=>`${n*L/ds[i]}/${L}`).join(' + ')} = ${rt(sm)}`)},
+    ()=>{const[b,d,f]=shuffle([2,3,4,6,8,12,16]).slice(0,3),a=nu(b),c=nu(d),e=nu(f),w=rand(1,3),A=R(a,b),C=R(c,d),E=add(R(w,1),R(e,f)),sm=add(sub(A,C),E);
+      return mk(1,`${a}/${b} - ${c}/${d} + ${w} ${e}/${f}`,sm,'f',[[add(sub(A,C),R(e,f)),'dropped the whole number of the mixed number'],[sub(sub(A,C),E),'subtracted the mixed number instead of adding']],`LCD of ${b}, ${d}, ${f} = ${lcmA([b,d,f])}. Total = ${rt(sm)}`)}],
+   2:[()=>{const k=rand(6,48),m=pick([2,3,4,5,8]);return mk(2,`${k} ÷ 1/${m}`,R(k*m),'f',[[R(k,m),`divided by ${m} instead of multiplying (÷ a fraction = × its flip)`]],`${k} ÷ 1/${m} = ${k} × ${m} = ${k*m}`)},
+    ()=>{const b=pick([2,3,4,6,12]),d=pick([2,3,4,6,12]),m=rand(2,9),A=R(nu(b),b),C=R(nu(d),d),a=A.n*(b/A.d),c=C.n*(d/C.d),sm=mul(R(m),add(A,C));
+      return mk(2,`${m}(${a}/${b} + ${c}/${d})`,sm,'f',[[add(mul(R(m),A),C),'multiplied only the first term'],[add(R(m),add(A,C)),'added '+m+' instead of multiplying']],`${m} × (${rt(add(A,C))}) = ${rt(sm)}`)},
+    ()=>{const a=nu(5)||1,b=pick([5,6,7,9]),c=nu(7),d=pick([8,9,10]),A=R(a,b),C=R(c,d);return mk(2,`${a}/${b} ÷ ${c}/${d}`,dvd(A,C),'f',[[mul(A,C),'multiplied straight across (forgot to flip)'],[mul(R(b,a),C),'flipped the wrong fraction']],`${a}/${b} × ${d}/${c} = ${rt(dvd(A,C))}`)}],
+   3:[()=>{const ts=Array.from({length:rand(3,4)},()=>dstr(rand(1,999),pick([2,3]))),sm=ts.map(dec).reduce(add);return mk(3,ts.join(' + '),sm,'dec',[[R(sm.n,sm.d*10),'decimal points not lined up (÷10)'],[R(sm.n*10,sm.d),'decimal points not lined up (×10)']],`Line up the points and add: ${decStr(sm)}`)},
+    ()=>{const A=dstr(rand(11,299),2),B=pick(['0.2','0.02','0.002','0.03','0.003','0.4','0.05','0.6']),r=mul(dec(A),dec(B));return mk(3,`${A} * ${B}`,r,'dec',[[R(r.n*10,r.d),'one decimal place too few'],[R(r.n,r.d*10),'one decimal place too many']],`Places: ${(A.split('.')[1]||'').length}+${(B.split('.')[1]||'').length} = ${(A.split('.')[1]||'').length+(B.split('.')[1]||'').length} in the product → ${decStr(r)}`)},
+    ()=>{const sa=`0.0${rand(2,9)}`,sb=`0.000${rand(2,9)}`,sc=`0.00${pick([2,4,5])}`,r=dvd(mul(dec(sa),dec(sb)),dec(sc));return mk(3,`(${sa})(${sb}) ÷ ${sc}`,r,'dec',[[R(r.n*10,r.d),'decimal point one place right'],[R(r.n,r.d*10),'decimal point one place left']],`Multiply the digits, count places (2+4), then divide by ${sc} → ${decStr(r)}`)},
+    ()=>{const w=rand(2,9),[n,d]=pick([[1,4],[3,4],[1,2],[1,5],[2,5],[3,5]]),x=rand(1,Math.floor(100*n/d)-1),dc=`${w}.${String(x).padStart(2,'0')}`,r=sub(add(R(w),R(n,d)),dec(dc));
+      return mk(3,`${w} ${n}/${d} - ${dc}`,r,'dec',[[sub(add(R(w),R(parseInt(''+n+d),100)),dec(dc)),`converted ${n}/${d} as 0.${n}${d}`]],`${n}/${d} = ${decStr(R(n,d))}, so ${w}.${decStr(R(n,d)).slice(2)} − ${dc} = ${decStr(r)}`)}],
+   4:[()=>{const d=pick([2,4,5,8,16,20,25]),n=nu(d),a=R(n,d);return mk(4,`Write ${n}/${d} as a decimal`,a,'dec',[[R(n*10,d),'decimal point one place off']],`${n} ÷ ${d} = ${decStr(a)}`)},
+    ()=>{const fs=[];while(fs.length<4){const d=pick([4,6,8,9,12,16,24]),n=nu(d),r=R(n,d);if(!fs.some(x=>eqR(x.r,r)))fs.push({r,t:`${n}/${d}`})}const so=[...fs].sort((a,b)=>val(a.r)-val(b.r)),df=sub(so[3].r,so[0].r);
+      return mk(4,`What is the positive difference between the largest and smallest of: ${fs.map(x=>x.t).join(', ')}`,df,'f',[[sub(so[3].r,so[2].r),'used the two largest instead of largest and smallest']],`Largest ${so[3].t}, smallest ${so[0].t} → difference ${rt(df)}`)},
+    ()=>{const fs=[];while(fs.length<3){const d=pick([3,4,5,6,8,10,12,16,26]),n=nu(d),r=R(n,d);if(!fs.some(x=>eqR(x.r,r)))fs.push({r,t:`${n}/${d}`})}
+      const ix=[0,1,2].sort((a,b)=>val(fs[a].r)-val(fs[b].r)),pm=shuffle([[0,1,2],[0,2,1],[1,0,2],[1,2,0],[2,0,1],[2,1,0]].filter(x=>x.join()!==ix.join())).slice(0,4),
+      txt=p=>p.map(i=>fs[i].t).join(', ');
+      return mk(4,`Which of the following lists these fractions in ascending order? ${fs.map(x=>x.t).join(', ')}`,null,'f',[],`Decimals: ${fs.map(x=>x.t+'='+val(x.r).toFixed(3)).join(', ')} → ${txt(ix)}`,{mc:1,answer:txt(ix),opts:[{h:X(txt(ix)),p:txt(ix),ok:1}].concat(pm.map(p=>({h:X(txt(p)),p:txt(p),ok:0,why:p.join()===[...ix].reverse().join()?'listed in descending order':'two fractions out of place'})))})},
+    ()=>{const t=pick([0.4,0.6,0.25,0.75,0.3]);for(let i=0;i<40;i++){const fs=[];while(fs.length<5){const d=rand(2,12),r=R(nu(d),d);if(!fs.some(x=>eqR(x,r)))fs.push(r)}const ds=fs.map(r=>Math.abs(val(r)-t)),m=Math.min(...ds);if(ds.filter(x=>x<m+0.02).length>1)continue;const ci=ds.indexOf(m);
+      return mk(4,`Which of the following fractions is closest in value to the decimal ${t}?`,fs[ci],'f',[],`Distances from ${t}: ${fs.map((r,j)=>rt(r)+'→'+ds[j].toFixed(3)).join(', ')}`,{mc:1,opts:fs.map((r,j)=>({h:X(rt(r)),p:rt(r),ok:j===ci,why:'not the nearest, compare each to '+t}))})}}],
+   5:[()=>{const a=rand(2,9),b=rand(2,6),d=pick([2,3,4,5]),e=rand(2,9),f=rand(1,5),g=f+pick([1,2]),q=R(1,d),sq=pw(q,2),dv=dvd(R(e),R(f-g)),bq=add(R(a),mul(R(b),sq));
+      return mk(5,`${a} + ${b}*(1/${d})^2 - ${e} ÷ (${f} - ${g})`,sub(bq,dv),'f',[[sub(add(R(a),mul(R(b),q)),dv),'ignored the exponent'],[add(bq,dv),'sign slip on the last term (negative ÷ → minus a negative)']],`(1/${d})² = 1/${d*d}; ${f}−${g} = ${f-g}; so ${a} + ${rt(mul(R(b),sq))} − (${rt(dv)}) = ${rt(sub(bq,dv))}`)},
+    ()=>{const m1=pick([2,3]),m2=pick([2,3]),r1=R(rand(1,3),pick([2,3,4])),r2=R(rand(1,3),pick([5,6,8])),ds=`${r1.n*m1}/${r1.d*m1} - ${r2.n*m2}/${r2.d*m2}`,df=sub(r1,r2);if(eqR(r1,r2))return null;
+      return mk(5,`(${ds})^2`,pw(df,2),'f',[[df,'forgot to square'],[sub(pw(r1,2),pw(r2,2)),'squared each fraction first instead of subtracting first']],`Reduce first: ${rt(r1)} − ${rt(r2)} = ${rt(df)}, squared = ${rt(pw(df,2))}`)},
+    ()=>{const k=rand(2,5),a=dstr(rand(105,195),2),b=pick(['0.2','0.3','0.4','0.5','0.6','0.7','0.8']),n=pick([2,3,4,5]),m=n*rand(1,4),B=dec(b),A=dec(a),c=R(m,n),r=add(mul(R(k),sub(A,pw(B,2))),c);
+      return mk(5,`${k}(${a} - (${b})^2) + ${m} * 1/${n}`,r,'dec',[[add(mul(R(k),sub(A,B)),c),'forgot to square '+b],[add(sub(mul(R(k),A),pw(B,2)),c),`${k} multiplied only the first term`]],`(${b})² = ${decStr(pw(B,2))}; ${k} × (${a} − ${decStr(pw(B,2))}) + ${rt(c)} = ${decStr(r)}`)}],
+   6:[()=>{const side=()=>{const[x,y]=shuffle([2,3,4,6,9]).slice(0,2),a=nu(x),b=nu(y),w=rand(1,4);return{t:`${a}/${x} + ${b}/${y} + ${w}`,v:add(add(R(a,x),R(b,y)),R(w)),f:add(R(a,x),R(b,y))}},N=side(),D=side(),r=dvd(N.v,D.v);
+      return mk(6,`{${N.t}|${D.t}}`,r,'f',[[dvd(D.v,N.v),'put the fractions upside down'],[dvd(N.f,D.f),'dropped the whole numbers']],`Top = ${rt(N.v)}, bottom = ${rt(D.v)} → ${rt(N.v)} ÷ ${rt(D.v)} = ${rt(r)}`)},
+    ()=>{const k=pick([20,40,60,100,160,200]);return mk(6,`{1|1 - 1/${k}}`,R(k,k-1),'f',[[R(k-1,k),'forgot to flip the bottom fraction'],[R(1,k-1),'inverted wrongly']],`1 − 1/${k} = ${k-1}/${k}; 1 ÷ (${k-1}/${k}) = ${k}/${k-1}`)},
+    ()=>{for(let i=0;i<60;i++){const t=pick([0.2,2,20]),A=rand(40,99)+rand(0,999)/1000,B=rand(5,9)+rand(0,999)/1000,D=rand(4,9)+rand(0,999)/1000,C=A*B/(D*t)*(1+(Math.random()-.5)*.08);if(C<2||C>999)continue;
+      const r1=x=>{const m=Math.pow(10,Math.floor(Math.log10(x)));return Math.round(x/m)*m},sa=A.toFixed(3),sb=B.toFixed(3),sc=C.toFixed(3),sd=D.toFixed(3);
+      return mk(6,`{${sa} * ${sb}|${sc} * ${sd}} is approximately equal to which of the following?`,null,'f',[],`Round: ${r1(A)} × ${r1(B)} ÷ (${r1(C)} × ${r1(D)}) ≈ ${(r1(A)*r1(B)/(r1(C)*r1(D))).toFixed(2)} → nearest option is ${t}`,{mc:1,answer:String(t),opts:[0.02,0.2,2,20,200].map(o=>({h:String(o),p:String(o),ok:o===t?1:0,why:'off by a power of 10, estimate with rounded numbers'}))})}}]
+  };
+  function genNo(){const L=noLevel===7?rand(1,6):noLevel;for(let i=0;i<40;i++){const q=pick(NO_GEN[L])();if(q)return q}return NO_GEN[1][0]()}
+  // realistic denominators: multiples (3,21 · 5,25), little-in-common (3,7 · 4,9), friendly sets, unreduced numerators
+  const DEN_F=[2,3,4,5,6,8,9,10,12,15,16,20,25];
+  const pairD=()=>{const t=rand(1,10);if(t<=4){const d=pick([3,4,5,6,7]);return[d,d*pick([2,3,4,5])]}
+    if(t<=7)return pick([[3,7],[4,9],[5,7],[2,9],[3,8],[5,6],[7,9],[4,15],[6,25]]);return shuffle(DEN_F.filter(x=>x<=16)).slice(0,2)};
+  const numFor=(d,unr)=>{const c=[];for(let n=1;n<d;n++)if(!unr||G2(n,d)>1)c.push(n);return c.length?pick(c):nu(d)};
+  const pick3=(pool,cap)=>{let ds;do{ds=shuffle(pool).slice(0,3).sort((a,b)=>a-b)}while(lcmA(ds)>cap);return ds};
+  NO_GEN[1]=[
+   ()=>{const ds=pick3([2,3,4,5,6,8,9,10,12],72),ns=ds.map(nu),L=lcmA(ds),sm=ns.map((n,i)=>R(n,ds[i])).reduce(add),sn=ns.reduce((a,b)=>a+b);
+     return mk(1,ns.map((n,i)=>`${n}/${ds[i]}`).join(' + '),sm,'f',[[R(sn,ds.reduce((a,b)=>a+b)),'added tops and bottoms separately'],[R(sn,L),'added the tops without converting to the LCD']],`LCD = ${L}: ${ns.map((n,i)=>`${n*L/ds[i]}/${L}`).join(' + ')} = ${rt(sm)}`)},
+   ()=>{const[b,d]=pairD(),unr=Math.random()<.45;let t1={a:numFor(b,unr),b},t2={a:numFor(d,unr),b:d};const isSub=Math.random()<.4;
+     if(isSub&&val(R(t1.a,t1.b))<val(R(t2.a,t2.b)))[t1,t2]=[t2,t1];const A=R(t1.a,t1.b),C=R(t2.a,t2.b);if(isSub&&eqR(A,C))return null;
+     const r=isSub?sub(A,C):add(A,C),L=lcmA([A.d,C.d]),w=isSub?'subtracted':'added',o=isSub?-1:1;
+     return mk(1,`${t1.a}/${t1.b} ${isSub?'-':'+'} ${t2.a}/${t2.b}`,r,'f',[[R(t1.a+o*t2.a,t1.b+o*t2.b),`${w} tops and bottoms separately`],[R(t1.a+o*t2.a,L),`${w} the tops without converting to the LCD`]],
+       `${A.d!==t1.b||C.d!==t2.b?`Reduce first: ${t1.a}/${t1.b} = ${rt(A)}, ${t2.a}/${t2.b} = ${rt(C)}. `:''}LCD of ${A.d} and ${C.d} = ${L} → ${rt(r)}`)},
+   ()=>{let b,d,f;do{[b,d,f]=shuffle([2,3,4,5,6,8,10,12,16]).slice(0,3)}while(lcmA([b,d,f])>80);const a=nu(b),c=nu(d),e=nu(f),w=rand(1,3),A=R(a,b),C=R(c,d),E=add(R(w),R(e,f)),sm=add(sub(A,C),E);
+     return mk(1,`${a}/${b} - ${c}/${d} + ${w} ${e}/${f}`,sm,'f',[[add(sub(A,C),R(e,f)),'dropped the whole number of the mixed number'],[sub(sub(A,C),E),'subtracted the mixed number instead of adding']],`LCD of ${b}, ${d}, ${f} = ${lcmA([b,d,f])}. Total = ${rt(sm)}`)}];
+  NO_GEN[2].push(
+   ()=>{const k=pick([12,16,18,24,30,36]),x=rand(2,9)*pick([3,4,6]),y=rand(2,9)*pick([3,4,6]),sm=R(x+y,k);return mk(2,`1/${k}(${x} + ${y})`,sm,'f',[[add(R(x,k),R(y)),`divided only the first term by ${k}`]],`(${x}+${y}) ÷ ${k} = ${x+y}/${k} = ${rt(sm)}`)},
+   ()=>{const[b,d]=pick([[16,9],[12,25],[15,8],[21,10],[14,15],[18,35]]),a=numFor(b,true),c=numFor(d,true),A=R(a,b),C=R(c,d),r=mul(A,C);
+     return mk(2,`${a}/${b} * ${c}/${d}`,r,'f',[[R(a*c,b+d),'multiplied tops and added bottoms'],[add(A,C),'added instead of multiplying']],`Reduce first: ${rt(A)} × ${rt(C)} = ${rt(r)}`)});
+  // more templates so sets don't repeat one structure
+  NO_GEN[3].push(
+   ()=>{const q=rand(2,60),dd=pick(['0.5','0.05','0.2','0.25','0.04','0.12','0.015','0.008']),r=mul(R(q),dec(dd));return mk(3,`${decStr(r)} ÷ ${dd}`,R(q),'dec',[[R(q*10),'decimal point one place off'],[R(q,10),'decimal point one place off']],`Move the point in both numbers until the divisor is whole: ${decStr(r)} ÷ ${dd} = ${q}`)},
+   ()=>{const w=rand(2,40),x=dstr(rand(11,999),3),r=sub(R(w),dec(x));return mk(3,`${w} - ${x}`,r,'dec',[[add(R(w),dec(x)),'added instead of subtracting'],[R(r.n*10,r.d),'borrowed wrongly across the decimal point']],`Write ${w} as ${w}.${'0'.repeat((x.split('.')[1]||'').length)} and subtract: ${decStr(r)}`)},
+   ()=>{const[n,d]=pick([[3,8],[1,8],[5,8],[7,8],[3,4],[1,5],[3,5],[7,20],[9,20],[1,16]]),b=dstr(rand(1,95),2),r=add(R(n,d),dec(b)),f=Math.random()<.5;return mk(3,f?`${n}/${d} + ${b}`:`${b} + ${n}/${d}`,r,'dec',[[add(R(parseInt(''+n+d),100),dec(b)),`converted ${n}/${d} as 0.${n}${d}`]],`${n}/${d} = ${decStr(R(n,d))}, so ${decStr(R(n,d))} + ${b} = ${decStr(r)}`)},
+   ()=>{const b=pick(['0.2','0.3','0.4','0.5','0.6','0.7','0.12','0.15','1.1','1.2','2.5']),k=pick([2,3]),B=dec(b),r=pw(B,k);return mk(3,`(${b})^${k}`,r,'dec',[[R(B.n*k,B.d),`multiplied by ${k} instead of using the power`],[R(r.n*10,r.d),'decimal point one place off']],`${Array(k).fill(b).join(' × ')} = ${decStr(r)}`)},
+   ()=>{const a=dstr(rand(11,99),2),b=dstr(rand(2,9),1),c=pick([2,4,5,10]),m=mul(dec(a),dec(b)),r=dvd(m,R(c));return mk(3,`${a} * ${b} ÷ ${c}`,r,'dec',[[R(r.n*10,r.d),'decimal point one place off'],[R(r.n,r.d*10),'decimal point one place off']],`${a} × ${b} = ${decStr(m)}; ÷ ${c} = ${decStr(r)}`)});
+  NO_GEN[5].push(
+   ()=>{const a=rand(40,90),b=rand(2,5),c=rand(3,5),d=rand(1,2),e=pick([2,3,4]),dv=sub(R(c),R(d)),r=sub(R(a),dvd(mul(R(b),pw(dv,2)),R(e)));return mk(5,`${a} - ${b} * (${c} - ${d})^2 ÷ ${e}`,r,'f',[[dvd(mul(sub(R(a),R(b)),pw(dv,2)),R(e)),'subtracted before multiplying (order of operations)'],[sub(R(a),dvd(mul(R(b),dv),R(e))),'ignored the exponent']],`(${c}−${d})² = ${dv.n**2}; ${b}×${dv.n**2} ÷ ${e} = ${rt(dvd(mul(R(b),pw(dv,2)),R(e)))}; ${a} − that = ${rt(r)}`)},
+   ()=>{const b=pick([3,4,5,6,8]),a=nu(b),d=pick([2,3,4,6,10]),c=nu(d),A=R(a,b),C=R(c,d),r=add(pw(A,2),C);return mk(5,`(${a}/${b})^2 + ${c}/${d}`,r,'f',[[add(R(a*a,b),C),'squared only the top'],[add(A,C),'forgot to square']],`(${a}/${b})² = ${rt(pw(A,2))}; plus ${rt(C)} = ${rt(r)}`)});
+  NO_GEN[6].push(
+   ()=>{const a=rand(2,5),b=a+rand(1,4),A=R(1,a),B=R(1,b),r=dvd(add(A,B),sub(A,B));return mk(6,`{1/${a} + 1/${b}|1/${a} - 1/${b}}`,r,'f',[[dvd(sub(A,B),add(A,B)),'put the fractions upside down'],[R(2,b-a),'treated top and bottom separately']],`Top = ${rt(add(A,B))}, bottom = ${rt(sub(A,B))} → ${rt(r)}`)},
+   ()=>{const a=nu(pick([4,5,8,9])+0)||1,b=pick([4,5,8,9]),k=rand(2,9),A=R(nu(b),b),r=dvd(A,R(k));return mk(6,`{${A.n}/${A.d}|${k}}`,r,'f',[[mul(A,R(k)),'multiplied by '+k+' instead of dividing']],`${rt(A)} ÷ ${k} = ${rt(r)}`)});
+  function genNoSet(n){const out=[],seen=new Set(),all=(noLevel===7?[1,2,3,4,5,6]:[noLevel]).flatMap(L=>NO_GEN[L].map((g,i)=>[L,i]));let bag=[],last='',guard=0;
+    while(out.length<n&&guard++<n*50){if(!bag.length){bag=shuffle(all);if(bag.length>1&&bag[0].join()===last)bag.push(bag.shift())}
+      const[L,i]=bag.shift();last=[L,i].join();let q=null;for(let k=0;k<30&&!q;k++){const c=NO_GEN[L][i]();if(c&&!seen.has(c.qt))q=c}if(q){seen.add(q.qt);out.push(q)}}
+    while(out.length<n)out.push(genNo());return out}
+  function noOptions(q){
+    if(q.opts)return shuffle(q.opts.map(o=>({...o})));
+    const a=q.ans,L=[{r:a,ok:1}],seen=[a],ad=(r,why)=>{if(L.length<5&&r&&isFinite(r.n)&&isFinite(r.d)&&r.d&&!seen.some(x=>eqR(x,r))){seen.push(r);L.push({r,ok:0,why})}};
+    q.traps.forEach(t=>ad(t[0],t[1]));
+    const fl=q.fmt==='dec'?[R(a.n*10,a.d),R(a.n,a.d*10),add(a,dec('0.1')),sub(a,dec('0.1')),R(a.n*100,a.d)]:[R(a.n+1,a.d),R(a.n-1,a.d),R(a.n,a.d+1),add(a,R(1)),R(a.n+a.d,a.d*2),R(a.n+2,a.d),R(a.n,a.d>1?a.d-1:2)];
+    shuffle(fl).forEach(r=>ad(r));
+    for(let i=1;L.length<5&&i<20;i++){ad(add(a,R(i)));ad(sub(a,R(i)))}
+    return shuffle(L).map(o=>({...o,h:html(o.r,q.fmt),p:plain(o.r,q.fmt)}));
+  }
+  function parseIn(t){t=t.trim().replace(/\s+/g,' ');let m;
+    if(m=t.match(/^(-?)(\d+) (\d+)\/(\d+)$/))return+m[4]?R((m[1]?-1:1)*(+m[2]*+m[4]+ +m[3]),+m[4]):null;
+    if(m=t.match(/^(-?\d+)\/(\d+)$/))return+m[2]?R(+m[1],+m[2]):null;
+    if(/^-?\d*\.?\d+$/.test(t))return dec(t);return null}
+  function okTyped(t,str,q){if(eqR(t,q.ans))return true;const m=str.match(/\.(\d+)$/);return!!(m&&m[1].length>=3&&!term(q.ans)&&Math.abs(val(q.ans)-parseFloat(str))<Math.pow(10,-m[1].length))}
+  // <</PURE>>
+
+  let noLevel=1,noPick=null,locked=false,timerMode='per',totalLimit=0,startTs=0,qStartTs=0,qLog=[],minsEdited=false,timedOut=false;
+  const NO_TARGET=[0,45,40,50,45,60,75,60],mcUse=q=>q.mcOnly||answerMode==='mc',fmtT=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+  function selectNoLevel(btn){document.querySelectorAll('#noLevelGrid .range-btn').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');noLevel=+btn.dataset.level;document.getElementById('noLevelHint').textContent=noLevel===7?'MIX · all six skills':`L${noLevel} · ${NO_SKILL[noLevel]}`}
+  function setTimerMode(m){timerMode=m;document.getElementById('btn-per').classList.toggle('active',m==='per');document.getElementById('btn-total').classList.toggle('active',m==='total');['perQLabel','perQRow'].forEach(i=>document.getElementById(i).style.display=m==='per'?'':'none');document.getElementById('totalWrap').style.display=m==='total'?'block':'none';updateSuggest()}
+  function updateSuggest(){const n=+document.getElementById('gmatCountSelect').value,per=currentTopic==='numops'?NO_TARGET[noLevel]:currentTopic==='longdivision'?LD_LEVELS[ldLevel].target:currentTopic==='divisibility'?30:45,mins=Math.max(1,Math.ceil(n*per/60));
+    if(!minsEdited)document.getElementById('totalMinutes').value=mins;document.getElementById('suggestTxt').textContent=`Suggested ${mins} min · GMAT pace ${n*2} min`}
+  ['click','change'].forEach(ev=>document.getElementById('gmatSettings').addEventListener(ev,()=>setTimeout(updateSuggest,0)));
+  const insNo=c=>{const i=document.getElementById('noInput');i.value+=c;i.focus()};
+  const pickNo=(b,i)=>{document.querySelectorAll('#mcOptions .mc-btn').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');noPick=i};
+  function loadNoQuestion(q){
+    ['typeInputRow','ldInputRow','mcOptions'].forEach(i=>document.getElementById(i).style.display='none');
+    document.getElementById('gmatQuestionText').innerHTML=q.q;noPick=null;
+    if(mcUse(q)){q.optList=noOptions(q);const bx=document.getElementById('mcOptions');bx.style.display='flex';
+      bx.innerHTML=q.optList.map((o,i)=>`<button class="mc-btn" onclick="pickNo(this,${i})">${'ABCDE'[i]}. ${o.h||o.p}</button>`).join('')+`<button class="submit-btn" style="margin-top:8px;width:100%" onclick="submitNo()">CONFIRM →</button>`}
+    else{document.getElementById('noInputRow').style.display='block';const i=document.getElementById('noInput');i.value='';i.focus()}
+  }
+  function nudge(sel,txt,back){const b=document.querySelector(sel);if(b){b.textContent=txt;setTimeout(()=>b.textContent=back,1000)}}
+  function submitNo(){
+    const q=gmatQuestions[current];if(locked)return;let ok=false,yours,why='';
+    if(mcUse(q)){if(noPick===null){nudge('#mcOptions .submit-btn','PICK AN OPTION','CONFIRM →');return}const o=q.optList[noPick];ok=!!o.ok;yours=o.p;why=o.why||''}
+    else{const str=document.getElementById('noInput').value.trim();if(!str)return;const t=parseIn(str);if(t===null){nudge('#noInputRow .submit-btn','USE 3/4 · 1 3/4 · 0.75','CONFIRM →');return}
+      yours=str;ok=okTyped(t,str,q);if(!ok){const tr=q.traps.find(x=>eqR(x[0],t));why=tr?tr[1]:''}}
+    locked=true;logQ(ok);
+    if(ok)correct++;else{wrong++;missedIndices.add(current);misses.push({q:q.q,qt:q.qt,yours,correct:q.answer,explanation:(why?`<b>Likely slip:</b> ${why}<br>`:'')+q.explanation})}
+    advance();
+  }
+  function passQ(){if(locked)return;locked=true;const q=gmatQuestions[current];logQ(false);wrong++;missedIndices.add(current);
+    misses.push(q.isNo?{q:q.q,qt:q.qt,yours:'passed',correct:q.answer,explanation:q.explanation}:{q:q.q.replace(/<[^>]+>/g,'').trim(),yours:'passed',correct:q.isLd?`Q:${q.answer.quotient} R:${q.answer.remainder}`:q.answer,explanation:(q.explanation||'').replace(/<br>/g,' ')});advance()}
+  function advance(){current++;if(current>=gmatQuestions.length)showGmatResults();else loadGmatQuestion()}
+  function logQ(ok){const q=gmatQuestions[current];qLog.push({s:q.skill||currentTopic,ok,t:(Date.now()-qStartTs)/1000})}
+  function skillAgg(){const a={};qLog.forEach(x=>{const k=a[x.s]||(a[x.s]={n:0,c:0,t:0});k.n++;k.c+=x.ok?1:0;k.t+=x.t});Object.values(a).forEach(k=>k.t=Math.round(k.t));return a}
+  function startGmatClock(){totalLimit=timerMode==='total'?Math.max(1,parseFloat(document.getElementById('totalMinutes').value)||1)*60:0;startTs=Date.now();qLog=[];elapsed=0;timedOut=false;
+    document.getElementById('statTimerLabel').textContent=totalLimit?'TIME LEFT':'TIME';if(timerInterval)clearInterval(timerInterval);gTick();timerInterval=setInterval(gTick,500)}
+  function gTick(){elapsed=Math.floor((Date.now()-startTs)/1000);const t=document.getElementById('statTimer');
+    if(!totalLimit){t.textContent=fmtT(elapsed);return}
+    const left=Math.max(0,totalLimit-elapsed);t.textContent=fmtT(left);t.style.color=left<=60?'var(--wrong)':'';
+    const n=gmatQuestions.length,ah=Math.round(current/n*totalLimit-elapsed),rem=n-current,p=document.getElementById('paceInfo');
+    p.style.display='block';p.style.color=ah>=0?'var(--correct)':'var(--wrong)';p.textContent=`${rem?Math.round(left/rem):0}s/Q LEFT · ${ah>=0?'ON PACE +':'BEHIND -'}${fmtT(Math.abs(ah))}`;
+    if(left<=0){timedOut=true;showGmatResults()}}
+  function resetGmatUi(){['noInputRow','noPass','paceInfo'].forEach(i=>document.getElementById(i).style.display='none');document.getElementById('statTimerLabel').textContent='TIME';document.getElementById('statTimer').style.color=''}
+  function renderGmatExtras(){
+    const ag=Object.entries(skillAgg());document.getElementById('skillBreakdown').innerHTML=ag.length?`<div class="misses-section"><div class="misses-title">SKILL · SCORE · AVG TIME</div>${ag.map(([k,v])=>`<div class="miss-item"><span class="miss-q">${k}</span><span>${v.c}/${v.n}</span><span style="color:var(--muted)">${(v.t/v.n).toFixed(1)}s</span></div>`).join('')}</div>`:'';
+    const un=timedOut?gmatQuestions.slice(current):[];
+    if(un.length){document.getElementById('missesSection').style.display='block';document.getElementById('missesList').innerHTML+=`<div class="misses-title" style="margin-top:14px">NOT REACHED (${un.length})</div>`+un.map(q=>`<div class="miss-item" style="flex-direction:column;align-items:flex-start;gap:4px"><span class="miss-q" style="font-size:12px">${q.isLd?q.q:q.q}</span><span class="miss-correct">Answer: ${q.isLd?`Q:${q.answer.quotient} R:${q.answer.remainder}`:q.answer}</span></div>`).join('')}
+    document.getElementById('scoreSub').textContent+=` · ${Math.min(current,gmatQuestions.length)}/${gmatQuestions.length} ANSWERED${timedOut?' · TIME UP':''}`;
+    resetGmatUi()}
+  document.getElementById('noInput').addEventListener('keydown',e=>{if(e.key==='Enter')submitNo()});
+
+  // ── GMAT DRILL ───────────────────────────────────────────
+  function startGmatDrill() {
+    const count = parseInt(document.getElementById('gmatCountSelect').value);
+    timeLimit = timerMode === 'per' ? parseInt(document.getElementById('gmatTimeSelect').value) : 0;
+    if (currentTopic === 'numops') {
+      gmatQuestions = genNoSet(count);
+    } else if (currentTopic === 'longdivision') {
+      gmatQuestions = Array.from({length: count}, () => genLdQuestion());
+    } else {
+      gmatQuestions = getGmatQuestions(currentTopic, count);
+    }
+    current = 0; correct = 0; wrong = 0; misses = []; missedIndices = new Set();
+    elapsed = 0;
+
+    document.getElementById('gmatSettings').classList.remove('show');
+    document.getElementById('topicScreen').classList.remove('show');
+    document.getElementById('resultsScreen').classList.remove('show');
+    document.getElementById('drillScreen').style.display = 'block';
+    document.getElementById('countdownTrack').style.display = timeLimit > 0 ? 'block' : 'none';
+
+    startGmatClock();
+    loadGmatQuestion();
+  }
+
+  function loadGmatQuestion() {
+    const q = gmatQuestions[current];
+    document.getElementById('qNumber').textContent = `Q ${current+1} / ${gmatQuestions.length}`;
+    document.getElementById('progressFill').style.width = (current / gmatQuestions.length * 100) + '%';
+
+    // hide table question, show gmat question
+    document.getElementById('questionText').style.display = 'none';
+    document.getElementById('gmatQuestionText').style.display = 'block';
+    document.getElementById('gmatQuestionText').innerHTML = q.q;
+    document.getElementById('noInputRow').style.display = 'none';
+    document.getElementById('noPass').style.display = timerMode === 'total' ? 'block' : 'none';
+    locked = false; qStartTs = Date.now();
+    if (q.isNo) { loadNoQuestion(q); return; }
+
+    const isMcOnly = q.type === 'mc-only';
+    const useMc = (answerMode === 'mc' || isMcOnly) && !q.isLd;
+
+    if (q.isLd) {
+      document.getElementById('typeInputRow').style.display = 'none';
+      document.getElementById('mcOptions').style.display = 'none';
+      document.getElementById('ldInputRow').style.display = 'block';
+      document.getElementById('ldQuotient').value = '';
+      document.getElementById('ldRemainder').value = '';
+      document.getElementById('ldQuotient').focus();
+    } else if (useMc) {
+      document.getElementById('typeInputRow').style.display = 'none';
+      document.getElementById('mcOptions').style.display = 'flex';
+      selectedMcAnswer = null;
+      const opts = [...q.options].sort(() => Math.random() - 0.5);
+      document.getElementById('mcOptions').innerHTML = opts.map((o, i) =>
+        `<button class="mc-btn" onclick="selectMc(this, '${o}')">${['A','B','C','D','E'][i]}. ${o}</button>`
+      ).join('') + `<button class="submit-btn" style="margin-top:8px;width:100%" onclick="submitGmatAnswer()">CONFIRM →</button>`;
+    } else {
+      document.getElementById('ldInputRow').style.display = 'none';
+      document.getElementById('typeInputRow').style.display = 'flex';
+      document.getElementById('mcOptions').style.display = 'none';
+      document.getElementById('answerInput').value = '';
+      document.getElementById('answerInput').focus();
+    }
+
+    startQTimer();
+  }
+
+  function selectMc(btn, val) {
+    document.querySelectorAll('.mc-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    selectedMcAnswer = val;
+  }
+
+  function submitGmatAnswer() {
+    const q = gmatQuestions[current];
+    const useMc = answerMode === 'mc' || q.type === 'mc-only';
+    let userAnswer;
+
+    if (useMc) {
+      if (selectedMcAnswer === null) {
+        const btn = document.querySelector('#mcOptions .submit-btn');
+        if (btn) { btn.textContent = 'PICK AN OPTION'; setTimeout(()=>btn.textContent='CONFIRM →',1000); }
+        return;
+      }
+      userAnswer = selectedMcAnswer;
+    } else {
+      const val = document.getElementById('answerInput').value.trim();
+      if (!val) return;
+      userAnswer = isNaN(val) ? val : Number(val);
+    }
+
+    if (qTimerInterval) clearInterval(qTimerInterval);
+
+    const correct_answer = q.answer;
+    const isCorrect = String(userAnswer).trim() === String(correct_answer).trim() ||
+                      Number(userAnswer) === Number(correct_answer);
+    logQ(isCorrect);
+
+    if (isCorrect) {
+      correct++;
+    } else {
+      wrong++;
+      missedIndices.add(current);
+      misses.push({
+        q: q.q.replace(/<[^>]+>/g, ''),
+        yours: userAnswer,
+        correct: correct_answer,
+        explanation: q.explanation
+      });
+    }
+
+    current++;
+    if (current >= gmatQuestions.length) {
+      setTimeout(showGmatResults, 200);
+    } else {
+      setTimeout(loadGmatQuestion, 200);
+    }
+  }
+
+  function saveGmatSession(pct) {
+    const record = {
+      date: new Date().toISOString().slice(0, 10),
+      topic: currentTopic,
+      score: correct,
+      total: gmatQuestions.length,
+      pct,
+      elapsed,
+      timeLimit,
+      answerMode,
+      level: currentTopic === 'numops' ? noLevel : (currentTopic === 'longdivision' ? ldLevel : null),
+      timerMode, totalLimit: timerMode === 'total' ? totalLimit : null,
+      answered: Math.min(current, gmatQuestions.length), skills: skillAgg(),
+      misses: misses.map(m => ({
+        q: m.qt || m.q,
+        yours: m.yours,
+        correct: m.correct
+      }))
+    };
+    const existing = JSON.parse(localStorage.getItem('gmat_results') || '[]');
+    existing.push(record);
+    localStorage.setItem('gmat_results', JSON.stringify(existing));
+  }
+
+  function showGmatResults() {
+    clearInterval(timerInterval);
+    if (qTimerInterval) clearInterval(qTimerInterval);
+    document.getElementById('drillScreen').style.display = 'none';
+    document.getElementById('questionText').style.display = 'block';
+    document.getElementById('gmatQuestionText').style.display = 'none';
+
+    const rs = document.getElementById('resultsScreen');
+    rs.classList.add('show');
+
+    const pct = Math.round(correct / gmatQuestions.length * 100);
+    const m = Math.floor(elapsed / 60);
+    const s = elapsed % 60;
+
+    saveGmatSession(pct);
+
+    document.getElementById('resultsTitle').textContent = pct === 100 ? 'PERFECT' : pct >= 80 ? 'SHARP' : pct >= 60 ? 'SOLID' : 'KEEP GOING';
+    document.getElementById('scoreBig').textContent = `${correct}/${gmatQuestions.length}`;
+    document.getElementById('scoreSub').textContent = `${pct}% ACCURACY · ${m}:${String(s).padStart(2,'0')}`;
+
+    const missDiv = document.getElementById('missesSection');
+    const missList = document.getElementById('missesList');
+    if (misses.length > 0) {
+      missDiv.style.display = 'block';
+      missList.innerHTML = misses.map(m =>
+        `<div class="miss-item" style="flex-direction:column;align-items:flex-start;gap:4px">
+          <span class="miss-q" style="font-size:12px">${m.q}</span>
+          <div style="display:flex;gap:12px;align-items:center">
+            <span class="miss-yours">Yours: ${m.yours}</span>
+            <span style="color:var(--muted)">→</span>
+            <span class="miss-correct">Correct: ${m.correct}</span>
+          </div>
+          <div class="miss-explanation">${m.explanation}</div>
+        </div>`
+      ).join('');
+    } else {
+      missDiv.style.display = 'none';
+    }
+
+    renderGmatExtras();
+    // hide retry for gmat (no weighted retry yet)
+    document.getElementById('retryBtn').style.display = 'none';
+  }
+
+  function startQTimer() {
+    if (timeLimit <= 0) return;
+    if (qTimerInterval) clearInterval(qTimerInterval);
+    const fill = document.getElementById('countdownFill');
+    fill.classList.remove('urgent');
+    fill.style.transition = 'none';
+    fill.style.width = '100%';
+    setTimeout(() => {
+      fill.style.transition = `width ${timeLimit}s linear`;
+      fill.style.width = '0%';
+    }, 30);
+
+    let remaining = timeLimit;
+    qTimerInterval = setInterval(() => {
+      remaining--;
+      if (remaining <= Math.min(5, timeLimit * 0.2)) fill.classList.add('urgent');
+      if (remaining <= 0) {
+        clearInterval(qTimerInterval);
+        if (appMode === 'gmat') {
+          wrong++;
+          missedIndices.add(current);
+          const q = gmatQuestions[current];
+          logQ(false);
+          if (q.isLd) {
+            misses.push({ q: q.q.replace(/<[^>]+>/g,'').trim(), yours: '—', correct: `Q:${q.answer.quotient} R:${q.answer.remainder}`, explanation: q.explanation.replace(/<br>/g,' ') });
+          } else {
+            misses.push({ q: q.q.replace(/<[^>]+>/g,''), yours: '—', correct: q.answer, explanation: q.explanation });
+          }
+          current++;
+          if (current >= gmatQuestions.length) setTimeout(showGmatResults, 200);
+          else setTimeout(loadGmatQuestion, 200);        } else {
+          const q = questions[current];
+          wrong++;
+          missedIndices.add(current);
+          misses.push({ q: `${q[0]} × ${q[1]}`, yours: '—', correct: q[0] * q[1] });
+          current++;
+          if (current >= questions.length) setTimeout(showResults, 200);
+          else setTimeout(loadQuestion, 200);
+        }
+      }
+    }, 1000);
+  }
+
+  // ── APP MODE ─────────────────────────────────────────────
+  function pairKey(a, b) {
+    return [Math.min(a,b), Math.max(a,b)].join('×');
+  }
+
+  function buildWeaknessMap() {
+    const results = JSON.parse(localStorage.getItem('drill_results') || '[]');
+    const map = {}; // key → { misses, correct, timeouts }
+
+    results.forEach(session => {
+      // count corrects from total - misses
+      const sessionMissPairs = new Set();
+      session.misses.forEach(m => {
+        const parts = m.q.replace(/\s/g,'').split('×').map(Number);
+        if (parts.length !== 2) return;
+        const key = pairKey(parts[0], parts[1]);
+        if (!map[key]) map[key] = { misses: 0, correct: 0, timeouts: 0 };
+        if (m.yours === '—') {
+          map[key].timeouts++;
+        } else {
+          map[key].misses++;
+        }
+        sessionMissPairs.add(key);
+      });
+    });
+
+    // also track corrects: for every session, questions answered - misses
+    // we track this via saveToLocalStorage adding a corrects array
+    const corrects = JSON.parse(localStorage.getItem('drill_corrects') || '{}');
+    Object.keys(corrects).forEach(key => {
+      if (!map[key]) map[key] = { misses: 0, correct: 0, timeouts: 0 };
+      map[key].correct += corrects[key];
+    });
+
+    return map;
+  }
+
+  function computeWeaknessScore(entry) {
+    // timeouts count double
+    return (entry.misses * 2) + (entry.timeouts * 4) - (entry.correct * 1);
+  }
+
+  function generateWeightedQuestions(count) {
+    const map = buildWeaknessMap();
+    const ranges = Array.from(selectedRanges);
+
+    // build full pair pool with weights
+    const pool = [];
+    for (let a of ranges) {
+      for (let b of ranges) {
+        if (b < a) continue;
+        const key = pairKey(a, b);
+        const entry = map[key] || { misses: 0, correct: 0, timeouts: 0 };
+        const score = computeWeaknessScore(entry);
+        // base weight 1, weak pairs get boosted
+        const weight = Math.max(1, score + 2);
+        pool.push({ pair: [a, b], weight });
+      }
+    }
+
+    // weighted random pick
+    const totalWeight = pool.reduce((s, p) => s + p.weight, 0);
+    const qs = [];
+    for (let i = 0; i < count; i++) {
+      let r = Math.random() * totalWeight;
+      for (const p of pool) {
+        r -= p.weight;
+        if (r <= 0) {
+          const flip = Math.random() > 0.5;
+          qs.push(flip ? [p.pair[1], p.pair[0]] : [...p.pair]);
+          break;
+        }
+      }
+    }
+    return qs;
+  }
+
+  function saveCorrects(answeredQuestions, missedSet) {
+    const corrects = JSON.parse(localStorage.getItem('drill_corrects') || '{}');
+    answeredQuestions.forEach((q, i) => {
+      const key = pairKey(q[0], q[1]);
+      const wasMissed = missedSet.has(i);
+      if (!wasMissed) {
+        corrects[key] = (corrects[key] || 0) + 1;
+      }
+    });
+    localStorage.setItem('drill_corrects', JSON.stringify(corrects));
+  }
+
+  // ── STATS SCREEN ─────────────────────────────────────────
+  function copyStats() {
+    const results = JSON.parse(localStorage.getItem('drill_results') || '[]');
+    const corrects = JSON.parse(localStorage.getItem('drill_corrects') || '{}');
+    const gmatResults = JSON.parse(localStorage.getItem('gmat_results') || '[]');
+
+    // tables: build miss map
+    const missMap = {};
+    results.forEach(s => {
+      s.misses.forEach(m => {
+        const key = m.q.replace(/\s/g, '');
+        if (!missMap[key]) missMap[key] = { misses: 0, timeouts: 0 };
+        if (m.yours === '—') missMap[key].timeouts++;
+        else missMap[key].misses++;
+      });
+    });
+    const weakPairs = Object.entries(missMap).map(([pair, v]) => {
+      const c = corrects[pair] || 0;
+      return { pair, misses: v.misses, timeouts: v.timeouts, corrects: c, score: (v.misses * 2) + (v.timeouts * 4) - c };
+    }).filter(p => p.score > 0).sort((a, b) => b.score - a.score);
+
+    const sessions = results.map(s => ({
+      date: s.date.slice(0, 10), pct: s.pct, score: s.score, total: s.total, elapsed: s.elapsed, timeLimit: s.timeLimit
+    }));
+
+    // gmat: summarize by topic
+    const gmatByTopic = {};
+    gmatResults.forEach(s => {
+      if (!gmatByTopic[s.topic]) gmatByTopic[s.topic] = { sessions: 0, totalPct: 0, missCounts: {} };
+      const t = gmatByTopic[s.topic];
+      t.sessions++;
+      t.totalPct += s.pct;
+      s.misses.forEach(m => {
+        const k = m.q.slice(0, 60);
+        t.missCounts[k] = (t.missCounts[k] || 0) + 1;
+      });
+    });
+
+    const gmatSummary = Object.entries(gmatByTopic).map(([topic, d]) => ({
+      topic,
+      sessions: d.sessions,
+      avgPct: Math.round(d.totalPct / d.sessions),
+      topMisses: Object.entries(d.missCounts).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([q,n])=>({q,n}))
+    }));
+
+    const gmatSessions = gmatResults.map(s => ({
+      date: s.date, topic: s.topic, pct: s.pct, score: s.score,
+      total: s.total, elapsed: s.elapsed, timeLimit: s.timeLimit, answerMode: s.answerMode, level: s.level, timerMode: s.timerMode, totalLimit: s.totalLimit, answered: s.answered
+    }));
+
+    const sk = {};
+    gmatResults.forEach(s => Object.entries(s.skills || {}).forEach(([k, v]) => { const a = sk[k] || (sk[k] = {n:0,c:0,t:0}); a.n += v.n; a.c += v.c; a.t += v.t; }));
+    const skills = Object.entries(sk).map(([skill, a]) => ({ skill, attempts: a.n, accPct: Math.round(100 * a.c / a.n), avgSec: +(a.t / a.n).toFixed(1) }));
+    const payload = JSON.stringify({ sessions, weakPairs, gmatSummary, skills, gmatSessions }, null, 2);
+
+    navigator.clipboard.writeText(payload).then(() => {
+      const btn = document.querySelector('[onclick="copyStats()"]');
+      if (btn) { btn.textContent = '✅ COPIED!'; setTimeout(() => btn.textContent = '📋 COPY STATS JSON', 2000); }
+    }).catch(() => {
+      const ta = document.createElement('textarea');
+      ta.value = payload;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy');
+      document.body.removeChild(ta);
+      const btn = document.querySelector('[onclick="copyStats()"]');
+      if (btn) { btn.textContent = '✅ COPIED!'; setTimeout(() => btn.textContent = '📋 COPY STATS JSON', 2000); }
+    });
+  }
+
+  function showStats() {
+    ['topicScreen','gmatSettings','resultsScreen'].forEach(i => document.getElementById(i).classList.remove('show'));
+    document.getElementById('startScreen').style.display = 'none';
+    document.getElementById('statsScreen').classList.add('show');
+    renderStats();
+  }
+
+  function hideStats() {
+    document.getElementById('statsScreen').classList.remove('show');
+    if (appMode === 'gmat') document.getElementById('topicScreen').classList.add('show');
+    else document.getElementById('startScreen').style.display = 'block';
+  }
+
+  function renderStats() {
+    const results = JSON.parse(localStorage.getItem('drill_results') || '[]');
+    const content = document.getElementById('statsContent');
+
+    if (results.length === 0) {
+      content.innerHTML = '<div class="no-data">No tables sessions yet.</div><button class="back-btn" style="width:100%;padding:12px;text-align:center;" onclick="copyStats()">📋 COPY STATS JSON</button>';
+      return;
+    }
+
+    // overall stats
+    const totalSessions = results.length;
+    const avgPct = Math.round(results.reduce((s, r) => s + r.pct, 0) / totalSessions);
+    const best = Math.max(...results.map(r => r.pct));
+    const totalQ = results.reduce((s, r) => s + r.total, 0);
+
+    // weakness map
+    const map = buildWeaknessMap();
+    const ranked = Object.entries(map)
+      .map(([key, val]) => ({ key, score: computeWeaknessScore(val), ...val }))
+      .filter(e => e.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 8);
+
+    const maxScore = ranked[0]?.score || 1;
+
+    // trend (last 8 sessions)
+    const recent = results.slice(-8);
+
+    content.innerHTML = `
+      <div class="stats-grid">
+        <div class="stats-card">
+          <div class="stats-card-val">${totalSessions}</div>
+          <div class="stats-card-label">SESSIONS</div>
+        </div>
+        <div class="stats-card">
+          <div class="stats-card-val">${avgPct}%</div>
+          <div class="stats-card-label">AVG ACC</div>
+        </div>
+        <div class="stats-card">
+          <div class="stats-card-val">${best}%</div>
+          <div class="stats-card-label">BEST</div>
+        </div>
+      </div>
+
+      <div class="trend-section">
+        <div class="trend-title">ACCURACY TREND</div>
+        <div class="trend-dots">
+          ${recent.map(r => `
+            <div class="trend-dot-wrap">
+              <div class="trend-bar" style="height:${Math.max(4, r.pct * 0.5)}px;background:${r.pct>=90?'var(--correct)':r.pct>=75?'var(--accent)':'var(--wrong)'}"></div>
+              <div class="trend-label">${r.pct}%</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      ${ranked.length > 0 ? `
+      <div class="weak-section">
+        <div class="weak-title">WEAK PAIRS — MOST MISSED</div>
+        ${ranked.map(e => `
+          <div class="weak-item">
+            <span class="weak-pair">${e.key.replace('×', ' × ')}</span>
+            <div class="weak-bar-wrap"><div class="weak-bar" style="width:${Math.round(e.score/maxScore*100)}%"></div></div>
+            <span class="weak-score">-${e.score}</span>
+          </div>
+        `).join('')}
+      </div>
+      ` : '<div class="weak-section"><div class="weak-title">WEAK PAIRS</div><div style="font-family:IBM Plex Mono,monospace;font-size:12px;color:var(--correct);padding:8px 0">No weak pairs — clean record!</div></div>'}
+
+      <button class="retry-btn" onclick="startRetryDrillFromStats()" ${ranked.length === 0 ? 'disabled' : ''}>
+        🎯 RETRY WEAK PAIRS →
+      </button>
+      <button class="back-btn" style="width:100%;padding:12px;margin-top:8px;text-align:center;" onclick="copyStats()">📋 COPY STATS JSON</button>
+    `;
+  }
+
+  function startRetryDrillFromStats() {
+    hideStats();
+    const count = 30;
+    timeLimit = parseInt(document.getElementById('timeSelect').value);
+    questions = generateWeightedQuestions(count);
+    _launchDrill();
+  }
+
+  function startRetryDrill() {
+    document.getElementById('resultsScreen').classList.remove('show');
+    const count = parseInt(document.getElementById('countSelect').value);
+    timeLimit = parseInt(document.getElementById('timeSelect').value);
+    questions = generateWeightedQuestions(count);
+    _launchDrill();
+  }
+
+  function _launchDrill() {
+    resetGmatUi();
+    current = 0; correct = 0; wrong = 0; misses = [];
+    elapsed = 0;
+    missedIndices = new Set();
+
+    document.getElementById('countdownTrack').style.display = timeLimit > 0 ? 'block' : 'none';
+    document.getElementById('startScreen').style.display = 'none';
+    document.getElementById('resultsScreen').classList.remove('show');
+    document.getElementById('drillScreen').style.display = 'block';
+
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+      elapsed++;
+      const m = Math.floor(elapsed / 60);
+      const s = elapsed % 60;
+      document.getElementById('statTimer').textContent = m + ':' + String(s).padStart(2,'0');
+    }, 1000);
+
+    loadQuestion();
+    document.getElementById('answerInput').focus();
+  }
+
+  function setMode(m) {
+    mode = m;
+  }
+
+  function toggleRange(btn) {
+    const val = parseInt(btn.dataset.val);
+    if (selectedRanges.has(val)) {
+      if (selectedRanges.size === 1) return;
+      selectedRanges.delete(val);
+      btn.classList.remove('selected');
+    } else {
+      selectedRanges.add(val);
+      btn.classList.add('selected');
+    }
+  }
+
+  function generateQuestions(count) {
+    const ranges = Array.from(selectedRanges);
+    const pool = [];
+    for (let a of ranges) {
+      for (let b of ranges) {
+        if (b >= a) pool.push([a, b]);
+      }
+    }
+    const qs = [];
+    for (let i = 0; i < count; i++) {
+      const pair = pool[Math.floor(Math.random() * pool.length)];
+      const flip = Math.random() > 0.5;
+      qs.push(flip ? [pair[1], pair[0]] : [pair[0], pair[1]]);
+    }
+    return qs;
+  }
+
+  function startDrill() {
+    const count = parseInt(document.getElementById('countSelect').value);
+    timeLimit = parseInt(document.getElementById('timeSelect').value);
+    questions = generateQuestions(count);
+    _launchDrill();
+  }
+
+  function loadQuestion() {
+    const q = questions[current];
+    document.getElementById('qNumber').textContent = `Q ${current+1} / ${questions.length}`;
+    document.getElementById('questionText').textContent = `${q[0]} × ${q[1]}`;
+    document.getElementById('questionText').style.display = 'block';
+    document.getElementById('gmatQuestionText').style.display = 'none';
+    document.getElementById('typeInputRow').style.display = 'flex';
+    document.getElementById('mcOptions').style.display = 'none';
+    document.getElementById('answerInput').value = '';
+    document.getElementById('answerInput').className = 'answer-input';
+    document.getElementById('questionCard').className = 'card active';
+    document.getElementById('progressFill').style.width = (current / questions.length * 100) + '%';
+    document.getElementById('answerInput').focus();
+    startQTimer();
+  }
+
+  function submitAnswer() {
+    if (appMode === 'gmat') { submitGmatAnswer(); return; }
+    const input = document.getElementById('answerInput');
+    const val = parseInt(input.value);
+    if (isNaN(val)) { input.focus(); return; }
+
+    if (qTimerInterval) clearInterval(qTimerInterval);
+
+    const q = questions[current];
+    const answer = q[0] * q[1];
+
+    if (val === answer) {
+      correct++;
+    } else {
+      wrong++;
+      missedIndices.add(current);
+      misses.push({ q: `${q[0]} × ${q[1]}`, yours: val, correct: answer });
+    }
+
+    current++;
+    if (current >= questions.length) {
+      setTimeout(showResults, 200);
+    } else {
+      setTimeout(loadQuestion, 200);
+    }
+  }
+
+  function saveToLocalStorage(pct, elapsed, misses, total) {
+    const record = {
+      date: new Date().toISOString(),
+      score: correct,
+      total: total,
+      pct: pct,
+      elapsed: elapsed,
+      timeLimit: timeLimit,
+      misses: misses.map(m => ({ q: m.q, yours: m.yours, correct: m.correct }))
+    };
+    const existing = JSON.parse(localStorage.getItem('drill_results') || '[]');
+    existing.push(record);
+    localStorage.setItem('drill_results', JSON.stringify(existing));
+
+    // save corrects
+    saveCorrects(questions, missedIndices);
+  }
+
+  function showResults() {
+    clearInterval(timerInterval);
+    if (qTimerInterval) clearInterval(qTimerInterval);
+    document.getElementById('drillScreen').style.display = 'none';
+    const rs = document.getElementById('resultsScreen');
+    rs.classList.add('show');
+
+    const pct = Math.round(correct / questions.length * 100);
+    const m = Math.floor(elapsed / 60);
+    const s = elapsed % 60;
+
+    saveToLocalStorage(pct, elapsed, misses, questions.length);
+
+    document.getElementById('resultsTitle').textContent = pct === 100 ? 'PERFECT' : pct >= 90 ? 'SHARP' : pct >= 75 ? 'SOLID' : 'KEEP GOING';
+    document.getElementById('scoreBig').textContent = `${correct}/${questions.length}`;
+    document.getElementById('scoreSub').textContent = `${pct}% ACCURACY · ${m}:${String(s).padStart(2,'0')} · ${Math.round(elapsed/questions.length*10)/10}s/Q`;
+
+    const missDiv = document.getElementById('missesSection');
+    const missList = document.getElementById('missesList');
+    if (misses.length > 0) {
+      missDiv.style.display = 'block';
+      missList.innerHTML = misses.map(m =>
+        `<div class="miss-item">
+          <span class="miss-q">${m.q}</span>
+          <span class="miss-yours">${m.yours}</span>
+          <span style="color:var(--muted)">→</span>
+          <span class="miss-correct">${m.correct}</span>
+        </div>`
+      ).join('');
+    } else {
+      missDiv.style.display = 'none';
+    }
+  }
+
+  function showStart() {
+    document.getElementById('resultsScreen').classList.remove('show');
+    document.getElementById('retryBtn').style.display = 'block';
+    if (appMode === 'gmat') {
+      document.getElementById('topicScreen').classList.add('show');
+    } else {
+      document.getElementById('startScreen').style.display = 'block';
+    }
+  }
+
+  function setMode(m) {
+    mode = m;
+  }
+
+  function copyStats() {
+    const results = JSON.parse(localStorage.getItem('drill_results') || '[]');
+    const corrects = JSON.parse(localStorage.getItem('drill_corrects') || '{}');
+    const gmatResults = JSON.parse(localStorage.getItem('gmat_results') || '[]');
+
+    const missMap = {};
+    results.forEach(s => {
+      s.misses.forEach(m => {
+        const key = m.q.replace(/\s/g, '');
+        if (!missMap[key]) missMap[key] = { misses: 0, timeouts: 0 };
+        if (m.yours === '—') missMap[key].timeouts++;
+        else missMap[key].misses++;
+      });
+    });
+
+    const weakPairs = Object.entries(missMap).map(([pair, v]) => {
+      const c = corrects[pair] || 0;
+      return { pair, misses: v.misses, timeouts: v.timeouts, corrects: c, score: (v.misses*2)+(v.timeouts*4)-c };
+    }).filter(p => p.score > 0).sort((a,b) => b.score - a.score);
+
+    const sessions = results.map(s => ({
+      date: s.date.slice(0,10), pct: s.pct, score: s.score,
+      total: s.total, elapsed: s.elapsed, timeLimit: s.timeLimit
+    }));
+
+    const gmatByTopic = {};
+    gmatResults.forEach(s => {
+      if (!gmatByTopic[s.topic]) gmatByTopic[s.topic] = { sessions: 0, totalPct: 0, missPairs: {} };
+      const t = gmatByTopic[s.topic];
+      t.sessions++; t.totalPct += s.pct;
+      s.misses.forEach(m => { const k = m.q.slice(0,60); t.missPairs[k] = (t.missPairs[k]||0)+1; });
+    });
+
+    const gmatSummary = Object.entries(gmatByTopic).map(([topic, d]) => ({
+      topic, sessions: d.sessions, avgPct: Math.round(d.totalPct/d.sessions),
+      topMisses: Object.entries(d.missPairs).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([q,c])=>({q,count:c}))
+    }));
+
+    const gmatSessions = gmatResults.map(s => ({
+      date: s.date, topic: s.topic, pct: s.pct, score: s.score,
+      total: s.total, elapsed: s.elapsed, timeLimit: s.timeLimit, answerMode: s.answerMode
+    }));
+
+    const payload = JSON.stringify({ sessions, weakPairs, gmatSummary, gmatSessions }, null, 2);
+
+    navigator.clipboard.writeText(payload).then(() => {
+      const btn = document.querySelector('[onclick="copyStats()"]');
+      if (btn) { btn.textContent = '✅ COPIED!'; setTimeout(() => btn.textContent = '📋 COPY STATS JSON', 2000); }
+    }).catch(() => {
+      const ta = document.createElement('textarea');
+      ta.value = payload; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      const btn = document.querySelector('[onclick="copyStats()"]');
+      if (btn) { btn.textContent = '✅ COPIED!'; setTimeout(() => btn.textContent = '📋 COPY STATS JSON', 2000); }
+    });
+  }
+
+  document.getElementById('answerInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      if (appMode === 'gmat') submitGmatAnswer();
+      else submitAnswer();
+    }
+  });
+
+  document.getElementById('answerInput').addEventListener('focus', () => {
+    setTimeout(() => {
+      document.getElementById('questionCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 300);
+  });
+</script>
+<script src="content/percentages/percentages_bank.js"></script>
+<script src="drill-percentages.js"></script>
+<script>
+  if ('serviceWorker' in navigator && window.location.protocol !== 'file:') {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>

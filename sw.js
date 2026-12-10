@@ -1,0 +1,43 @@
+const CACHE_NAME = 'gmat-drill-v1';
+const APP_SHELL = [
+  './',
+  './drill.html',
+  './drill-percentages.css',
+  './drill-percentages.js',
+  './manifest.webmanifest',
+  './assets/icon.svg',
+  './content/percentages/percentages_bank.js',
+  './content/percentages/percentages_bank.json'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(APP_SHELL))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys
+        .filter((key) => key !== CACHE_NAME)
+        .map((key) => caches.delete(key))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  event.respondWith(
+    caches.match(event.request)
+      .then((cached) => cached || fetch(event.request)
+        .then((response) => {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          return response;
+        })
+        .catch(() => caches.match('./drill.html')))
+  );
+});

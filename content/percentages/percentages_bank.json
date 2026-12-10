@@ -1,0 +1,4727 @@
+{
+  "topic": "Percentages",
+  "scope": "strict_percentages_cbt_bank",
+  "status": "validated_for_drill",
+  "built_at": "2026-12-10",
+  "counts": {
+    "source_validated": 116,
+    "generated_warmup": 10,
+    "generated_drill": 21,
+    "total": 147,
+    "generated": 31
+  },
+  "subskill_counts": {
+    "percent.algebraic_percent": 1,
+    "percent.apply_change": 3,
+    "percent.basic_percent": 3,
+    "percent.commission": 2,
+    "percent.comparison": 4,
+    "percent.concentration": 1,
+    "percent.constant_product": 7,
+    "percent.core": 7,
+    "percent.discount": 4,
+    "percent.estimation": 1,
+    "percent.group_weighted": 11,
+    "percent.inequality": 1,
+    "percent.markup": 3,
+    "percent.mixture_concentration": 2,
+    "percent.overlapping_groups": 1,
+    "percent.part_whole": 8,
+    "percent.percent_change": 27,
+    "percent.percent_more": 1,
+    "percent.percent_of_percent": 2,
+    "percent.probability": 1,
+    "percent.profit_loss": 3,
+    "percent.proportion": 1,
+    "percent.rate_of_return": 1,
+    "percent.ratio_percent": 1,
+    "percent.remaining": 1,
+    "percent.reverse_percent": 14,
+    "percent.sets": 6,
+    "percent.successive_change": 10,
+    "percent.target_mix": 1,
+    "percent.tax": 3,
+    "percent.tax_commission_discount_markup": 11,
+    "percent.weighted_average": 1,
+    "percent.weighted_group": 3,
+    "percent.weighted_mix": 1
+  },
+  "questions": [
+    {
+      "id": "mr-ps-percent-019",
+      "source": "MR",
+      "source_section": "2.2 Percents",
+      "question_number": 19,
+      "format": "problem_solving",
+      "subskill": "percent.percent_change",
+      "difficulty": "easy",
+      "trap_tags": [
+        "wrong_base",
+        "annualized_average"
+      ],
+      "stem": "A machine can be repaired for $1,200 and will last for one year, while a new machine would cost $2,800 and will last for two years. The average cost per year of the new machine is what percent greater than the cost of repairing the current machine?",
+      "choices": {
+        "A": "7%",
+        "B": "14.28%",
+        "C": "16.67%",
+        "D": "18.83%",
+        "E": "20%"
+      },
+      "answer": "C",
+      "explanation": "New machine average yearly cost is 2800/2 = 1400. Difference from repair cost is 1400 - 1200 = 200. Percent greater is 200/1200 = 1/6 = 16.67%.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 75
+    },
+    {
+      "id": "mr-ps-percent-020",
+      "source": "MR",
+      "source_section": "2.2 Percents",
+      "question_number": 20,
+      "format": "problem_solving",
+      "subskill": "percent.tax_commission_discount_markup",
+      "difficulty": "easy",
+      "trap_tags": [
+        "tax_on_excess_only",
+        "wrong_base"
+      ],
+      "stem": "An item is subject to a sales tax of 10% on the part of the price that is greater than $200. If a customer paid a sales tax of $10 on the item, what was the price of the item?",
+      "choices": {
+        "A": "$200",
+        "B": "$250",
+        "C": "$300",
+        "D": "$360",
+        "E": "$400"
+      },
+      "answer": "C",
+      "explanation": "Tax applies only to the excess above $200. If 10% of the excess is $10, the excess is $100. Price = 200 + 100 = 300.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 75
+    },
+    {
+      "id": "mr-ps-percent-021",
+      "source": "MR",
+      "source_section": "2.2 Percents",
+      "question_number": 21,
+      "format": "problem_solving",
+      "subskill": "percent.tax_commission_discount_markup",
+      "difficulty": "easy",
+      "trap_tags": [
+        "rate_conversion",
+        "wrong_scale"
+      ],
+      "stem": "Item A is subject to a sales tax rate of $0.54 per $25. What is the sales tax rate, as a percent, for item B that is subject to four times as much as the sales tax rate for item A?",
+      "choices": {
+        "A": "216%",
+        "B": "86.4%",
+        "C": "8.64%",
+        "D": "2.16%",
+        "E": "0.135%"
+      },
+      "answer": "C",
+      "explanation": "Four times $0.54 is $2.16 per $25. As a percent, 2.16/25 x 100 = 8.64%.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 75
+    },
+    {
+      "id": "mr-ps-percent-022",
+      "source": "MR",
+      "source_section": "2.2 Percents",
+      "question_number": 22,
+      "format": "problem_solving",
+      "subskill": "percent.percent_change",
+      "difficulty": "medium",
+      "trap_tags": [
+        "percent_point_vs_percent_change",
+        "wrong_base"
+      ],
+      "stem": "In the last lap, cyclist P increases his speed from 10 miles per hour to 25 miles per hour, while cyclist Q increases his speed from 8 miles per hour to 24 miles per hour. By what percent is the percent increase in speed of cyclist Q greater than the percent increase in speed of cyclist P?",
+      "choices": {
+        "A": "33.33%",
+        "B": "50%",
+        "C": "66.67%",
+        "D": "75%",
+        "E": "100%"
+      },
+      "answer": "A",
+      "explanation": "P increases by 15/10 = 150%. Q increases by 16/8 = 200%. Q's increase is 50 percentage points higher, and 50/150 = 33.33% greater than P's increase.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "mr-ps-percent-023",
+      "source": "MR",
+      "source_section": "2.2 Percents",
+      "question_number": 23,
+      "format": "problem_solving",
+      "subskill": "percent.percent_change",
+      "difficulty": "medium",
+      "trap_tags": [
+        "estimation",
+        "ratio_as_rate",
+        "wrong_base"
+      ],
+      "stem": "In a certain year, Carrier X traveled 101,098 kilometers and consumed 9,890 liters of diesel fuel, while Carrier Y traveled 203,000 kilometers and consumed 24,896 liters. Fuel mileage is kilometers per liter. The mileage of Carrier X is approximately what percent greater or lesser than that of Carrier Y?",
+      "choices": {
+        "A": "20%",
+        "B": "25%",
+        "C": "33.33%",
+        "D": "37.50%",
+        "E": "40%"
+      },
+      "answer": "B",
+      "explanation": "Approximate X as 100,000/10,000 = 10 km/L and Y as 200,000/25,000 = 8 km/L. X is greater by 2 on a base of 8, so 2/8 = 25%.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "mr-ps-percent-024",
+      "source": "MR",
+      "source_section": "2.2 Percents",
+      "question_number": 24,
+      "format": "problem_solving",
+      "subskill": "percent.successive_change",
+      "difficulty": "easy",
+      "trap_tags": [
+        "same_percent_reversal",
+        "multiplicative_change"
+      ],
+      "stem": "The list price of a bicycle is $456. The trader first decreased the price by 25% and then increased it by 25%. The final price of the bicycle is what percent of the list price?",
+      "choices": {
+        "A": "0%",
+        "B": "50%",
+        "C": "66.67%",
+        "D": "93.75%",
+        "E": "100%"
+      },
+      "answer": "D",
+      "explanation": "Use 100 as the list price. After a 25% decrease, price is 75. Increasing by 25% gives 75 x 1.25 = 93.75, or 93.75% of list price.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 75
+    },
+    {
+      "id": "mr-ps-percent-025",
+      "source": "MR",
+      "source_section": "2.2 Percents",
+      "question_number": 25,
+      "format": "problem_solving",
+      "subskill": "percent.mixture_concentration",
+      "difficulty": "medium",
+      "trap_tags": [
+        "recommendation_rate",
+        "wrong_base"
+      ],
+      "stem": "To prepare a certain color, a paint dealer mixes 3.4 liters of red color into a base that is 68 liters. The manufacturer recommends mixing 0.7 liters per 10 liters of base. By what percent should the dealer increase the quantity of the paint to match the recommendation?",
+      "choices": {
+        "A": "10%",
+        "B": "33.33%",
+        "C": "40%",
+        "D": "66.66%",
+        "E": "72%"
+      },
+      "answer": "C",
+      "explanation": "Recommended red color is 0.7/10 x 68 = 4.76 liters. Increase needed is 4.76 - 3.4 = 1.36. Percent increase = 1.36/3.4 = 40%.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "mr-ps-percent-026",
+      "source": "MR",
+      "source_section": "2.2 Percents",
+      "question_number": 26,
+      "format": "problem_solving",
+      "subskill": "percent.group_weighted",
+      "difficulty": "medium",
+      "trap_tags": [
+        "weighted_groups",
+        "overtime_rate"
+      ],
+      "stem": "A BPO unit recruits 200 employees. Each is paid $7.50 per hour for the first 44 hours in a week and 1 1/3 times that rate for hours above 44. What was the total remuneration for a week in which 30% worked 30 hours, 40% worked 44 hours, and the rest worked 50 hours?",
+      "choices": {
+        "A": "$25,000",
+        "B": "$60,600",
+        "C": "$63,300",
+        "D": "$70,000",
+        "E": "$73,400"
+      },
+      "answer": "C",
+      "explanation": "30% of 200 = 60 earn 30 x 7.50 = 225 each, total 13,500. 40% = 80 earn 44 x 7.50 = 330 each, total 26,400. Remaining 60 earn 44 x 7.50 + 6 x 10 = 390 each, total 23,400. Grand total = 63,300.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "mr-ps-percent-027",
+      "source": "MR",
+      "source_section": "2.2 Percents",
+      "question_number": 27,
+      "format": "problem_solving",
+      "subskill": "percent.percent_change",
+      "difficulty": "medium",
+      "trap_tags": [
+        "ratio_change",
+        "wrong_base"
+      ],
+      "stem": "A retail company earned $5 million commission on the first $35 million in sales and $11 million commission on the next $121 million in sales. By what percent did the commission-to-sales ratio decrease from the first sales group to the next?",
+      "choices": {
+        "A": "11.11%",
+        "B": "22.22%",
+        "C": "36.36%",
+        "D": "44.44%",
+        "E": "50%"
+      },
+      "answer": "C",
+      "explanation": "First ratio is 5/35 = 1/7. Second ratio is 11/121 = 1/11. Decrease is 1/7 - 1/11 = 4/77. Percent decrease = (4/77)/(1/7) = 4/11 = 36.36%.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "mr-ps-percent-028",
+      "source": "MR",
+      "source_section": "2.2 Percents",
+      "question_number": 28,
+      "format": "problem_solving",
+      "subskill": "percent.tax_commission_discount_markup",
+      "difficulty": "easy",
+      "trap_tags": [
+        "tiered_commission",
+        "excess_only"
+      ],
+      "stem": "A sales representative earned 8% commission on sales up to $20,000 and x% commission on sales above $20,000. If total commission was $2,000 on sales of $24,000, what was x?",
+      "choices": {
+        "A": "4",
+        "B": "6",
+        "C": "8",
+        "D": "10",
+        "E": "12"
+      },
+      "answer": "D",
+      "explanation": "Commission on first $20,000 is 8% x 20,000 = 1,600. Remaining commission is 400 on excess sales of 4,000. Thus x% of 4,000 = 400, so x = 10.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 75
+    },
+    {
+      "id": "mr-ps-percent-029",
+      "source": "MR",
+      "source_section": "2.2 Percents",
+      "question_number": 29,
+      "format": "problem_solving",
+      "subskill": "percent.profit_loss",
+      "difficulty": "medium",
+      "trap_tags": [
+        "weighted_profit_loss",
+        "portion_weights"
+      ],
+      "stem": "A trader buys 120,000 computer chips for $3,600,000. He sells two-fifths at 25% above cost per chip and the remaining chips at 25% below cost per chip. What was the percent profit or loss on the batch?",
+      "choices": {
+        "A": "Loss of 1%",
+        "B": "Loss of 5%",
+        "C": "Loss of 7.50%",
+        "D": "Profit of 10%",
+        "E": "Profit of 22.22%"
+      },
+      "answer": "B",
+      "explanation": "Weighted percent change = (2/5)(+25%) + (3/5)(-25%) = 10% - 15% = -5%, so there is a 5% loss.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "mr-ps-percent-030",
+      "source": "MR",
+      "source_section": "2.2 Percents",
+      "question_number": 30,
+      "format": "problem_solving",
+      "subskill": "percent.constant_product",
+      "difficulty": "medium",
+      "trap_tags": [
+        "constant_product",
+        "quantity_drop_given",
+        "wrong_reverse_percent"
+      ],
+      "stem": "With a 20% increase in the price of milk, a housewife can buy 5 liters less for $60 than before the increase. What was the initial price per liter of milk?",
+      "choices": {
+        "A": "$2.00",
+        "B": "$2.50",
+        "C": "$2.75",
+        "D": "$3.00",
+        "E": "$3.50"
+      },
+      "answer": "A",
+      "explanation": "For fixed spending, a 20% price increase means quantity becomes 1/1.2 = 5/6 of old quantity, a drop of 1/6. If 5 liters is 1/6, old quantity was 30 liters. Initial price = 60/30 = $2.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "mr-ps-percent-031",
+      "source": "MR",
+      "source_section": "2.2 Percents",
+      "question_number": 31,
+      "format": "problem_solving",
+      "subskill": "percent.apply_change",
+      "difficulty": "medium",
+      "trap_tags": [
+        "easy_base",
+        "fraction_of_remainder",
+        "wrong_base"
+      ],
+      "stem": "A company was approved to spend a certain sum for a year. It spent one-fourth during the first quarter and one-sixth of the remainder during the second quarter. By what percent is the amount left at the beginning of the third quarter more than the amount spent in the two quarters?",
+      "choices": {
+        "A": "10%",
+        "B": "22.22%",
+        "C": "33.33%",
+        "D": "66.66%",
+        "E": "133.33%"
+      },
+      "answer": "D",
+      "explanation": "Use total 24. First spend = 6, leaving 18. Second spend = 3, leaving 15. Total spent = 9. Leftover exceeds spent by 6, and 6/9 = 66.66%.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "mr-ps-percent-032",
+      "source": "MR",
+      "source_section": "2.2 Percents",
+      "question_number": 32,
+      "format": "problem_solving",
+      "subskill": "percent.percent_change",
+      "difficulty": "medium",
+      "trap_tags": [
+        "multi_person_budget",
+        "wrong_base"
+      ],
+      "stem": "David and Suzy each spent $450 in 2013. In 2014, David spent 10% more than in 2013, and together they spent $600. Approximately by what percent less did Suzy spend in 2014 than in 2013?",
+      "choices": {
+        "A": "23%",
+        "B": "66%",
+        "C": "77%",
+        "D": "80%",
+        "E": "83%"
+      },
+      "answer": "C",
+      "explanation": "David spent 450 x 1.10 = 495. Suzy spent 600 - 495 = 105. Her decrease was 450 - 105 = 345. Percent decrease = 345/450 = 76.67%, about 77%.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "mr-ps-percent-034",
+      "source": "MR",
+      "source_section": "2.2 Percents",
+      "question_number": 34,
+      "format": "problem_solving",
+      "subskill": "percent.constant_product",
+      "difficulty": "medium",
+      "trap_tags": [
+        "total_changed",
+        "constant_product_with_budget_change"
+      ],
+      "stem": "Last year, $y could buy x items. If the average cost of the item increased by 20% this year, then the number of items that can be bought with $3y equals:",
+      "choices": {
+        "A": "x",
+        "B": "1.50x",
+        "C": "2.50x",
+        "D": "3x",
+        "E": "3.50x"
+      },
+      "answer": "C",
+      "explanation": "Let last year's cost per item be c, so cx = y. New cost is 1.2c. With budget 3y, items = 3y/(1.2c) = 2.5(y/c) = 2.5x.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "mr-ps-percent-036",
+      "source": "MR",
+      "source_section": "2.2 Percents",
+      "question_number": 36,
+      "format": "problem_solving",
+      "subskill": "percent.mixture_concentration",
+      "difficulty": "hard",
+      "trap_tags": [
+        "weighted_average_price",
+        "component_cost",
+        "wrong_base"
+      ],
+      "stem": "A mixed juice contains, by volume, 25% banana pulp and 75% papaya pulp. If this mixed juice costs 20% more than an equal quantity of only banana pulp, by what percent is papaya pulp more expensive than banana pulp?",
+      "choices": {
+        "A": "22.22%",
+        "B": "26.67%",
+        "C": "28%",
+        "D": "30%",
+        "E": "33.33%"
+      },
+      "answer": "B",
+      "explanation": "Let 100 units of banana cost 100x. Mixed juice costs 120x. Its 25 banana units cost 25x, so 75 papaya units cost 95x. Papaya per 100 units costs (95/75)x x 100 = 126.67x, so papaya is 26.67% more expensive.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 135
+    },
+    {
+      "id": "mr-ps-percent-038",
+      "source": "MR",
+      "source_section": "2.2 Percents",
+      "question_number": 38,
+      "format": "problem_solving",
+      "subskill": "percent.tax_commission_discount_markup",
+      "difficulty": "easy",
+      "trap_tags": [
+        "tax_included_total",
+        "wrong_base"
+      ],
+      "stem": "Jack purchased a phone for $1,500 and paid tax at 5%, while Tom purchased a phone for $1,200 and paid tax at 15%. The total amount Tom paid was what percent less than the total amount Jack paid?",
+      "choices": {
+        "A": "5%",
+        "B": "7%",
+        "C": "9%",
+        "D": "12%",
+        "E": "15%"
+      },
+      "answer": "D",
+      "explanation": "Jack paid 1500 x 1.05 = 1575. Tom paid 1200 x 1.15 = 1380. Difference = 195. Percent less than Jack's total = 195/1575 = 12.38%, closest to 12%.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 75
+    },
+    {
+      "id": "mr-ps-percent-039",
+      "source": "MR",
+      "source_section": "2.2 Percents",
+      "question_number": 39,
+      "format": "problem_solving",
+      "subskill": "percent.group_weighted",
+      "difficulty": "hard",
+      "trap_tags": [
+        "weighted_percent",
+        "alligation",
+        "group_ratio"
+      ],
+      "stem": "In a class, 65% of the boys and 78% of the girls play basketball. If 72% of all students play basketball, what is the ratio of girls to boys?",
+      "choices": {
+        "A": "4:3",
+        "B": "7:6",
+        "C": "8:7",
+        "D": "9:8",
+        "E": "13:11"
+      },
+      "answer": "B",
+      "explanation": "Using alligation, boys:girls = (78 - 72):(72 - 65) = 6:7. Therefore girls:boys = 7:6.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 135
+    },
+    {
+      "id": "mr-ps-percent-040",
+      "source": "MR",
+      "source_section": "2.2 Percents",
+      "question_number": 40,
+      "format": "problem_solving",
+      "subskill": "percent.group_weighted",
+      "difficulty": "medium",
+      "trap_tags": [
+        "percent_of_complement",
+        "algebra_expression"
+      ],
+      "stem": "In a stadium, the Royal Challengers team had support from 24,500 native spectators and 10% of non-native spectators. If S is the total number of spectators and 40% were natives, which expression represents the number of Royal Challengers supporters?",
+      "choices": {
+        "A": "0.6S + 12,250",
+        "B": "0.28S + 12,250",
+        "C": "0.28S + 24,500",
+        "D": "0.06S + 24,500",
+        "E": "0.6S + 24,500"
+      },
+      "answer": "D",
+      "explanation": "If 40% are natives, 60% are non-natives. Support from non-natives is 10% of 0.6S = 0.06S. Add 24,500 native supporters: 0.06S + 24,500.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "mr-ps-percent-042",
+      "source": "MR",
+      "source_section": "2.2 Percents",
+      "question_number": 42,
+      "format": "problem_solving",
+      "subskill": "percent.group_weighted",
+      "difficulty": "hard",
+      "trap_tags": [
+        "transfer_rate",
+        "gender_base",
+        "ratio_of_rates"
+      ],
+      "stem": "In a class, 40% of students were boys. If some students were transferred to a new section and 30% of the transferred students were boys, what was the ratio of the transfer rate for boys to the transfer rate for girls?",
+      "choices": {
+        "A": "1:4",
+        "B": "2:7",
+        "C": "4:9",
+        "D": "9:14",
+        "E": "9:16"
+      },
+      "answer": "D",
+      "explanation": "Assume 100 students: 40 boys and 60 girls. If x transferred, transferred boys = 0.30x and girls = 0.70x. Rate ratio = (0.30x/40):(0.70x/60) = 18:28 = 9:14.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 135
+    },
+    {
+      "id": "mr-ps-percent-043",
+      "source": "MR",
+      "source_section": "2.2 Percents",
+      "question_number": 43,
+      "format": "problem_solving",
+      "subskill": "percent.percent_change",
+      "difficulty": "medium",
+      "trap_tags": [
+        "fraction_base",
+        "easy_base",
+        "wrong_original_base"
+      ],
+      "stem": "At the beginning of a year, a car was valued at 5/7 of the original price, and at the end of the year, it was valued at 3/5 of the original price. By what percent did the value of the car decrease in the year?",
+      "choices": {
+        "A": "11.11%",
+        "B": "16%",
+        "C": "17.50%",
+        "D": "19%",
+        "E": "22.22%"
+      },
+      "answer": "B",
+      "explanation": "Use original price 35. Beginning value = 25; ending value = 21. Decrease = 4 on base 25, so 4/25 = 16%.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "mr-ps-percent-044",
+      "source": "MR",
+      "source_section": "2.2 Percents",
+      "question_number": 44,
+      "format": "problem_solving",
+      "subskill": "percent.tax_commission_discount_markup",
+      "difficulty": "easy",
+      "trap_tags": [
+        "commission_comparison",
+        "equivalent_offers"
+      ],
+      "stem": "A salesman is offered either 5% commission on monthly sales plus a $500 monthly bonus, or 7% commission on monthly sales with no bonus. At what monthly sales will both offers give the same remuneration?",
+      "choices": {
+        "A": "$22,500",
+        "B": "$25,000",
+        "C": "$32,500",
+        "D": "$35,000",
+        "E": "$40,000"
+      },
+      "answer": "B",
+      "explanation": "Set 5% of sales + 500 = 7% of sales. Then 2% of sales = 500, so sales = 500/0.02 = 25,000.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 75
+    },
+    {
+      "id": "mr-ps-percent-045",
+      "source": "MR",
+      "source_section": "2.2 Percents",
+      "question_number": 45,
+      "format": "problem_solving",
+      "subskill": "percent.apply_change",
+      "difficulty": "medium",
+      "trap_tags": [
+        "simple_annual_growth",
+        "percent_of_group",
+        "time_period"
+      ],
+      "stem": "At the beginning of the year, 35% of company X's 120 customers were retailers, and after 24 months, 25% of its 240 customers were retailers. What was the simple annual percent growth rate in the number of retailers?",
+      "choices": {
+        "A": "14.28%",
+        "B": "21.43%",
+        "C": "24.0%",
+        "D": "30.0%",
+        "E": "37.25%"
+      },
+      "answer": "B",
+      "explanation": "Initial retailers = 35% x 120 = 42. Final retailers = 25% x 240 = 60. Increase = 18 over 2 years, or 9 per year. Annual percent growth = 9/42 = 21.43%.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "mr-ps-percent-046",
+      "source": "MR",
+      "source_section": "2.2 Percents",
+      "question_number": 46,
+      "format": "problem_solving",
+      "subskill": "percent.successive_change",
+      "difficulty": "medium",
+      "trap_tags": [
+        "successive_percent",
+        "maximize_product",
+        "answer_choice_strategy"
+      ],
+      "stem": "Which option gives the highest overall percent increase if the second percent increase is applied to the value obtained after the first percent increase?",
+      "choices": {
+        "A": "10% then 50%",
+        "B": "25% then 35%",
+        "C": "30% then 30%",
+        "D": "40% then 20%",
+        "E": "45% then 15%"
+      },
+      "answer": "C",
+      "explanation": "For two increases x and y, net increase is x + y + xy/100. Since x + y = 60 in every option, maximize xy. The product is largest at 30 x 30.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "mr-ps-percent-047",
+      "source": "MR",
+      "source_section": "2.2 Percents",
+      "question_number": 47,
+      "format": "problem_solving",
+      "subskill": "percent.group_weighted",
+      "difficulty": "easy",
+      "trap_tags": [
+        "weighted_percent",
+        "easy_base"
+      ],
+      "stem": "In a school, 70% of students are boys, and the rest are girls. In a prefect election, 30% of boys and 70% of girls voted for John. What percent of total students voted for John?",
+      "choices": {
+        "A": "37%",
+        "B": "42%",
+        "C": "50%",
+        "D": "58%",
+        "E": "66%"
+      },
+      "answer": "B",
+      "explanation": "Assume 100 students. Boys = 70, girls = 30. John gets 30% x 70 = 21 boy votes and 70% x 30 = 21 girl votes. Total = 42%.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 75
+    },
+    {
+      "id": "mr-ps-percent-048",
+      "source": "MR",
+      "source_section": "2.2 Percents",
+      "question_number": 48,
+      "format": "problem_solving",
+      "subskill": "percent.percent_change",
+      "difficulty": "easy",
+      "trap_tags": [
+        "table_interpretation",
+        "direct_difference",
+        "ugly_numbers"
+      ],
+      "stem": "A state has 23,000 companies from seven regions. Region R has 3,421 companies and Region S has 5,721 companies. By what percent of the total number of companies is Region S greater than Region R?",
+      "choices": {
+        "A": "5%",
+        "B": "10%",
+        "C": "17.5%",
+        "D": "22.5%",
+        "E": "33.33%"
+      },
+      "answer": "B",
+      "explanation": "Difference = 5,721 - 3,421 = 2,300. As a percent of total 23,000, this is 2,300/23,000 = 10%.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 75
+    },
+    {
+      "id": "mr-ds-percent-291",
+      "source": "MR",
+      "source_section": "3.2 Percents",
+      "question_number": 291,
+      "format": "data_sufficiency",
+      "subskill": "percent.basic_percent",
+      "difficulty": "easy",
+      "trap_tags": [
+        "need_part_and_whole"
+      ],
+      "stem": "A broker charges a brokerage that is a fixed percent of the value of a property. The brokerage was what percent of the value of the property?",
+      "statements": {
+        "1": "The property value is $1.8 million.",
+        "2": "The broker charged $3,000 as the brokerage."
+      },
+      "answer": "C",
+      "explanation": "Statement 1 gives only the property value. Statement 2 gives only the brokerage. Together, percent = brokerage/property value x 100, so the answer is C.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 75
+    },
+    {
+      "id": "mr-ds-percent-292",
+      "source": "MR",
+      "source_section": "3.2 Percents",
+      "question_number": 292,
+      "format": "data_sufficiency",
+      "subskill": "percent.group_weighted",
+      "difficulty": "medium",
+      "trap_tags": [
+        "weighted_average_bounds"
+      ],
+      "stem": "Do at least 24 percent of Loral business school students aspire to do masters in economics?",
+      "statements": {
+        "1": "The ratio of male students to female students is 6:11.",
+        "2": "Of the total students, 35% of male students and 25% of female students aspire to do the masters in economics."
+      },
+      "answer": "B",
+      "explanation": "Statement 1 gives no aspiration information. Statement 2 says both male and female aspiration rates are above 24%, so the weighted overall rate must be above 24% regardless of group sizes. Sufficient.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "mr-ds-percent-293",
+      "source": "MR",
+      "source_section": "3.2 Percents",
+      "question_number": 293,
+      "format": "data_sufficiency",
+      "subskill": "percent.percent_change",
+      "difficulty": "easy",
+      "trap_tags": [
+        "need_original_and_change"
+      ],
+      "stem": "By what percent was the price of a smartphone increased?",
+      "statements": {
+        "1": "The price was increased by $40.",
+        "2": "The price after the increase was $400."
+      },
+      "answer": "C",
+      "explanation": "Statement 1 lacks the original price. Statement 2 lacks the increase. Together, original price = 400 - 40 = 360, so percent increase can be found. Answer C.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 75
+    },
+    {
+      "id": "mr-ds-percent-294",
+      "source": "MR",
+      "source_section": "3.2 Percents",
+      "question_number": 294,
+      "format": "data_sufficiency",
+      "subskill": "percent.tax_commission_discount_markup",
+      "difficulty": "medium",
+      "trap_tags": [
+        "tax_added",
+        "yes_no_ds"
+      ],
+      "stem": "Did John pay less than a total of $d for the phone?",
+      "statements": {
+        "1": "The price John paid, excluding 20% sales tax, was $0.85d.",
+        "2": "The price John paid, excluding 20% sales tax, was $170."
+      },
+      "answer": "A",
+      "explanation": "Statement 1 gives total paid = 0.85d x 1.20 = 1.02d, so the answer to the yes/no question is definitely No. Sufficient. Statement 2 gives no value of d, so insufficient.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "mr-ds-percent-295",
+      "source": "MR",
+      "source_section": "3.2 Percents",
+      "question_number": 295,
+      "format": "data_sufficiency",
+      "subskill": "percent.reverse_percent",
+      "difficulty": "easy",
+      "trap_tags": [
+        "percent_more_vs_percent_of"
+      ],
+      "stem": "Does Suzy have 1/3 more marbles than George?",
+      "statements": {
+        "1": "George has 75% of the number of marbles Suzy has.",
+        "2": "Suzy has 133.33% of the number of marbles George has."
+      },
+      "answer": "D",
+      "explanation": "Statement 1: if Suzy has 100, George has 75, so Suzy has 25 more than George, and 25/75 = 1/3. Statement 2 directly says Suzy is about 4/3 of George. Each is sufficient.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 75
+    },
+    {
+      "id": "mr-ds-percent-296",
+      "source": "MR",
+      "source_section": "3.2 Percents",
+      "question_number": 296,
+      "format": "data_sufficiency",
+      "subskill": "percent.tax_commission_discount_markup",
+      "difficulty": "hard",
+      "trap_tags": [
+        "tiered_commission",
+        "threshold_case"
+      ],
+      "stem": "A salesperson is paid a fixed monthly salary of $2,000 and 15% commission on monthly sales over $10,000. What was the total amount paid last month?",
+      "statements": {
+        "1": "The total amount paid was equal to 17.5% of total sales last month.",
+        "2": "The salesperson's total sales last month were $20,000."
+      },
+      "answer": "D",
+      "explanation": "Statement 1 creates a solvable equation and rules out sales at or below 10,000, giving a unique payment. Statement 2 directly gives sales, so payment = 2000 + 15% of 10,000 = 3500. Each is sufficient.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 135
+    },
+    {
+      "id": "mr-ds-percent-297",
+      "source": "MR",
+      "source_section": "3.2 Percents",
+      "question_number": 297,
+      "format": "data_sufficiency",
+      "subskill": "percent.tax_commission_discount_markup",
+      "difficulty": "easy",
+      "trap_tags": [
+        "commission_from_pay",
+        "same_information"
+      ],
+      "stem": "Every month Tim receives a fixed salary of $1,000 and 10% commission on total sales exceeding $10,000. What was Tim's total sales last month?",
+      "statements": {
+        "1": "Last month Tim's fixed salary and commission was $1,500.",
+        "2": "Last month Tim's commission was $500."
+      },
+      "answer": "D",
+      "explanation": "Statement 1 implies commission = 500, so 10% of sales over 10,000 is 500 and sales can be found. Statement 2 directly gives the same commission. Each is sufficient.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 75
+    },
+    {
+      "id": "mr-ds-percent-298",
+      "source": "MR",
+      "source_section": "3.2 Percents",
+      "question_number": 298,
+      "format": "data_sufficiency",
+      "subskill": "percent.tax_commission_discount_markup",
+      "difficulty": "medium",
+      "trap_tags": [
+        "tax_on_two_components"
+      ],
+      "stem": "The total cost for air conditioning consists of air conditioner cost and installation cost. A 10% sales tax is charged on both. If the air conditioner cost excluding tax was $600, what was the total cost including tax?",
+      "statements": {
+        "1": "The sales tax on installation was $6.",
+        "2": "The total sales tax was $66."
+      },
+      "answer": "D",
+      "explanation": "Tax on the air conditioner is 10% of 600 = 60. Statement 1 gives installation tax, so installation cost and total can be found. Statement 2 gives total tax 66, so installation tax is 6. Each is sufficient.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "mr-ds-percent-299",
+      "source": "MR",
+      "source_section": "3.2 Percents",
+      "question_number": 299,
+      "format": "data_sufficiency",
+      "subskill": "percent.group_weighted",
+      "difficulty": "hard",
+      "trap_tags": [
+        "missing_other_group_accuracy",
+        "label_vs_content"
+      ],
+      "stem": "What percent of juice bottles are labeled correctly, meaning Guava-labeled bottles contain guava juice and Orange-labeled bottles contain orange juice?",
+      "statements": {
+        "1": "Of Guava-labeled bottles, 20% have orange juice.",
+        "2": "80% of the bottles are labeled Orange Juice."
+      },
+      "answer": "E",
+      "explanation": "Statement 1 gives correctness for only Guava-labeled bottles. Statement 2 gives label distribution only. Together, we still do not know what percent of Orange-labeled bottles are correct. Insufficient.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 135
+    },
+    {
+      "id": "mr-ds-percent-300",
+      "source": "MR",
+      "source_section": "3.2 Percents",
+      "question_number": 300,
+      "format": "data_sufficiency",
+      "subskill": "percent.percent_change",
+      "difficulty": "medium",
+      "trap_tags": [
+        "relative_share_not_total_change"
+      ],
+      "stem": "From 2001 to 2010, what was the percent increase in total sales revenue of Company X?",
+      "statements": {
+        "1": "Company X's 2001 revenue was 20% of the industry's 2001 revenue.",
+        "2": "Company X's 2010 revenue was 25% of the industry's 2010 revenue."
+      },
+      "answer": "E",
+      "explanation": "Even together, the statements give Company X's share of industry revenue in each year, but not the change in industry revenue. Company X's percent increase cannot be determined.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "mr-ds-percent-301",
+      "source": "MR",
+      "source_section": "3.2 Percents",
+      "question_number": 301,
+      "format": "data_sufficiency",
+      "subskill": "percent.percent_change",
+      "difficulty": "medium",
+      "trap_tags": [
+        "constant_share",
+        "industry_vs_company"
+      ],
+      "stem": "By what percent did the sales revenue of Company X increase from 2001 to 2005?",
+      "statements": {
+        "1": "In both 2001 and 2005, Company X's revenue was 20% of total industry revenue in that year.",
+        "2": "In 2005, total industry revenue was 20% more than in 2001."
+      },
+      "answer": "C",
+      "explanation": "Statement 1 alone lacks industry growth. Statement 2 alone lacks Company X's share. Together, because Company X is the same 20% share in both years, its revenue grows by the same 20% as the industry. Sufficient.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "mr-ds-percent-302",
+      "source": "MR",
+      "source_section": "3.2 Percents",
+      "question_number": 302,
+      "format": "data_sufficiency",
+      "subskill": "percent.reverse_percent",
+      "difficulty": "medium",
+      "trap_tags": [
+        "hypothetical_percent",
+        "actual_percent"
+      ],
+      "stem": "What was the ledger balance in a saving bank account on January 31?",
+      "statements": {
+        "1": "Had the increase from January 1 to January 31 been 15%, the January 31 balance would have been $1,150.",
+        "2": "From January 1 to January 31, the actual increase was 10%."
+      },
+      "answer": "C",
+      "explanation": "Statement 1 gives January 1 balance: 1.15x = 1150, so x = 1000, but not actual January 31 balance. Statement 2 gives actual rate but not starting balance. Together, actual balance = 1.10 x 1000 = 1100.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "mr-ds-percent-303",
+      "source": "MR",
+      "source_section": "3.2 Percents",
+      "question_number": 303,
+      "format": "data_sufficiency",
+      "subskill": "percent.group_weighted",
+      "difficulty": "hard",
+      "trap_tags": [
+        "net_income",
+        "unknown_tax_share"
+      ],
+      "stem": "Mark's net income equals salary less taxes. By what percent did Mark's net income increase or decrease on January 1, 2016?",
+      "statements": {
+        "1": "Mark's salary increased by 10% on January 1, 2016.",
+        "2": "Mark's taxes increased by 15% on January 1, 2016."
+      },
+      "answer": "E",
+      "explanation": "Even together, we do not know Mark's starting salary, starting taxes, or tax as a share of salary. Different starting tax burdens produce different net-income percent changes.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 135
+    },
+    {
+      "id": "mr-ds-percent-304",
+      "source": "MR",
+      "source_section": "3.2 Percents",
+      "question_number": 304,
+      "format": "data_sufficiency",
+      "subskill": "percent.overlapping_groups",
+      "difficulty": "medium",
+      "trap_tags": [
+        "overlap_unknown",
+        "do_not_assume_independence"
+      ],
+      "stem": "How many male teachers in a school of 80 teachers have a master's degree?",
+      "statements": {
+        "1": "50% of all teachers have a master's degree.",
+        "2": "50% of all teachers are male."
+      },
+      "answer": "E",
+      "explanation": "Statement 1 gives total master's degree holders; statement 2 gives total males. Even together, the overlap between male and master's degree is unknown. Insufficient.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "mr-ds-percent-305",
+      "source": "MR",
+      "source_section": "3.2 Percents",
+      "question_number": 305,
+      "format": "data_sufficiency",
+      "subskill": "percent.percent_change",
+      "difficulty": "medium",
+      "trap_tags": [
+        "sum_vs_individual",
+        "same_growth_rate"
+      ],
+      "stem": "If the numbers of students in School A and School B in 2015 were each 10% higher than their respective numbers in 2014, what was School A's number of students in 2014?",
+      "statements": {
+        "1": "The sum of School A's and School B's 2014 students was 1,000.",
+        "2": "The sum of School A's and School B's 2015 students was 1,100."
+      },
+      "answer": "E",
+      "explanation": "Each statement gives only the combined total, and because both schools grew by the same 10%, the two statements imply the same combined information. School A's individual 2014 count remains unknown.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "mr-ds-percent-306",
+      "source": "MR",
+      "source_section": "3.2 Percents",
+      "question_number": 306,
+      "format": "data_sufficiency",
+      "subskill": "percent.inequality",
+      "difficulty": "medium",
+      "trap_tags": [
+        "yes_no_ds",
+        "algebraic_threshold"
+      ],
+      "stem": "Is 25% of n greater than 20% of the sum of n and 1/2?",
+      "statements": {
+        "1": "0 < n < 1",
+        "2": "n > 0.5"
+      },
+      "answer": "A",
+      "explanation": "Inequality: 0.25n > 0.20(n + 0.5) gives 0.05n > 0.1, so n > 2. Statement 1 guarantees No, so sufficient. Statement 2 allows values below and above 2, so insufficient.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "mr-ds-percent-307",
+      "source": "MR",
+      "source_section": "3.2 Percents",
+      "question_number": 307,
+      "format": "data_sufficiency",
+      "subskill": "percent.reverse_percent",
+      "difficulty": "medium",
+      "trap_tags": [
+        "percent_greater",
+        "percent_less"
+      ],
+      "stem": "If x and z are positive, is 100% of x equal to 33.33% of z?",
+      "statements": {
+        "1": "z is 200% greater than x.",
+        "2": "x is 75% less than (x + z)."
+      },
+      "answer": "D",
+      "explanation": "The question asks whether x = z/3. Statement 1 says z = 3x, sufficient Yes. Statement 2 says x = 25% of x + z, so 4x = x + z and z = 3x, also sufficient.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "mr-ds-percent-308",
+      "source": "MR",
+      "source_section": "3.2 Percents",
+      "question_number": 308,
+      "format": "data_sufficiency",
+      "subskill": "percent.group_weighted",
+      "difficulty": "medium",
+      "trap_tags": [
+        "total_split",
+        "relation_between_parts"
+      ],
+      "stem": "For an office, total expenditure for computers, software, and printers was $54,000. What was the expenditure on computers?",
+      "statements": {
+        "1": "Printer expenditure was 30% greater than software expenditure.",
+        "2": "The total of software and printer expenditure was 65% less than computer expenditure."
+      },
+      "answer": "B",
+      "explanation": "Statement 1 only relates printers and software, not computers. Statement 2 says software + printers = 35% of computers. With total 54,000, computers + 0.35 computers = 54,000, so computers can be found. Sufficient.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "mr-ds-percent-309",
+      "source": "MR",
+      "source_section": "3.2 Percents",
+      "question_number": 309,
+      "format": "data_sufficiency",
+      "subskill": "percent.tax_commission_discount_markup",
+      "difficulty": "medium",
+      "trap_tags": [
+        "missing_new_base"
+      ],
+      "stem": "In 2001, John paid 5% of his taxable income as taxes. In 2002, what percent of his taxable income did he pay as taxes?",
+      "statements": {
+        "1": "In 2001, John's taxable income was $40,000.",
+        "2": "In 2002, John paid $250 more in tax than in 2001."
+      },
+      "answer": "E",
+      "explanation": "Together, taxes in 2001 can be found and then 2002 taxes can be found, but 2002 taxable income is unknown. Therefore the 2002 tax percent cannot be determined.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "mr-ds-percent-310",
+      "source": "MR",
+      "source_section": "3.2 Percents",
+      "question_number": 310,
+      "format": "data_sufficiency",
+      "subskill": "percent.percent_change",
+      "difficulty": "medium",
+      "trap_tags": [
+        "old_base_tax",
+        "yes_no_ds"
+      ],
+      "stem": "In 2001, Joe paid 5.1% of his income in taxes. In 2002, did Joe pay less than 5.1% of his income in taxes?",
+      "statements": {
+        "1": "From 2001 to 2002, Joe's income increased by 10%.",
+        "2": "Taxes paid in 2002 are equivalent to 3.4% of Joe's income in 2001."
+      },
+      "answer": "C",
+      "explanation": "Statement 1 lacks 2002 taxes. Statement 2 lacks 2002 income. Together, if 2001 income is 100, 2002 income is 110 and 2002 taxes are 3.4, so tax rate is 3.4/110, definitely less than 5.1%. Sufficient.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "mr-ds-percent-311",
+      "source": "MR",
+      "source_section": "3.2 Percents",
+      "question_number": 311,
+      "format": "data_sufficiency",
+      "subskill": "percent.successive_change",
+      "difficulty": "medium",
+      "trap_tags": [
+        "multi_period_growth",
+        "either_statement_sufficient"
+      ],
+      "stem": "In 2005, there were 1,050 students at a school. If the number increased by 50% from 1995 to 2000, by what percent did it increase from 2000 to 2005?",
+      "statements": {
+        "1": "The number of students increased by 110% from 1995 to 2005.",
+        "2": "There were 500 students in 1995."
+      },
+      "answer": "D",
+      "explanation": "Statement 1 with 2005 total gives 1995 count, then 2000 count via 50% increase, so sufficient. Statement 2 directly gives 1995 count, then 2000 count, and 2005 is given. Each is sufficient.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "mr-ds-percent-312",
+      "source": "MR",
+      "source_section": "3.2 Percents",
+      "question_number": 312,
+      "format": "data_sufficiency",
+      "subskill": "percent.ratio_percent",
+      "difficulty": "easy",
+      "trap_tags": [
+        "common_base",
+        "percent_more"
+      ],
+      "stem": "In 2001, what was the ratio of the number of employees in Company A to the number of employees in Company B?",
+      "statements": {
+        "1": "In 2001, Company A had 60% more employees than Company B had in 2000.",
+        "2": "In 2001, Company B had 20% more employees than it had in 2000."
+      },
+      "answer": "C",
+      "explanation": "Statement 1 relates A2001 to B2000 only. Statement 2 relates B2001 to B2000 only. Together, A2001 = 1.6B2000 and B2001 = 1.2B2000, so A:B = 1.6:1.2 = 4:3.",
+      "topic": "Percentages",
+      "pool": "source_validated",
+      "time_target_sec": 75
+    },
+    {
+      "id": "og2024-quant-007",
+      "question_number": 7,
+      "format": "problem_solving",
+      "subskill": "percent.percent_change",
+      "difficulty": "easy",
+      "trap_tags": [
+        "percent_decrease",
+        "wrong_base"
+      ],
+      "stem": "The price of a coat is $500. If the price is reduced by $150, by what percent is the price reduced?",
+      "choices": {
+        "A": "10%",
+        "B": "15%",
+        "C": "20%",
+        "D": "25%",
+        "E": "30%"
+      },
+      "answer": "E",
+      "explanation": "Percent decrease is reduction/original price = 150/500 = 30%.",
+      "topic": "Percentages",
+      "source": "GMAT Official Guide 2024-2025",
+      "pool": "source_validated",
+      "time_target_sec": 75
+    },
+    {
+      "id": "og2024-quant-016",
+      "question_number": 16,
+      "format": "problem_solving",
+      "subskill": "percent.basic_percent",
+      "difficulty": "easy",
+      "trap_tags": [
+        "percent_to_decimal"
+      ],
+      "stem": "125% of 5 equals what?",
+      "choices": {
+        "A": "5.125",
+        "B": "5.25",
+        "C": "6",
+        "D": "6.125",
+        "E": "6.25"
+      },
+      "answer": "E",
+      "explanation": "125% = 1.25, and 1.25 x 5 = 6.25.",
+      "topic": "Percentages",
+      "source": "GMAT Official Guide 2024-2025",
+      "pool": "source_validated",
+      "time_target_sec": 75
+    },
+    {
+      "id": "og2024-quant-019",
+      "question_number": 19,
+      "format": "problem_solving",
+      "subskill": "percent.part_whole",
+      "difficulty": "easy",
+      "trap_tags": [
+        "round_trip_base",
+        "percent_of_half"
+      ],
+      "stem": "A technician makes a round trip to and from a service center by the same route. If the technician completes the drive to the center and then completes 10% of the drive from the center, what percent of the round trip has the technician completed?",
+      "choices": {
+        "A": "5%",
+        "B": "10%",
+        "C": "25%",
+        "D": "40%",
+        "E": "55%"
+      },
+      "answer": "E",
+      "explanation": "The trip to the center is 50% of the round trip. Ten percent of the return drive is 10% of the other 50%, or 5% of the round trip. Total completed = 50% + 5% = 55%.",
+      "topic": "Percentages",
+      "source": "GMAT Official Guide 2024-2025",
+      "pool": "source_validated",
+      "time_target_sec": 75
+    },
+    {
+      "id": "og2024-quant-031",
+      "question_number": 31,
+      "format": "problem_solving",
+      "subskill": "percent.algebraic_percent",
+      "difficulty": "medium",
+      "trap_tags": [
+        "expression_as_percent",
+        "common_denominator"
+      ],
+      "stem": "If x > 0, x/50 + x/25 is what percent of x?",
+      "choices": {
+        "A": "6%",
+        "B": "25%",
+        "C": "37%",
+        "D": "60%",
+        "E": "75%"
+      },
+      "answer": "A",
+      "explanation": "x/50 + x/25 = x/50 + 2x/50 = 3x/50 = 0.06x, which is 6% of x.",
+      "topic": "Percentages",
+      "source": "GMAT Official Guide 2024-2025",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "og2024-quant-033",
+      "question_number": 33,
+      "format": "problem_solving",
+      "subskill": "percent.discount",
+      "difficulty": "easy",
+      "trap_tags": [
+        "discount_applies_to_one_group"
+      ],
+      "stem": "Cheryl purchased 5 identical hollow pine doors and 6 identical solid oak doors. Each solid oak door regularly cost twice as much as each hollow pine door, but Cheryl received 25% off each oak door. If each pine door regularly cost $40, what was the total price of all 11 doors?",
+      "choices": {
+        "A": "$320",
+        "B": "$540",
+        "C": "$560",
+        "D": "$620",
+        "E": "$680"
+      },
+      "answer": "C",
+      "explanation": "Five pine doors cost 5 x 40 = 200. Each oak door regularly costs 80, and after a 25% discount costs 0.75 x 80 = 60. Six oak doors cost 360. Total = 200 + 360 = 560.",
+      "topic": "Percentages",
+      "source": "GMAT Official Guide 2024-2025",
+      "pool": "source_validated",
+      "time_target_sec": 75
+    },
+    {
+      "id": "og2024-quant-049",
+      "question_number": 49,
+      "format": "problem_solving",
+      "subskill": "percent.apply_change",
+      "difficulty": "easy",
+      "trap_tags": [
+        "average_changes_by_same_percent"
+      ],
+      "stem": "The sum of the weekly salaries of 5 employees is $3,250. If each salary increases by 10%, then the average weekly salary per employee will increase by how much?",
+      "choices": {
+        "A": "$52.50",
+        "B": "$55.00",
+        "C": "$57.50",
+        "D": "$62.50",
+        "E": "$65.00"
+      },
+      "answer": "E",
+      "explanation": "Original average is 3250/5 = 650. If every salary increases by 10%, the average also increases by 10%. Increase = 10% of 650 = 65.",
+      "topic": "Percentages",
+      "source": "GMAT Official Guide 2024-2025",
+      "pool": "source_validated",
+      "time_target_sec": 75
+    },
+    {
+      "id": "og2024-quant-067",
+      "question_number": 67,
+      "format": "problem_solving",
+      "subskill": "percent.percent_of_percent",
+      "difficulty": "medium",
+      "trap_tags": [
+        "percent_of_subgroup",
+        "reverse_percent"
+      ],
+      "stem": "Of the land owned by a farmer, 90% was cleared for planting. Of the cleared land, 40% was planted with soybeans and 50% with wheat. If the remaining 720 acres of cleared land was planted with corn, how many acres did the farmer own?",
+      "choices": {
+        "A": "5,832",
+        "B": "6,480",
+        "C": "7,200",
+        "D": "8,000",
+        "E": "8,889"
+      },
+      "answer": "D",
+      "explanation": "Corn is 10% of the cleared land. Cleared land is 90% of all land, so corn is 10% x 90% = 9% of all land. If 720 acres is 9%, total land is 720/0.09 = 8,000.",
+      "topic": "Percentages",
+      "source": "GMAT Official Guide 2024-2025",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "og2024-quant-083",
+      "question_number": 83,
+      "format": "problem_solving",
+      "subskill": "percent.reverse_percent",
+      "difficulty": "easy",
+      "trap_tags": [
+        "percent_more",
+        "new_value_given"
+      ],
+      "stem": "Company P had 15% more employees in December than it had in January. If Company P had 460 employees in December, how many employees did it have in January?",
+      "choices": {
+        "A": "391",
+        "B": "400",
+        "C": "410",
+        "D": "423",
+        "E": "445"
+      },
+      "answer": "B",
+      "explanation": "December is 115% of January. January employees = 460/1.15 = 400.",
+      "topic": "Percentages",
+      "source": "GMAT Official Guide 2024-2025",
+      "pool": "source_validated",
+      "time_target_sec": 75
+    },
+    {
+      "id": "og2024-quant-086",
+      "question_number": 86,
+      "format": "problem_solving",
+      "subskill": "percent.percent_change",
+      "difficulty": "easy",
+      "trap_tags": [
+        "dosage_rate",
+        "wrong_base"
+      ],
+      "stem": "A doctor prescribed 18 cubic centimeters of a drug to a patient whose body weight was 120 pounds. If the typical dosage is 2 cubic centimeters per 15 pounds, by what percent was the prescribed dosage greater than the typical dosage?",
+      "choices": {
+        "A": "8%",
+        "B": "9%",
+        "C": "11%",
+        "D": "12.5%",
+        "E": "14.8%"
+      },
+      "answer": "D",
+      "explanation": "Typical dosage for 120 pounds is 2 x (120/15) = 16. The prescription is 2 more than typical, and 2/16 = 12.5%.",
+      "topic": "Percentages",
+      "source": "GMAT Official Guide 2024-2025",
+      "pool": "source_validated",
+      "time_target_sec": 75
+    },
+    {
+      "id": "og2024-quant-091",
+      "question_number": 91,
+      "format": "problem_solving",
+      "subskill": "percent.percent_of_percent",
+      "difficulty": "easy",
+      "trap_tags": [
+        "reverse_percent",
+        "percent_of_percent"
+      ],
+      "stem": "Sixty percent of the people who responded to a company's advertisement were interviewed over the phone. Twenty percent of those interviewed, that is, 3 people, were asked to come for a personal interview. How many people responded to the advertisement?",
+      "choices": {
+        "A": "16",
+        "B": "20",
+        "C": "25",
+        "D": "40",
+        "E": "64"
+      },
+      "answer": "C",
+      "explanation": "The 3 people are 20% of 60% of all respondents, or 12% of respondents. Total respondents = 3/0.12 = 25.",
+      "topic": "Percentages",
+      "source": "GMAT Official Guide 2024-2025",
+      "pool": "source_validated",
+      "time_target_sec": 75
+    },
+    {
+      "id": "og2024-quant-093",
+      "question_number": 93,
+      "format": "problem_solving",
+      "subskill": "percent.basic_percent",
+      "difficulty": "easy",
+      "trap_tags": [
+        "small_percent"
+      ],
+      "stem": "Of the 2,500 tons of ore mined daily at a quarry, 0.4% results in a certain pure metal. In how many days will the total pure metal produced equal the daily amount of ore mined?",
+      "choices": {
+        "A": "10",
+        "B": "100",
+        "C": "250",
+        "D": "400",
+        "E": "1,000"
+      },
+      "answer": "C",
+      "explanation": "Daily pure metal = 0.4% x 2,500 = 0.004 x 2,500 = 10 tons. To produce 2,500 tons takes 2,500/10 = 250 days.",
+      "topic": "Percentages",
+      "source": "GMAT Official Guide 2024-2025",
+      "pool": "source_validated",
+      "time_target_sec": 75
+    },
+    {
+      "id": "og2024-quant-098",
+      "question_number": 98,
+      "format": "problem_solving",
+      "subskill": "percent.tax_commission_discount_markup",
+      "difficulty": "medium",
+      "trap_tags": [
+        "tiered_commission",
+        "excess_only"
+      ],
+      "stem": "An auction house charges 15% commission on the first $50,000 of an item's sale price, plus 10% on the amount above $50,000. What was the sale price of a painting for which the total commission was $24,000?",
+      "choices": {
+        "A": "$115,000",
+        "B": "$160,000",
+        "C": "$215,000",
+        "D": "$240,000",
+        "E": "$365,000"
+      },
+      "answer": "C",
+      "explanation": "Commission on the first 50,000 is 7,500. Remaining commission is 24,000 - 7,500 = 16,500, which is 10% of the excess sale price. Excess = 165,000, so sale price = 50,000 + 165,000 = 215,000.",
+      "topic": "Percentages",
+      "source": "GMAT Official Guide 2024-2025",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "og2024-quant-113",
+      "question_number": 113,
+      "format": "problem_solving",
+      "subskill": "percent.group_weighted",
+      "difficulty": "medium",
+      "trap_tags": [
+        "complement_group",
+        "algebra_expression"
+      ],
+      "stem": "In an election, Ms. Robbins received 8,000 votes from independent voters and 10% of the votes from voters registered with a political party. If N is the total votes cast and 40% were cast by independent voters, which expression represents the number of votes Ms. Robbins received?",
+      "choices": {
+        "A": "0.06N + 3,200",
+        "B": "0.1N + 7,200",
+        "C": "0.4N + 7,200",
+        "D": "0.1N + 8,000",
+        "E": "0.06N + 8,000"
+      },
+      "answer": "E",
+      "explanation": "If 40% were independent, then 60% were party-registered. Ms. Robbins received 10% of that 60%, or 0.06N, plus 8,000 independent votes. Total = 0.06N + 8,000.",
+      "topic": "Percentages",
+      "source": "GMAT Official Guide 2024-2025",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "og2024-quant-123",
+      "question_number": 123,
+      "format": "problem_solving",
+      "subskill": "percent.percent_more",
+      "difficulty": "easy",
+      "trap_tags": [
+        "percent_more_than"
+      ],
+      "stem": "Last year Joe grew 1 inch and Sally grew 200% more than Joe grew. How many inches did Sally grow last year?",
+      "choices": {
+        "A": "0",
+        "B": "1",
+        "C": "2",
+        "D": "3",
+        "E": "4"
+      },
+      "answer": "D",
+      "explanation": "Sally grew Joe's 1 inch plus 200% of Joe's 1 inch: 1 + 2(1) = 3 inches.",
+      "topic": "Percentages",
+      "source": "GMAT Official Guide 2024-2025",
+      "pool": "source_validated",
+      "time_target_sec": 75
+    },
+    {
+      "id": "og2024-quant-124",
+      "question_number": 124,
+      "format": "problem_solving",
+      "subskill": "percent.part_whole",
+      "difficulty": "medium",
+      "trap_tags": [
+        "partial_table",
+        "conditional_fraction"
+      ],
+      "stem": "A survey table lists four promotional techniques and the percent of consumers choosing each: Television ads 35%, Coupons 22%, Store displays 18%, and Samples 15%. Of consumers who indicated one of these four techniques, what fraction indicated either coupons or store displays?",
+      "choices": {
+        "A": "2/7",
+        "B": "1/3",
+        "C": "2/5",
+        "D": "4/9",
+        "E": "1/2"
+      },
+      "answer": "D",
+      "explanation": "The four listed techniques account for 35 + 22 + 18 + 15 = 90% of consumers. Coupons or store displays account for 22 + 18 = 40%. Conditional fraction = 40/90 = 4/9.",
+      "topic": "Percentages",
+      "source": "GMAT Official Guide 2024-2025",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "og2024-quant-139",
+      "question_number": 139,
+      "format": "problem_solving",
+      "subskill": "percent.percent_change",
+      "difficulty": "medium",
+      "trap_tags": [
+        "table_interpretation",
+        "threshold_comparison"
+      ],
+      "stem": "A company table shows budgeted and spent amounts: Payroll budgeted $110,000 and spent $117,000; Taxes budgeted $40,000 and spent $42,000; Insurance budgeted $2,500 and spent $2,340. For which accounts did the amount spent differ from the amount budgeted by more than 6% of the amount budgeted?",
+      "choices": {
+        "A": "Payroll only",
+        "B": "Taxes only",
+        "C": "Insurance only",
+        "D": "Payroll and Insurance",
+        "E": "Taxes and Insurance"
+      },
+      "answer": "D",
+      "explanation": "Payroll difference is 7,000, greater than 6% of 110,000 = 6,600. Taxes difference is 2,000, less than 6% of 40,000 = 2,400. Insurance difference is 160, greater than 6% of 2,500 = 150. So Payroll and Insurance.",
+      "topic": "Percentages",
+      "source": "GMAT Official Guide 2024-2025",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "og2024-quant-162",
+      "question_number": 162,
+      "format": "problem_solving",
+      "subskill": "percent.percent_change",
+      "difficulty": "medium",
+      "trap_tags": [
+        "new_base",
+        "successive_reference"
+      ],
+      "stem": "At the end of the first quarter, a mutual fund share price was 20% higher than at the beginning of the year. At the end of the second quarter, it was 50% higher than at the beginning of the year. What was the percent increase from the end of the first quarter to the end of the second quarter?",
+      "choices": {
+        "A": "20%",
+        "B": "25%",
+        "C": "30%",
+        "D": "33%",
+        "E": "40%"
+      },
+      "answer": "B",
+      "explanation": "Use beginning price 100. End of Q1 = 120; end of Q2 = 150. Increase from Q1 to Q2 is 30 on a base of 120, so 30/120 = 25%.",
+      "topic": "Percentages",
+      "source": "GMAT Official Guide 2024-2025",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "og2024-quant-167",
+      "question_number": 167,
+      "format": "problem_solving",
+      "subskill": "percent.reverse_percent",
+      "difficulty": "medium",
+      "trap_tags": [
+        "same_value_two_bases",
+        "percent_greater"
+      ],
+      "stem": "The charge for a single room at Hotel P is 25% less than at Hotel R and 10% less than at Hotel G. The charge at Hotel R is what percent greater than the charge at Hotel G?",
+      "choices": {
+        "A": "15%",
+        "B": "20%",
+        "C": "40%",
+        "D": "50%",
+        "E": "150%"
+      },
+      "answer": "B",
+      "explanation": "Let P be the price at Hotel P. Since P = 0.75R and P = 0.90G, R = P/0.75 and G = P/0.90. Thus R/G = (P/0.75)/(P/0.90) = 0.90/0.75 = 1.2, so R is 20% greater than G.",
+      "topic": "Percentages",
+      "source": "GMAT Official Guide 2024-2025",
+      "pool": "source_validated",
+      "time_target_sec": 105
+    },
+    {
+      "id": "og2024-quant-189",
+      "question_number": 189,
+      "format": "problem_solving",
+      "subskill": "percent.percent_change",
+      "difficulty": "easy",
+      "trap_tags": [
+        "approximation",
+        "wrong_base"
+      ],
+      "stem": "A store reported total sales of $385 million for February of this year. If total sales for the same month last year were $320 million, approximately what was the percent increase in sales?",
+      "choices": {
+        "A": "2%",
+        "B": "17%",
+        "C": "20%",
+        "D": "65%",
+        "E": "83%"
+      },
+      "answer": "C",
+      "explanation": "Increase = 385 - 320 = 65. Percent increase = 65/320 ≈ 20%.",
+      "topic": "Percentages",
+      "source": "GMAT Official Guide 2024-2025",
+      "pool": "source_validated",
+      "time_target_sec": 75
+    },
+    {
+      "id": "og2024-quant-203",
+      "question_number": 203,
+      "format": "problem_solving",
+      "subskill": "percent.group_weighted",
+      "difficulty": "hard",
+      "trap_tags": [
+        "rate_change_with_population_change",
+        "easy_base"
+      ],
+      "stem": "In Country C, the unemployment rate among construction workers dropped from 16% in 1992 to 9% in 1996. If the number of construction workers was 20% greater in 1996 than in 1992, what was the approximate percent change in the number of unemployed construction workers?",
+      "choices": {
+        "A": "50% decrease",
+        "B": "30% decrease",
+        "C": "15% decrease",
+        "D": "30% increase",
+        "E": "55% increase"
+      },
+      "answer": "B",
+      "explanation": "Use 100 workers in 1992. Unemployed = 16. In 1996 there are 120 workers and 9% unemployed, so unemployed = 10.8. Change = 10.8 - 16 = -5.2. Percent change = -5.2/16 = -32.5%, approximately a 30% decrease.",
+      "topic": "Percentages",
+      "source": "GMAT Official Guide 2024-2025",
+      "pool": "source_validated",
+      "time_target_sec": 135
+    },
+    {
+      "id": "og2024-quant-206",
+      "question_number": 206,
+      "format": "problem_solving",
+      "subskill": "percent.percent_change",
+      "difficulty": "hard",
+      "trap_tags": [
+        "ratio_change",
+        "wrong_base"
+      ],
+      "stem": "A pharmaceutical company received $3 million in royalties on the first $20 million in sales and $9 million on the next $108 million in sales. By approximately what percent did the ratio of royalties to sales decrease from the first sales group to the next?",
+      "choices": {
+        "A": "8%",
+        "B": "15%",
+        "C": "45%",
+        "D": "52%",
+        "E": "56%"
+      },
+      "answer": "C",
+      "explanation": "First ratio = 3/20 = 0.15. Second ratio = 9/108 = 1/12 ≈ 0.0833. Decrease = 0.0667. Percent decrease = 0.0667/0.15 ≈ 44.4%, about 45%.",
+      "topic": "Percentages",
+      "source": "GMAT Official Guide 2024-2025",
+      "pool": "source_validated",
+      "time_target_sec": 135
+    },
+    {
+      "id": "og2024-quant-241",
+      "question_number": 241,
+      "format": "problem_solving",
+      "subskill": "percent.profit_loss",
+      "difficulty": "hard",
+      "trap_tags": [
+        "markup_reverse",
+        "refund_loss",
+        "overall_profit"
+      ],
+      "stem": "A dealer ordered 60 cameras to be sold for $250 each, which represents a 20% markup over the dealer's initial cost per camera. Of the cameras ordered, 6 were never sold and were returned for a refund of 50% of the dealer's initial cost. What was the dealer's approximate profit or loss as a percent of initial cost for the 60 cameras?",
+      "choices": {
+        "A": "7% loss",
+        "B": "13% loss",
+        "C": "7% profit",
+        "D": "13% profit",
+        "E": "15% profit"
+      },
+      "answer": "D",
+      "explanation": "If $250 is 120% of cost, cost per camera is 250/1.2 = 208.33. Total initial cost for 60 is 12,500. Revenue from 54 sold cameras is 54 x 250 = 13,500. Refund for 6 cameras is 6 x 0.5 x 208.33 = 625. Total recovered = 14,125. Profit = 1,625, and 1,625/12,500 = 13% profit.",
+      "topic": "Percentages",
+      "source": "GMAT Official Guide 2024-2025",
+      "pool": "source_validated",
+      "time_target_sec": 135
+    },
+    {
+      "id": "og2015-ps-006",
+      "format": "problem_solving",
+      "question_number": 6,
+      "subskill": "percent.reverse_percent",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "A rainstorm increased the amount of water stored in State J reservoirs from 124 billion gallons to 138 billion gallons. If the storm increased the amount of water in the reservoirs to 82 percent of total capacity, approximately how many billion gallons of water were the reservoirs short of total capacity prior to the storm?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "9"
+        },
+        {
+          "label": "B",
+          "text": "14"
+        },
+        {
+          "label": "C",
+          "text": "25"
+        },
+        {
+          "label": "D",
+          "text": "30"
+        },
+        {
+          "label": "E",
+          "text": "44"
+        }
+      ],
+      "answer": "E",
+      "explanation": "After the storm, 138 is 82% of capacity, so capacity is about 138/0.82 = 168.3. Before the storm the reservoirs had 124, so they were short about 168.3 - 124 = 44.3 billion gallons.",
+      "trap_tags": [
+        "reverse_percent",
+        "wrong_base"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ps-011",
+      "format": "problem_solving",
+      "question_number": 11,
+      "subskill": "percent.tax",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "When Leo imported a certain item, he paid a 7 percent import tax on the portion of the total value of the item in excess of $1,000. If the amount of the import tax that Leo paid was $87.50, what was the total value of the item?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "$1,600"
+        },
+        {
+          "label": "B",
+          "text": "$1,850"
+        },
+        {
+          "label": "C",
+          "text": "$2,250"
+        },
+        {
+          "label": "D",
+          "text": "$2,400"
+        },
+        {
+          "label": "E",
+          "text": "$2,750"
+        }
+      ],
+      "answer": "C",
+      "explanation": "$87.50 is 7% of the value above $1,000. The excess value is 87.50/0.07 = 1,250, so the total value is 1,000 + 1,250 = 2,250.",
+      "trap_tags": [
+        "taxable_portion",
+        "wrong_base"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ps-019",
+      "format": "problem_solving",
+      "question_number": 19,
+      "subskill": "percent.remaining",
+      "difficulty": "easy",
+      "time_target_sec": 75,
+      "stem": "A bakery opened yesterday with its daily supply of 40 dozen rolls. Half of the rolls were sold by noon, and 80 percent of the remaining rolls were sold between noon and closing time. How many dozen rolls had not been sold when the bakery closed yesterday?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "1"
+        },
+        {
+          "label": "B",
+          "text": "2"
+        },
+        {
+          "label": "C",
+          "text": "3"
+        },
+        {
+          "label": "D",
+          "text": "4"
+        },
+        {
+          "label": "E",
+          "text": "5"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Half of 40 dozen leaves 20 dozen. If 80% of those were sold, then 20% remained: 0.20 × 20 = 4 dozen.",
+      "trap_tags": [
+        "remaining_base"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ps-021",
+      "format": "problem_solving",
+      "question_number": 21,
+      "subskill": "percent.core",
+      "difficulty": "easy",
+      "time_target_sec": 60,
+      "stem": "150 is what percent of 30?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "20%"
+        },
+        {
+          "label": "B",
+          "text": "50%"
+        },
+        {
+          "label": "C",
+          "text": "200%"
+        },
+        {
+          "label": "D",
+          "text": "250%"
+        },
+        {
+          "label": "E",
+          "text": "500%"
+        }
+      ],
+      "answer": "E",
+      "explanation": "150/30 = 5, and 5 = 500%.",
+      "trap_tags": [
+        "percent_greater_than_100"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ps-025",
+      "format": "problem_solving",
+      "question_number": 25,
+      "subskill": "percent.sets",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "Of the 50 researchers in a workgroup, 40 percent will be assigned to Team A and the remaining 60 percent to Team B. However, 70 percent of the researchers prefer Team A and 30 percent prefer Team B. What is the lowest possible number of researchers who will NOT be assigned to the team they prefer?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "15"
+        },
+        {
+          "label": "B",
+          "text": "20"
+        },
+        {
+          "label": "C",
+          "text": "25"
+        },
+        {
+          "label": "D",
+          "text": "30"
+        },
+        {
+          "label": "E",
+          "text": "35"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Team A has 40% of 50 = 20 spots, but 70% of 50 = 35 researchers prefer A. At least 35 - 20 = 15 of those who prefer A cannot get A.",
+      "trap_tags": [
+        "capacity_constraint",
+        "percent_to_count"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ps-031",
+      "format": "problem_solving",
+      "question_number": 31,
+      "subskill": "percent.successive_change",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "Lucy invested $10,000 in a mutual fund three years ago. The value increased by 10 percent during the first year, increased by 5 percent during the second year, and decreased by 10 percent during the third year. What is the value of the account today?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "$10,350"
+        },
+        {
+          "label": "B",
+          "text": "$10,395"
+        },
+        {
+          "label": "C",
+          "text": "$10,500"
+        },
+        {
+          "label": "D",
+          "text": "$10,950"
+        },
+        {
+          "label": "E",
+          "text": "$11,500"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Apply multipliers in order: 10,000 × 1.10 × 1.05 × 0.90 = 10,395.",
+      "trap_tags": [
+        "successive_change",
+        "added_percents"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ps-057",
+      "format": "problem_solving",
+      "question_number": 57,
+      "subskill": "percent.reverse_percent",
+      "difficulty": "easy",
+      "time_target_sec": 75,
+      "stem": "Company P had 15 percent more employees in December than it had in January. If Company P had 460 employees in December, how many employees did it have in January?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "391"
+        },
+        {
+          "label": "B",
+          "text": "400"
+        },
+        {
+          "label": "C",
+          "text": "410"
+        },
+        {
+          "label": "D",
+          "text": "529"
+        },
+        {
+          "label": "E",
+          "text": "545"
+        }
+      ],
+      "answer": "B",
+      "explanation": "December = 115% of January. January = 460/1.15 = 400.",
+      "trap_tags": [
+        "reverse_percent",
+        "wrong_base"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ps-058",
+      "format": "problem_solving",
+      "question_number": 58,
+      "subskill": "percent.core",
+      "difficulty": "easy",
+      "time_target_sec": 75,
+      "stem": "A glass was filled with 10 ounces of water, and 0.01 ounce evaporated each day during a 20-day period. What percent of the original amount evaporated during this period?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "0.002%"
+        },
+        {
+          "label": "B",
+          "text": "0.02%"
+        },
+        {
+          "label": "C",
+          "text": "0.2%"
+        },
+        {
+          "label": "D",
+          "text": "2%"
+        },
+        {
+          "label": "E",
+          "text": "20%"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Total evaporated = 0.01 × 20 = 0.20 ounce. As a percent of 10 ounces, 0.20/10 = 0.02 = 2%.",
+      "trap_tags": [
+        "decimal_conversion",
+        "wrong_base"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ps-071",
+      "format": "problem_solving",
+      "question_number": 71,
+      "subskill": "percent.comparison",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "Of 2,420 stocks, the number that closed higher today was 20 percent greater than the number that closed lower. How many closed higher?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "484"
+        },
+        {
+          "label": "B",
+          "text": "726"
+        },
+        {
+          "label": "C",
+          "text": "1,100"
+        },
+        {
+          "label": "D",
+          "text": "1,320"
+        },
+        {
+          "label": "E",
+          "text": "1,694"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Let lower = n, so higher = 1.2n. Then n + 1.2n = 2,420, so 2.2n = 2,420 and n = 1,100. Higher = 1.2 × 1,100 = 1,320.",
+      "trap_tags": [
+        "percent_greater_than",
+        "ratio_setup"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ps-094",
+      "format": "problem_solving",
+      "question_number": 94,
+      "subskill": "percent.percent_change",
+      "difficulty": "easy",
+      "time_target_sec": 75,
+      "stem": "A store reported total sales of $385 million for February this year. If total sales for the same month last year were $320 million, approximately what was the percent increase?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "2%"
+        },
+        {
+          "label": "B",
+          "text": "17%"
+        },
+        {
+          "label": "C",
+          "text": "20%"
+        },
+        {
+          "label": "D",
+          "text": "65%"
+        },
+        {
+          "label": "E",
+          "text": "83%"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Increase = 385 - 320 = 65. Percent increase = 65/320 ≈ 20%.",
+      "trap_tags": [
+        "percent_change",
+        "wrong_base"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ps-096",
+      "format": "problem_solving",
+      "question_number": 96,
+      "subskill": "percent.weighted_group",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "In a city, 60 percent of registered voters are Democrats and the rest are Republicans. If 75 percent of Democrats and 20 percent of Republicans are expected to vote for Candidate A, what percent of registered voters are expected to vote for Candidate A?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "50%"
+        },
+        {
+          "label": "B",
+          "text": "53%"
+        },
+        {
+          "label": "C",
+          "text": "54%"
+        },
+        {
+          "label": "D",
+          "text": "55%"
+        },
+        {
+          "label": "E",
+          "text": "57%"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Use 100 voters. Democrats voting A: 75% of 60 = 45. Republicans voting A: 20% of 40 = 8. Total = 53%.",
+      "trap_tags": [
+        "weighted_percent",
+        "simple_average"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ps-107",
+      "format": "problem_solving",
+      "question_number": 107,
+      "subskill": "percent.probability",
+      "difficulty": "easy",
+      "time_target_sec": 75,
+      "stem": "Sixty percent of the members of a study group are women, and 45 percent of those women are lawyers. If one member is selected at random, what is the probability that the member selected is a woman lawyer?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "0.10"
+        },
+        {
+          "label": "B",
+          "text": "0.15"
+        },
+        {
+          "label": "C",
+          "text": "0.27"
+        },
+        {
+          "label": "D",
+          "text": "0.33"
+        },
+        {
+          "label": "E",
+          "text": "0.45"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Woman lawyer = 60% × 45% = 0.60 × 0.45 = 0.27.",
+      "trap_tags": [
+        "nested_percent",
+        "probability"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ps-114",
+      "format": "problem_solving",
+      "question_number": 114,
+      "subskill": "percent.percent_change",
+      "difficulty": "hard",
+      "time_target_sec": 120,
+      "stem": "The unemployment rate among construction workers dropped from 16 percent to 9 percent. If the number of construction workers was 20 percent greater at the later date, approximately what was the percent change in the number of unemployed construction workers?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "50% decrease"
+        },
+        {
+          "label": "B",
+          "text": "30% decrease"
+        },
+        {
+          "label": "C",
+          "text": "15% decrease"
+        },
+        {
+          "label": "D",
+          "text": "30% increase"
+        },
+        {
+          "label": "E",
+          "text": "55% increase"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Let the initial number of workers be 100. Initially unemployed = 16. Later workers = 120, and later unemployed = 9% of 120 = 10.8. The decrease is 5.2 on a base of 16, about 32.5%, closest to 30% decrease.",
+      "trap_tags": [
+        "changing_base",
+        "percent_change"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ps-115",
+      "format": "problem_solving",
+      "question_number": 115,
+      "subskill": "percent.percent_change",
+      "difficulty": "hard",
+      "time_target_sec": 120,
+      "stem": "A company received $3 million in royalties on the first $20 million in sales and $9 million in royalties on the next $108 million in sales. By approximately what percent did the ratio of royalties to sales decrease from the first sales block to the next?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "8%"
+        },
+        {
+          "label": "B",
+          "text": "15%"
+        },
+        {
+          "label": "C",
+          "text": "45%"
+        },
+        {
+          "label": "D",
+          "text": "52%"
+        },
+        {
+          "label": "E",
+          "text": "56%"
+        }
+      ],
+      "answer": "C",
+      "explanation": "First ratio = 3/20 = 15%. Next ratio = 9/108 = 8.33%. Decrease = 6.67 percentage points on a 15% base, about 44.4%, closest to 45%.",
+      "trap_tags": [
+        "rate_comparison",
+        "wrong_base"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ps-123",
+      "format": "problem_solving",
+      "question_number": 123,
+      "subskill": "percent.comparison",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "Mary's income is 60 percent more than Tim's income, and Tim's income is 40 percent less than Juan's income. What percent of Juan's income is Mary's income?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "124%"
+        },
+        {
+          "label": "B",
+          "text": "120%"
+        },
+        {
+          "label": "C",
+          "text": "96%"
+        },
+        {
+          "label": "D",
+          "text": "80%"
+        },
+        {
+          "label": "E",
+          "text": "64%"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Let Juan = 100. Tim = 60. Mary = 1.6 × 60 = 96, so Mary is 96% of Juan.",
+      "trap_tags": [
+        "successive_change",
+        "added_percents"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ps-136",
+      "format": "problem_solving",
+      "question_number": 136,
+      "subskill": "percent.part_whole",
+      "difficulty": "easy",
+      "time_target_sec": 75,
+      "stem": "In Town X, 64 percent of the population are employed, and 48 percent of the population are employed males. What percent of the employed people are females?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "16%"
+        },
+        {
+          "label": "B",
+          "text": "25%"
+        },
+        {
+          "label": "C",
+          "text": "32%"
+        },
+        {
+          "label": "D",
+          "text": "40%"
+        },
+        {
+          "label": "E",
+          "text": "52%"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Use population 100. Employed = 64; employed males = 48, so employed females = 16. The percent of employed people who are female is 16/64 = 25%.",
+      "trap_tags": [
+        "wrong_base",
+        "part_whole"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ps-144",
+      "format": "problem_solving",
+      "question_number": 144,
+      "subskill": "percent.target_mix",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "A factory has 500 workers, 15 percent of whom are women. If 50 additional workers are hired and all present workers remain, how many of the additional workers must be women to raise the percent of women employees to 20 percent?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "3"
+        },
+        {
+          "label": "B",
+          "text": "10"
+        },
+        {
+          "label": "C",
+          "text": "25"
+        },
+        {
+          "label": "D",
+          "text": "30"
+        },
+        {
+          "label": "E",
+          "text": "35"
+        }
+      ],
+      "answer": "E",
+      "explanation": "Initially women = 15% of 500 = 75. After hiring, total workers = 550. To have 20% women, women must total 110. Additional women = 110 - 75 = 35.",
+      "trap_tags": [
+        "target_percent",
+        "changed_total"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ps-152",
+      "format": "problem_solving",
+      "question_number": 152,
+      "subskill": "percent.estimation",
+      "difficulty": "easy",
+      "time_target_sec": 75,
+      "stem": "A restaurant meal cost $35.50 and there was no tax. If the tip was more than 10 percent but less than 15 percent of the cost of the meal, then the total amount paid must have been between which dollar amounts?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "$40 and $42"
+        },
+        {
+          "label": "B",
+          "text": "$39 and $41"
+        },
+        {
+          "label": "C",
+          "text": "$38 and $40"
+        },
+        {
+          "label": "D",
+          "text": "$37 and $39"
+        },
+        {
+          "label": "E",
+          "text": "$36 and $37"
+        }
+      ],
+      "answer": "B",
+      "explanation": "With a 10% tip, total = 35.50 × 1.10 = 39.05. With a 15% tip, total = 35.50 × 1.15 = 40.825. So the total must be between $39 and $41.",
+      "trap_tags": [
+        "range",
+        "estimation"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ps-171",
+      "format": "problem_solving",
+      "question_number": 171,
+      "subskill": "percent.concentration",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "A tank contains 10,000 gallons of a solution that is 5 percent sodium chloride by volume. If 2,500 gallons of water evaporate, the remaining solution will be approximately what percent sodium chloride?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "1.25%"
+        },
+        {
+          "label": "B",
+          "text": "3.75%"
+        },
+        {
+          "label": "C",
+          "text": "6.25%"
+        },
+        {
+          "label": "D",
+          "text": "6.67%"
+        },
+        {
+          "label": "E",
+          "text": "11.7%"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Sodium chloride remains 5% of 10,000 = 500 gallons. New total volume = 7,500 gallons. Concentration = 500/7,500 = 6.67%.",
+      "trap_tags": [
+        "constant_component",
+        "changed_total"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ps-178",
+      "format": "problem_solving",
+      "question_number": 178,
+      "subskill": "percent.sets",
+      "difficulty": "hard",
+      "time_target_sec": 120,
+      "stem": "Of 300 subjects in an experiment, 40 percent experienced sweaty palms, 30 percent experienced vomiting, and 75 percent experienced dizziness. All experienced at least one effect, and 35 percent experienced exactly two effects. How many experienced only one effect?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "105"
+        },
+        {
+          "label": "B",
+          "text": "125"
+        },
+        {
+          "label": "C",
+          "text": "130"
+        },
+        {
+          "label": "D",
+          "text": "180"
+        },
+        {
+          "label": "E",
+          "text": "195"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Exactly two effects = 35% of 300 = 105. Total effect-counts = 120 + 90 + 225 = 435. Let a = exactly one and c = all three. Then a + 105 + c = 300 and a + 2(105) + 3c = 435. Solving gives c = 15 and a = 180.",
+      "trap_tags": [
+        "venn_diagram",
+        "exactly_two"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ps-182",
+      "format": "problem_solving",
+      "question_number": 182,
+      "subskill": "percent.markup",
+      "difficulty": "hard",
+      "time_target_sec": 120,
+      "stem": "A dealer ordered 60 cameras to be sold for $250 each, a 20 percent markup over initial cost. Six cameras were returned for a refund of 50 percent of initial cost. What was the approximate profit or loss as a percent of the dealer's initial cost for all 60 cameras?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "7% loss"
+        },
+        {
+          "label": "B",
+          "text": "13% loss"
+        },
+        {
+          "label": "C",
+          "text": "7% profit"
+        },
+        {
+          "label": "D",
+          "text": "13% profit"
+        },
+        {
+          "label": "E",
+          "text": "15% profit"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Cost per camera = 250/1.20 = 208.33, so total cost ≈ 12,500. Revenue = 54(250) + 6(0.5)(208.33) ≈ 14,125. Profit ≈ 1,625, and 1,625/12,500 = 13%.",
+      "trap_tags": [
+        "markup",
+        "partial_refund"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ps-185",
+      "format": "problem_solving",
+      "question_number": 185,
+      "subskill": "percent.weighted_average",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "During a season, a team won 80 percent of its first 100 games and 50 percent of its remaining games. If the team won 70 percent of its games for the entire season, what was the total number of games played?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "180"
+        },
+        {
+          "label": "B",
+          "text": "170"
+        },
+        {
+          "label": "C",
+          "text": "156"
+        },
+        {
+          "label": "D",
+          "text": "150"
+        },
+        {
+          "label": "E",
+          "text": "105"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Let total games be G. Wins = 80 + 0.50(G - 100), and this equals 0.70G. So 80 + 0.5G - 50 = 0.7G, hence 30 = 0.2G and G = 150.",
+      "trap_tags": [
+        "weighted_percent",
+        "remaining_group"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ps-189",
+      "format": "problem_solving",
+      "question_number": 189,
+      "subskill": "percent.reverse_percent",
+      "difficulty": "easy",
+      "time_target_sec": 75,
+      "stem": "Thirty percent of swim club members have passed the lifesaving test. Among members who have not passed, 12 have taken the preparatory course and 30 have not. How many members are in the club?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "60"
+        },
+        {
+          "label": "B",
+          "text": "80"
+        },
+        {
+          "label": "C",
+          "text": "100"
+        },
+        {
+          "label": "D",
+          "text": "120"
+        },
+        {
+          "label": "E",
+          "text": "140"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Those who have not passed = 12 + 30 = 42, which is 70% of the club. Total = 42/0.70 = 60.",
+      "trap_tags": [
+        "reverse_percent",
+        "complement"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ps-201",
+      "format": "problem_solving",
+      "question_number": 201,
+      "subskill": "percent.sets",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "If 75 percent of a class answered the first question correctly, 55 percent answered the second correctly, and 20 percent answered neither correctly, what percent answered both correctly?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "10%"
+        },
+        {
+          "label": "B",
+          "text": "20%"
+        },
+        {
+          "label": "C",
+          "text": "30%"
+        },
+        {
+          "label": "D",
+          "text": "50%"
+        },
+        {
+          "label": "E",
+          "text": "65%"
+        }
+      ],
+      "answer": "D",
+      "explanation": "At least one correct = 80%. By inclusion-exclusion, 75 + 55 - both = 80, so both = 50%.",
+      "trap_tags": [
+        "inclusion_exclusion",
+        "neither"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ps-224",
+      "format": "problem_solving",
+      "question_number": 224,
+      "subskill": "percent.weighted_mix",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "Seed mixture X is 40 percent ryegrass and 60 percent bluegrass by weight; seed mixture Y is 25 percent ryegrass and 75 percent fescue. If a mixture of X and Y contains 30 percent ryegrass, what percent of the weight of the mixture is X?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "10%"
+        },
+        {
+          "label": "B",
+          "text": "33 1/3%"
+        },
+        {
+          "label": "C",
+          "text": "40%"
+        },
+        {
+          "label": "D",
+          "text": "50%"
+        },
+        {
+          "label": "E",
+          "text": "66 2/3%"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Let amounts be X and Y. Ryegrass equation: 0.40X + 0.25Y = 0.30(X + Y). Thus 0.10X = 0.05Y, so X = 0.5Y. Therefore X is X/(X+Y) = 0.5/1.5 = 1/3 = 33 1/3% of the mixture.",
+      "trap_tags": [
+        "weighted_mix",
+        "ratio_reversal"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ds-002",
+      "format": "data_sufficiency",
+      "question_number": 2,
+      "subskill": "percent.part_whole",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "What percent of a group of people are women with red hair?",
+      "statements": [
+        "Of the women in the group, 5 percent have red hair.",
+        "Of the men in the group, 10 percent have red hair."
+      ],
+      "answer": "E",
+      "explanation": "Statement 1 gives a percent of women, but not the number or share of women in the whole group. Statement 2 is about men and still does not determine women with red hair as a percent of the whole group. Together they still lack the gender split.",
+      "trap_tags": [
+        "wrong_base",
+        "insufficient_total"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ds-008",
+      "format": "data_sufficiency",
+      "question_number": 8,
+      "subskill": "percent.rate_of_return",
+      "difficulty": "easy",
+      "time_target_sec": 75,
+      "stem": "For which type of investment, J or K, is the annual rate of return greater?",
+      "statements": [
+        "Type J returns $115 per $1,000 invested, and type K returns $300 per $2,500 invested.",
+        "The annual rate of return for investment K is 12 percent."
+      ],
+      "answer": "A",
+      "explanation": "Statement 1 lets you compute both rates: J = 11.5% and K = 12%, so it is sufficient. Statement 2 gives only K's rate and says nothing about J.",
+      "trap_tags": [
+        "rate_comparison",
+        "missing_comparison"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ds-021",
+      "format": "data_sufficiency",
+      "question_number": 21,
+      "subskill": "percent.part_whole",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "What percent of the drama club members enrolled at a certain school are female students?",
+      "statements": [
+        "Of the female students enrolled at the school, 40 percent are members of the drama club.",
+        "Of the male students enrolled at the school, 25 percent are members of the drama club."
+      ],
+      "answer": "E",
+      "explanation": "The statements give drama-club rates within female and male populations, but not the numbers of female and male students. Even together, the female share of the drama club cannot be determined.",
+      "trap_tags": [
+        "wrong_base",
+        "missing_weights"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ds-028",
+      "format": "data_sufficiency",
+      "question_number": 28,
+      "subskill": "percent.reverse_percent",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "Carmen works 30 hours per week. If her hourly wage increased by $1.50, how many fewer hours could she work per week and still earn the same weekly pay?",
+      "statements": [
+        "Her gross weekly pay is currently $225.00.",
+        "An increase of $1.50 would represent an increase of 20 percent of her current hourly wage."
+      ],
+      "answer": "D",
+      "explanation": "Statement 1 gives current hourly wage: 225/30 = 7.50. Statement 2 also gives current hourly wage: 1.50 is 20%, so wage = 7.50. Either statement alone is sufficient.",
+      "trap_tags": [
+        "reverse_percent",
+        "equivalent_statements"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ds-034",
+      "format": "data_sufficiency",
+      "question_number": 34,
+      "subskill": "percent.sets",
+      "difficulty": "hard",
+      "time_target_sec": 120,
+      "stem": "A high school with 900 students held a science fair for three days. How many students attended on all three days?",
+      "statements": [
+        "30 percent attended the fair on two or more days.",
+        "10 percent of those who attended at least one day attended on all three days."
+      ],
+      "answer": "E",
+      "explanation": "Statement 1 gives exactly-two plus all-three combined. Statement 2 relates all-three to all attendees. Together there are still multiple possible attendance distributions, so the all-three count is not fixed.",
+      "trap_tags": [
+        "sets",
+        "multiple_solutions"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ds-037",
+      "format": "data_sufficiency",
+      "question_number": 37,
+      "subskill": "percent.tax",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "The average price of 3 items Kate purchased was $50. Items priced under $80 had no tax; items priced $80 or more had 6 percent sales tax. What was the total sales tax?",
+      "statements": [
+        "The most expensive item cost $100.",
+        "The least expensive item cost $10."
+      ],
+      "answer": "A",
+      "explanation": "Total item price is $150. If the most expensive item is $100, the other two total $50 and are each below $80, so tax is fixed at 6% of $100. If the least item is $10, the other two total $140 and may or may not include a taxable item.",
+      "trap_tags": [
+        "threshold_tax",
+        "case_testing"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ds-040",
+      "format": "data_sufficiency",
+      "question_number": 40,
+      "subskill": "percent.markup",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "The selling price of an article equals cost plus markup. The markup on a certain television set is what percent of the selling price?",
+      "statements": [
+        "The markup is 25 percent of the cost.",
+        "The selling price is $250."
+      ],
+      "answer": "A",
+      "explanation": "Statement 1 gives M = 0.25C, so S = 1.25C and M/S = 0.25/1.25 = 20%. Statement 2 gives only selling price, not markup or cost.",
+      "trap_tags": [
+        "markup_base",
+        "wrong_base"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ds-051",
+      "format": "data_sufficiency",
+      "question_number": 51,
+      "subskill": "percent.profit_loss",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "A clothing store acquired an item at cost x dollars and sold it for y dollars. The gross profit was what percent of cost?",
+      "statements": [
+        "y - x = 20.",
+        "y/x = 5/4."
+      ],
+      "answer": "B",
+      "explanation": "The required percent is (y - x)/x. Statement 1 gives only the dollar profit, not the cost. Statement 2 gives y = 1.25x, so profit is 0.25x, or 25% of cost.",
+      "trap_tags": [
+        "profit_percent",
+        "wrong_base"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ds-055",
+      "format": "data_sufficiency",
+      "question_number": 55,
+      "subskill": "percent.percent_change",
+      "difficulty": "hard",
+      "time_target_sec": 120,
+      "stem": "Guy's net income equals gross income minus deductions. By what percent did his net income change when both gross income and deductions increased?",
+      "statements": [
+        "Gross income increased by 4 percent.",
+        "Deductions increased by 15 percent."
+      ],
+      "answer": "E",
+      "explanation": "Even together, the original gross income and original deductions are unknown. The percent change in net income depends on their relative sizes.",
+      "trap_tags": [
+        "net_change",
+        "missing_base"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ds-061",
+      "format": "data_sufficiency",
+      "question_number": 61,
+      "subskill": "percent.part_whole",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "At a picnic, each guest was served either a single scoop or a double scoop of ice cream. How many guests were served a double scoop?",
+      "statements": [
+        "60 percent of the guests were served a double scoop.",
+        "A total of 120 scoops were served."
+      ],
+      "answer": "C",
+      "explanation": "Statement 1 gives only the fraction of guests. Statement 2 gives only total scoops. Together, if guests = G, total scoops = 0.4G + 2(0.6G) = 1.6G = 120, so G and the double-scoop count are fixed.",
+      "trap_tags": [
+        "percent_to_count",
+        "two_equation_setup"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ds-062",
+      "format": "data_sufficiency",
+      "question_number": 62,
+      "subskill": "percent.discount",
+      "difficulty": "hard",
+      "time_target_sec": 120,
+      "stem": "Stores L and M sell a product at different regular prices. If both stores discount their regular prices, is the discounted price at Store M less than the discounted price at Store L?",
+      "statements": [
+        "Store L discounts 10 percent and Store M discounts 15 percent.",
+        "Store L discounts $5 and Store M discounts $6."
+      ],
+      "answer": "C",
+      "explanation": "Percent discounts alone cannot compare final prices, and dollar discounts alone cannot compare final prices. Together, Store L's regular price is 5/0.10 = 50 and Store M's is 6/0.15 = 40, giving discounted prices 45 and 34; M is less.",
+      "trap_tags": [
+        "discount",
+        "combine_percent_and_amount"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ds-065",
+      "format": "data_sufficiency",
+      "question_number": 65,
+      "subskill": "percent.comparison",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "What is the total number of coins Bert and Claire have?",
+      "statements": [
+        "Bert has 50 percent more coins than Claire.",
+        "The total number of coins is between 21 and 28."
+      ],
+      "answer": "C",
+      "explanation": "Statement 1 gives total = 2.5C but not C. Statement 2 gives several possible totals. Together, C must make 2.5C an integer between 21 and 28; the only possible total is 25.",
+      "trap_tags": [
+        "integer_constraint",
+        "percent_more"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ds-066",
+      "format": "data_sufficiency",
+      "question_number": 66,
+      "subskill": "percent.sets",
+      "difficulty": "hard",
+      "time_target_sec": 120,
+      "stem": "In a survey of 200 graduates, 30 percent received student loans and 40 percent received scholarships. What percent received neither loans nor scholarships?",
+      "statements": [
+        "25 percent received scholarships but no loans.",
+        "50 percent of those who received loans also received scholarships."
+      ],
+      "answer": "D",
+      "explanation": "The neither percent is determined once the overlap is known. Statement 1 gives scholarship-only, so the overlap follows. Statement 2 directly gives the overlap as half of loan recipients. Either alone is sufficient.",
+      "trap_tags": [
+        "venn_diagram",
+        "overlap"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ds-076",
+      "format": "data_sufficiency",
+      "question_number": 76,
+      "subskill": "percent.commission",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "A salesman is paid $300 plus a commission equal to 5 percent of sales over $1,000. What was his total pay last week?",
+      "statements": [
+        "His total pay was equal to 10 percent of his sales.",
+        "His sales totaled $5,000."
+      ],
+      "answer": "D",
+      "explanation": "Statement 1 creates one equation in sales and pay using the pay formula, so pay is fixed. Statement 2 directly gives sales, so pay is fixed. Either alone is sufficient.",
+      "trap_tags": [
+        "commission",
+        "piecewise_percent"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ds-088",
+      "format": "data_sufficiency",
+      "question_number": 88,
+      "subskill": "percent.proportion",
+      "difficulty": "easy",
+      "time_target_sec": 75,
+      "stem": "Paula and Sandy sold a total of 100 raffle tickets. How many did Paula sell?",
+      "statements": [
+        "Sandy sold a fixed fractional amount as many raffle tickets as Paula did.",
+        "Sandy sold 8 percent of all raffle tickets sold for Club X."
+      ],
+      "answer": "A",
+      "explanation": "Statement 1 gives a fixed ratio between Sandy and Paula and their total is 100, so Paula's count is fixed. Statement 2 uses all club tickets, not just Paula and Sandy's 100, so it is not sufficient.",
+      "trap_tags": [
+        "ratio",
+        "wrong_total"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ds-091",
+      "format": "data_sufficiency",
+      "question_number": 91,
+      "subskill": "percent.part_whole",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "Arturo spent $12,000 total on mortgage payments, real estate taxes, and home insurance. How much did he spend on real estate taxes?",
+      "statements": [
+        "Real estate taxes plus home insurance were a certain percent of mortgage payments.",
+        "Real estate taxes were 20 percent of the total spent on mortgage payments and home insurance."
+      ],
+      "answer": "B",
+      "explanation": "Statement 1 does not split taxes from insurance. Statement 2 gives R = 20% of M + H, and with M + H + R = 12,000 this fixes R.",
+      "trap_tags": [
+        "part_whole",
+        "equation_setup"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ds-093",
+      "format": "data_sufficiency",
+      "question_number": 93,
+      "subskill": "percent.sets",
+      "difficulty": "hard",
+      "time_target_sec": 120,
+      "stem": "Is the number of members of Club X greater than the number of members of Club Y?",
+      "statements": [
+        "Of the members of Club X, 20 percent are also members of Club Y.",
+        "Of the members of Club Y, 30 percent are also members of Club X."
+      ],
+      "answer": "C",
+      "explanation": "Each statement alone lacks the overlap count. Together, the same overlap is 20% of X and 30% of Y, so 0.20X = 0.30Y, giving X = 1.5Y. Thus X is greater.",
+      "trap_tags": [
+        "overlap",
+        "same_quantity_two_bases"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ds-094",
+      "format": "data_sufficiency",
+      "question_number": 94,
+      "subskill": "percent.part_whole",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "In an office, 50 percent of employees are college graduates, 60 percent are over 40, and 30 percent of those over 40 have master's degrees. How many employees over 40 have master's degrees?",
+      "statements": [
+        "Exactly 100 employees are college graduates.",
+        "Of employees 40 or younger, 25 percent have master's degrees."
+      ],
+      "answer": "A",
+      "explanation": "Statement 1 fixes total employees at 200, so over-40 employees = 120 and over-40 master's holders = 30% of 120 = 36. Statement 2 gives irrelevant information about the 40-or-younger group.",
+      "trap_tags": [
+        "percent_to_count",
+        "irrelevant_statement"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ds-127",
+      "format": "data_sufficiency",
+      "question_number": 127,
+      "subskill": "percent.successive_change",
+      "difficulty": "hard",
+      "time_target_sec": 120,
+      "stem": "Annual rent was x percent more in 1998 than in 1997 and y percent less in 1999 than in 1998. Was the 1999 annual rent more than the 1997 annual rent?",
+      "statements": [
+        "A stated inequality involving x and y is true.",
+        "100y < x(100 - y)."
+      ],
+      "answer": "B",
+      "explanation": "The condition for 1999 rent to exceed 1997 rent is (1 + x/100)(1 - y/100) > 1, which simplifies to 100y < x(100 - y). Statement 2 is exactly sufficient; statement 1 is not.",
+      "trap_tags": [
+        "successive_change",
+        "algebraic_inequality"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ds-147",
+      "format": "data_sufficiency",
+      "question_number": 147,
+      "subskill": "percent.discount",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "What was the total revenue from 400 theater tickets, some sold at x percent of full price and the rest at full price?",
+      "statements": [
+        "A known fraction of the tickets were sold at full price.",
+        "Full-price tickets sold for $20 each."
+      ],
+      "answer": "E",
+      "explanation": "Statement 1 gives how many full-price tickets but not any ticket prices. Statement 2 gives full price but not the discount percent or ticket split. Together, the reduced-price tickets' price is still unknown because x is unknown.",
+      "trap_tags": [
+        "discount",
+        "missing_discount_rate"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "og2015-ds-151",
+      "format": "data_sufficiency",
+      "question_number": 151,
+      "subskill": "percent.comparison",
+      "difficulty": "hard",
+      "time_target_sec": 120,
+      "stem": "Stock X increased by 10 percent while Stock Y decreased by 10 percent. The reduced price of Stock Y was what percent of the original price of Stock X?",
+      "statements": [
+        "The increased price of Stock X was equal to the original price of Stock Y.",
+        "The increase in Stock X's price was equal to the decrease in Stock Y's price."
+      ],
+      "answer": "D",
+      "explanation": "Either statement gives a fixed relationship between original X and original Y. With that relationship and Y's 10% decrease, the requested percent can be uniquely determined from either statement alone.",
+      "trap_tags": [
+        "same_percent_different_base",
+        "stock_comparison"
+      ],
+      "topic": "Percentages",
+      "source": "OG2015",
+      "pool": "source_validated"
+    },
+    {
+      "id": "generated-percent-001",
+      "topic": "Percentages",
+      "subskill": "percent.core",
+      "difficulty": "easy",
+      "time_target_sec": 60,
+      "stem": "What is 37.5 percent of 240?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "90"
+        },
+        {
+          "label": "B",
+          "text": "96"
+        },
+        {
+          "label": "C",
+          "text": "150"
+        },
+        {
+          "label": "D",
+          "text": "330"
+        },
+        {
+          "label": "E",
+          "text": "640"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Percent means per 100. 37.5% = 37.5/100 = 3/8.\n3/8 × 240 = 90.",
+      "trap_tags": [
+        "fraction_conversion",
+        "of_vs_increase"
+      ],
+      "wrong_choice_rationales": {
+        "B": "Rounds 37.5% up to 40% (2/5).",
+        "C": "Finds the remaining 62.5% instead.",
+        "D": "Increases 240 by 37.5% instead of taking 37.5% of it.",
+        "E": "Divides 240 by 0.375 instead of multiplying."
+      },
+      "variant_seed": {
+        "variables": "p = 37.5 (3/8); base = 240, a multiple of 8."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_warmup"
+    },
+    {
+      "id": "generated-percent-002",
+      "topic": "Percentages",
+      "subskill": "percent.core",
+      "difficulty": "easy",
+      "time_target_sec": 60,
+      "stem": "45 is 15 percent of what number?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "3"
+        },
+        {
+          "label": "B",
+          "text": "6.75"
+        },
+        {
+          "label": "C",
+          "text": "51.75"
+        },
+        {
+          "label": "D",
+          "text": "300"
+        },
+        {
+          "label": "E",
+          "text": "675"
+        }
+      ],
+      "answer": "D",
+      "explanation": "The unknown n is the base: (15/100)n = 45.\n15% = 3/20, so n = 45 × 20/3 = 300.",
+      "trap_tags": [
+        "wrong_base"
+      ],
+      "wrong_choice_rationales": {
+        "A": "Divides 45 by 15 and forgets the factor of 100.",
+        "B": "Takes 15% of 45, using the wrong base.",
+        "C": "Increases 45 by 15%.",
+        "E": "Multiplies 45 by 15."
+      },
+      "variant_seed": {
+        "variables": "part = 45; p = 15; base = part × 100/p must be an integer."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_warmup"
+    },
+    {
+      "id": "generated-percent-003",
+      "topic": "Percentages",
+      "subskill": "percent.core",
+      "difficulty": "easy",
+      "time_target_sec": 60,
+      "stem": "140 is what percent of 80?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "42 6/7%"
+        },
+        {
+          "label": "B",
+          "text": "57 1/7%"
+        },
+        {
+          "label": "C",
+          "text": "60%"
+        },
+        {
+          "label": "D",
+          "text": "75%"
+        },
+        {
+          "label": "E",
+          "text": "175%"
+        }
+      ],
+      "answer": "E",
+      "explanation": "The base follows 'of', so the base is 80.\n140/80 = 7/4 = 175/100 = 175%.",
+      "trap_tags": [
+        "wrong_base",
+        "percent_of_vs_percent_greater"
+      ],
+      "wrong_choice_rationales": {
+        "A": "Divides the difference, 60, by 140.",
+        "B": "Reverses the ratio: 80/140.",
+        "C": "Treats the difference of 60 as a percent.",
+        "D": "Finds how much greater 140 is than 80, not what percent it is of 80."
+      },
+      "variant_seed": {
+        "variables": "part = 140 > base = 80; ratio = 7/4."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_warmup"
+    },
+    {
+      "id": "generated-percent-004",
+      "topic": "Percentages",
+      "subskill": "percent.core",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "If 30 percent of x equals 45 percent of y, and y > 0, then x is what percent of y?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "13.5%"
+        },
+        {
+          "label": "B",
+          "text": "15%"
+        },
+        {
+          "label": "C",
+          "text": "50%"
+        },
+        {
+          "label": "D",
+          "text": "66 2/3%"
+        },
+        {
+          "label": "E",
+          "text": "150%"
+        }
+      ],
+      "answer": "E",
+      "explanation": "30x/100 = 45y/100, so 30x = 45y and x/y = 3/2.\nThe base is y: x is 150% of y.",
+      "trap_tags": [
+        "wrong_base",
+        "ratio_reversal"
+      ],
+      "wrong_choice_rationales": {
+        "A": "Multiplies the two percents.",
+        "B": "Subtracts 30 from 45.",
+        "C": "Finds how much greater x is than y.",
+        "D": "Reverses the ratio and finds y as a percent of x."
+      },
+      "variant_seed": {
+        "variables": "p1 = 30, p2 = 45; x/y = p2/p1."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_drill"
+    },
+    {
+      "id": "generated-percent-005",
+      "topic": "Percentages",
+      "subskill": "percent.core",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "If 40 percent of 25 percent of n is 18, what is 15 percent of n?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "2.7"
+        },
+        {
+          "label": "B",
+          "text": "27"
+        },
+        {
+          "label": "C",
+          "text": "45"
+        },
+        {
+          "label": "D",
+          "text": "72"
+        },
+        {
+          "label": "E",
+          "text": "180"
+        }
+      ],
+      "answer": "B",
+      "explanation": "40% = 2/5 and 25% = 1/4, so 2/5 × 1/4 × n = n/10 = 18 and n = 180.\n15% of 180 = 18 + 9 = 27.",
+      "trap_tags": [
+        "stopped_early",
+        "wrong_base"
+      ],
+      "wrong_choice_rationales": {
+        "A": "Takes 15% of 18.",
+        "C": "Finds 25% of n.",
+        "D": "Finds 40% of n.",
+        "E": "Stops after finding n."
+      },
+      "variant_seed": {
+        "variables": "percents 40, 25, 15; value = 18; n = value × 10."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_drill"
+    },
+    {
+      "id": "generated-percent-006",
+      "topic": "Percentages",
+      "subskill": "percent.percent_change",
+      "difficulty": "easy",
+      "time_target_sec": 60,
+      "stem": "The price of a book rose from $80 to $100. By what percent did the price increase?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "20%"
+        },
+        {
+          "label": "B",
+          "text": "25%"
+        },
+        {
+          "label": "C",
+          "text": "80%"
+        },
+        {
+          "label": "D",
+          "text": "120%"
+        },
+        {
+          "label": "E",
+          "text": "125%"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Before: 80 | After: 100 | Change: +20.\nBase is the original value: 20/80 = 1/4 = 25%.",
+      "trap_tags": [
+        "wrong_base",
+        "percent_of_vs_percent_increase"
+      ],
+      "wrong_choice_rationales": {
+        "A": "Divides the change by the new price.",
+        "C": "Gives the old price as a percent of the new price.",
+        "D": "Adds the $20 change to 100.",
+        "E": "Gives the new price as a percent of the old price."
+      },
+      "variant_seed": {
+        "variables": "old = 80; new = 100."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_warmup"
+    },
+    {
+      "id": "generated-percent-007",
+      "topic": "Percentages",
+      "subskill": "percent.percent_change",
+      "difficulty": "easy",
+      "time_target_sec": 60,
+      "stem": "Attendance at an event fell from 250 to 210. What was the percent decrease?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "16%"
+        },
+        {
+          "label": "B",
+          "text": "19 1/21%"
+        },
+        {
+          "label": "C",
+          "text": "40%"
+        },
+        {
+          "label": "D",
+          "text": "84%"
+        },
+        {
+          "label": "E",
+          "text": "119 1/21%"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Before: 250 | After: 210 | Change: -40.\n40/250 = 16/100 = 16%.",
+      "trap_tags": [
+        "wrong_base"
+      ],
+      "wrong_choice_rationales": {
+        "B": "Divides the change by the new attendance.",
+        "C": "Treats the raw change as a percent.",
+        "D": "Gives the new attendance as a percent of the old.",
+        "E": "Gives the old attendance as a percent of the new."
+      },
+      "variant_seed": {
+        "variables": "old = 250; new = 210."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_warmup"
+    },
+    {
+      "id": "generated-percent-008",
+      "topic": "Percentages",
+      "subskill": "percent.percent_change",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "Maya's salary is 20 percent greater than Neil's salary, and Neil's salary is 25 percent less than Omar's. Maya's salary is what percent less than Omar's?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "5%"
+        },
+        {
+          "label": "B",
+          "text": "10%"
+        },
+        {
+          "label": "C",
+          "text": "15%"
+        },
+        {
+          "label": "D",
+          "text": "45%"
+        },
+        {
+          "label": "E",
+          "text": "90%"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Let Omar = 100, the base of the final comparison.\nNeil = 75. Maya = 75 × 6/5 = 90.\nMaya is 10 per 100 less than Omar: 10%.",
+      "trap_tags": [
+        "wrong_base",
+        "added_percents",
+        "income_comparison"
+      ],
+      "wrong_choice_rationales": {
+        "A": "Subtracts 20 from 25 although the bases differ.",
+        "C": "Takes 20% of Neil's 75 and reports that as the gap.",
+        "D": "Adds the two percents.",
+        "E": "Gives Maya's salary as a percent of Omar's."
+      },
+      "variant_seed": {
+        "variables": "Maya = (1+a)Neil; Neil = (1-b)Omar; a = 20, b = 25."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_drill"
+    },
+    {
+      "id": "generated-percent-009",
+      "topic": "Percentages",
+      "subskill": "percent.percent_change",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "A company's revenue rose from $40 million to $52 million, and its costs rose from $30 million to $36 million. If profit equals revenue minus costs, by what percent did profit increase?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "10%"
+        },
+        {
+          "label": "B",
+          "text": "20%"
+        },
+        {
+          "label": "C",
+          "text": "30%"
+        },
+        {
+          "label": "D",
+          "text": "37.5%"
+        },
+        {
+          "label": "E",
+          "text": "60%"
+        }
+      ],
+      "answer": "E",
+      "explanation": "          Before  After\nRevenue     40     52\nCost        30     36\nProfit      10     16\nIncrease = 6 on a base of 10 = 60%.",
+      "trap_tags": [
+        "wrong_base",
+        "subtracted_percents"
+      ],
+      "wrong_choice_rationales": {
+        "A": "Subtracts the percent increase in costs from that in revenue.",
+        "B": "Gives the percent increase in costs.",
+        "C": "Gives the percent increase in revenue.",
+        "D": "Divides the change in profit by the new profit."
+      },
+      "variant_seed": {
+        "variables": "revenue 40→52; cost 30→36."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_drill"
+    },
+    {
+      "id": "generated-percent-010",
+      "topic": "Percentages",
+      "subskill": "percent.percent_change",
+      "difficulty": "hard",
+      "time_target_sec": 120,
+      "stem": "A town's population increased by 20 percent from 2010 to 2015. If the population increased by 56 percent from 2010 to 2020, by what percent did it increase from 2015 to 2020?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "23 1/13%"
+        },
+        {
+          "label": "B",
+          "text": "28%"
+        },
+        {
+          "label": "C",
+          "text": "30%"
+        },
+        {
+          "label": "D",
+          "text": "36%"
+        },
+        {
+          "label": "E",
+          "text": "76%"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Year:        2010  2015  2020\nPopulation:   100   120   156\nFrom 2015 the base is 120: 36/120 = 3/10 = 30%.",
+      "trap_tags": [
+        "wrong_base",
+        "added_percents"
+      ],
+      "wrong_choice_rationales": {
+        "A": "Divides the 36-point difference by the 2020 value.",
+        "B": "Splits 56% into two equal parts.",
+        "D": "Subtracts 20 from 56, keeping the 2010 base.",
+        "E": "Adds 20 and 56."
+      },
+      "variant_seed": {
+        "variables": "first change a = 20; total T = 56; answer = (100+T)/(100+a) - 1."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_drill"
+    },
+    {
+      "id": "generated-percent-011",
+      "topic": "Percentages",
+      "subskill": "percent.reverse_percent",
+      "difficulty": "easy",
+      "time_target_sec": 60,
+      "stem": "After a 20 percent increase, the price of a lamp is $72. What was the price before the increase?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "$52.00"
+        },
+        {
+          "label": "B",
+          "text": "$57.60"
+        },
+        {
+          "label": "C",
+          "text": "$60.00"
+        },
+        {
+          "label": "D",
+          "text": "$86.40"
+        },
+        {
+          "label": "E",
+          "text": "$90.00"
+        }
+      ],
+      "answer": "C",
+      "explanation": "The base of the 20% is the old price. New = 6/5 × old.\nOld = 72 × 5/6 = 60.",
+      "trap_tags": [
+        "same_percent_reversal",
+        "wrong_base"
+      ],
+      "wrong_choice_rationales": {
+        "A": "Subtracts $20 rather than reversing 20%.",
+        "B": "Takes 20% off the new price.",
+        "D": "Applies another 20% increase.",
+        "E": "Divides by 0.8 instead of 1.2."
+      },
+      "variant_seed": {
+        "variables": "increase = 20; new = 72."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_warmup"
+    },
+    {
+      "id": "generated-percent-012",
+      "topic": "Percentages",
+      "subskill": "percent.reverse_percent",
+      "difficulty": "easy",
+      "time_target_sec": 60,
+      "stem": "A jacket sells for $60 after a 25 percent discount. What was its price before the discount?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "$45"
+        },
+        {
+          "label": "B",
+          "text": "$48"
+        },
+        {
+          "label": "C",
+          "text": "$75"
+        },
+        {
+          "label": "D",
+          "text": "$80"
+        },
+        {
+          "label": "E",
+          "text": "$85"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Sale price = 75% = 3/4 of original.\nOriginal = 60 × 4/3 = 80.",
+      "trap_tags": [
+        "same_percent_reversal"
+      ],
+      "wrong_choice_rationales": {
+        "A": "Discounts the sale price by 25%.",
+        "B": "Divides by 1.25.",
+        "C": "Increases the sale price by 25%.",
+        "E": "Adds $25 to the sale price."
+      },
+      "variant_seed": {
+        "variables": "discount = 25; sale price = 60."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_warmup"
+    },
+    {
+      "id": "generated-percent-013",
+      "topic": "Percentages",
+      "subskill": "percent.reverse_percent",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "After 12.5 percent of the water in a tank drained out, 140 liters remained. How many liters drained out?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "17.5"
+        },
+        {
+          "label": "B",
+          "text": "20"
+        },
+        {
+          "label": "C",
+          "text": "122.5"
+        },
+        {
+          "label": "D",
+          "text": "157.5"
+        },
+        {
+          "label": "E",
+          "text": "160"
+        }
+      ],
+      "answer": "B",
+      "explanation": "12.5% = 1/8, so 7/8 of the original is 140.\n1/8 of the original = 140/7 = 20.",
+      "trap_tags": [
+        "wrong_base",
+        "stopped_early"
+      ],
+      "wrong_choice_rationales": {
+        "A": "Takes 12.5% of the remaining water.",
+        "C": "Subtracts 12.5% from the remaining water.",
+        "D": "Adds 12.5% to the remaining water.",
+        "E": "Gives the original volume."
+      },
+      "variant_seed": {
+        "variables": "fraction drained = 1/8; remaining = multiple of 7."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_drill"
+    },
+    {
+      "id": "generated-percent-014",
+      "topic": "Percentages",
+      "subskill": "percent.reverse_percent",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "After a 15 percent decrease, a school's enrollment is 510. How many more students were enrolled before the decrease than after it?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "76.5"
+        },
+        {
+          "label": "B",
+          "text": "90"
+        },
+        {
+          "label": "C",
+          "text": "433.5"
+        },
+        {
+          "label": "D",
+          "text": "586.5"
+        },
+        {
+          "label": "E",
+          "text": "600"
+        }
+      ],
+      "answer": "B",
+      "explanation": "85% = 17/20 of original = 510.\nOriginal = 510 × 20/17 = 600.\nDifference = 600 - 510 = 90.",
+      "trap_tags": [
+        "wrong_base",
+        "stopped_early"
+      ],
+      "wrong_choice_rationales": {
+        "A": "Takes 15% of the new enrollment.",
+        "C": "Decreases 510 by 15% again.",
+        "D": "Increases 510 by 15%.",
+        "E": "Gives the original enrollment, not the difference."
+      },
+      "variant_seed": {
+        "variables": "decrease = 15; new = 510."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_drill"
+    },
+    {
+      "id": "generated-percent-015",
+      "topic": "Percentages",
+      "subskill": "percent.reverse_percent",
+      "difficulty": "hard",
+      "time_target_sec": 120,
+      "stem": "A customer received a 20 percent discount on a chair's list price and then used a $12 coupon. A 10 percent tax was then applied, and the customer paid $132. What was the list price?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "$135.00"
+        },
+        {
+          "label": "B",
+          "text": "$150.00"
+        },
+        {
+          "label": "C",
+          "text": "$158.40"
+        },
+        {
+          "label": "D",
+          "text": "$163.50"
+        },
+        {
+          "label": "E",
+          "text": "$165.00"
+        }
+      ],
+      "answer": "E",
+      "explanation": "Work backward, last step first.\nBefore tax: 132 ÷ 1.1 = 120.\nBefore coupon: 120 + 12 = 132.\nBefore discount: 132 is 4/5 of list, so list = 132 × 5/4 = 165.",
+      "trap_tags": [
+        "order_of_operations",
+        "same_percent_reversal"
+      ],
+      "wrong_choice_rationales": {
+        "A": "Subtracts the coupon when reversing it instead of adding it back.",
+        "B": "Ignores the coupon.",
+        "C": "Increases the amount paid by 20%, ignoring tax and coupon.",
+        "D": "Removes tax by taking 10% off the amount paid."
+      },
+      "variant_seed": {
+        "variables": "discount 20; coupon 12; tax 10; paid 132."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_drill"
+    },
+    {
+      "id": "generated-percent-016",
+      "topic": "Percentages",
+      "subskill": "percent.successive_change",
+      "difficulty": "easy",
+      "time_target_sec": 60,
+      "stem": "A number is increased by 10 percent, and the result is then increased by 10 percent. The final number is what percent greater than the original?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "1%"
+        },
+        {
+          "label": "B",
+          "text": "10%"
+        },
+        {
+          "label": "C",
+          "text": "19%"
+        },
+        {
+          "label": "D",
+          "text": "20%"
+        },
+        {
+          "label": "E",
+          "text": "21%"
+        }
+      ],
+      "answer": "E",
+      "explanation": "Start at 100 → 110 → 121.\nNet increase = 21 per 100 = 21%.",
+      "trap_tags": [
+        "added_percents"
+      ],
+      "wrong_choice_rationales": {
+        "A": "Keeps only the interaction term.",
+        "B": "Counts only one increase.",
+        "C": "Computes two successive 10% decreases.",
+        "D": "Adds the percents."
+      },
+      "variant_seed": {
+        "variables": "two increases of 10."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_warmup"
+    },
+    {
+      "id": "generated-percent-017",
+      "topic": "Percentages",
+      "subskill": "percent.successive_change",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "The price of a stock rose 30 percent and then fell 20 percent. What was the net change in its price?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "4% decrease"
+        },
+        {
+          "label": "B",
+          "text": "No change"
+        },
+        {
+          "label": "C",
+          "text": "4% increase"
+        },
+        {
+          "label": "D",
+          "text": "10% increase"
+        },
+        {
+          "label": "E",
+          "text": "50% increase"
+        }
+      ],
+      "answer": "C",
+      "explanation": "100 → 130. The 20% fall is on 130: 130 - 26 = 104.\nNet change = 4% increase.",
+      "trap_tags": [
+        "added_percents",
+        "wrong_base"
+      ],
+      "wrong_choice_rationales": {
+        "A": "Gets the size right but the direction wrong.",
+        "B": "Assumes any rise and fall roughly cancel.",
+        "D": "Subtracts 20 from 30.",
+        "E": "Adds the two percents."
+      },
+      "variant_seed": {
+        "variables": "rise = 30; fall = 20."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_drill"
+    },
+    {
+      "id": "generated-percent-018",
+      "topic": "Percentages",
+      "subskill": "percent.successive_change",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "Successive discounts of 20 percent and 15 percent are equivalent to a single discount of what percent?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "32%"
+        },
+        {
+          "label": "B",
+          "text": "35%"
+        },
+        {
+          "label": "C",
+          "text": "38%"
+        },
+        {
+          "label": "D",
+          "text": "65%"
+        },
+        {
+          "label": "E",
+          "text": "68%"
+        }
+      ],
+      "answer": "A",
+      "explanation": "100 → 80 → 80 - 12 = 68.\nTotal discount = 100 - 68 = 32%.",
+      "trap_tags": [
+        "added_percents",
+        "complement"
+      ],
+      "wrong_choice_rationales": {
+        "B": "Adds the discounts.",
+        "C": "Adds the interaction term instead of subtracting it.",
+        "D": "Subtracts the summed discounts from 100.",
+        "E": "Gives the percent of the price still paid."
+      },
+      "variant_seed": {
+        "variables": "discounts 20 and 15."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_drill"
+    },
+    {
+      "id": "generated-percent-019",
+      "topic": "Percentages",
+      "subskill": "percent.successive_change",
+      "difficulty": "hard",
+      "time_target_sec": 120,
+      "stem": "The value of an asset decreased by 20 percent and then increased by p percent. If the final value was 8 percent greater than the original value, what is p?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "12"
+        },
+        {
+          "label": "B",
+          "text": "25"
+        },
+        {
+          "label": "C",
+          "text": "28"
+        },
+        {
+          "label": "D",
+          "text": "35"
+        },
+        {
+          "label": "E",
+          "text": "135"
+        }
+      ],
+      "answer": "D",
+      "explanation": "100 → 80 → 108.\nThe increase of 28 is on a base of 80: 28/80 = 7/20 = 35%.",
+      "trap_tags": [
+        "wrong_base",
+        "added_percents"
+      ],
+      "wrong_choice_rationales": {
+        "A": "Subtracts 8 from 20.",
+        "B": "Only restores the original value.",
+        "C": "Adds 20 and 8.",
+        "E": "Gives the multiplier as a percent, not the increase."
+      },
+      "variant_seed": {
+        "variables": "fall = 20; net = +8."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_drill"
+    },
+    {
+      "id": "generated-percent-020",
+      "topic": "Percentages",
+      "subskill": "percent.successive_change",
+      "difficulty": "hard",
+      "time_target_sec": 120,
+      "stem": "An investment increased in value by x percent and then decreased by x percent. If the net result was a 4 percent decrease, what is x?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "2"
+        },
+        {
+          "label": "B",
+          "text": "4"
+        },
+        {
+          "label": "C",
+          "text": "8"
+        },
+        {
+          "label": "D",
+          "text": "20"
+        },
+        {
+          "label": "E",
+          "text": "40"
+        }
+      ],
+      "answer": "D",
+      "explanation": "(1 + x/100)(1 - x/100) = 1 - x²/10,000 = 0.96.\nx²/10,000 = 0.04, so x² = 400 and x = 20.\nCheck: 100 → 120 → 96.",
+      "trap_tags": [
+        "same_percent_reversal",
+        "added_percents"
+      ],
+      "wrong_choice_rationales": {
+        "A": "Halves the net decrease.",
+        "B": "Assumes x equals the net change.",
+        "C": "Doubles the net decrease.",
+        "E": "Adds the two changes of 20 as a total swing."
+      },
+      "variant_seed": {
+        "variables": "net loss = x²/100; keep net loss a perfect-square case (1, 4, 9, 16)."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_drill"
+    },
+    {
+      "id": "generated-percent-021",
+      "topic": "Percentages",
+      "subskill": "percent.constant_product",
+      "difficulty": "easy",
+      "time_target_sec": 60,
+      "stem": "The price of sugar increases by 25 percent. By what percent must a family reduce consumption so that its spending on sugar is unchanged?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "20%"
+        },
+        {
+          "label": "B",
+          "text": "25%"
+        },
+        {
+          "label": "C",
+          "text": "33 1/3%"
+        },
+        {
+          "label": "D",
+          "text": "75%"
+        },
+        {
+          "label": "E",
+          "text": "80%"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Spending = price × quantity (constant).\nPrice up 1/4 → quantity down 1/(4+1) = 1/5 = 20%.\nBefore: 4 × 5 = 20 | After: 5 × 4 = 20.",
+      "trap_tags": [
+        "same_percent_reversal"
+      ],
+      "wrong_choice_rationales": {
+        "B": "Uses the same percent in reverse.",
+        "C": "Applies the rule for a decrease to an increase.",
+        "D": "Subtracts 25 from 100.",
+        "E": "Gives the remaining consumption, not the reduction."
+      },
+      "variant_seed": {
+        "variables": "increase = 1/4."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_warmup"
+    },
+    {
+      "id": "generated-percent-022",
+      "topic": "Percentages",
+      "subskill": "percent.constant_product",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "A driver covers a fixed distance at a speed 20 percent less than usual. By what percent is the travel time greater than usual?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "16 2/3%"
+        },
+        {
+          "label": "B",
+          "text": "20%"
+        },
+        {
+          "label": "C",
+          "text": "25%"
+        },
+        {
+          "label": "D",
+          "text": "80%"
+        },
+        {
+          "label": "E",
+          "text": "125%"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Distance = speed × time (constant).\nSpeed down 1/5 → time up 1/(5-1) = 1/4 = 25%.\nBefore: 5 × 4 = 20 | After: 4 × 5 = 20.",
+      "trap_tags": [
+        "same_percent_reversal",
+        "percent_of_vs_percent_greater"
+      ],
+      "wrong_choice_rationales": {
+        "A": "Applies 1/(y+1) to a decrease.",
+        "B": "Assumes time changes by the same percent.",
+        "D": "Gives the new speed as a percent of the old.",
+        "E": "Gives the new time as a percent of the old."
+      },
+      "variant_seed": {
+        "variables": "speed decrease = 1/5."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_drill"
+    },
+    {
+      "id": "generated-percent-023",
+      "topic": "Percentages",
+      "subskill": "percent.constant_product",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "Asha's income is 37.5 percent less than Ben's income. Ben's income is what percent greater than Asha's?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "27 3/11%"
+        },
+        {
+          "label": "B",
+          "text": "37.5%"
+        },
+        {
+          "label": "C",
+          "text": "60%"
+        },
+        {
+          "label": "D",
+          "text": "62.5%"
+        },
+        {
+          "label": "E",
+          "text": "160%"
+        }
+      ],
+      "answer": "C",
+      "explanation": "37.5% = 3/8, so Asha : Ben = 5 : 8.\nBase is now Asha: (8-5)/5 = 3/5 = 60%.",
+      "trap_tags": [
+        "wrong_base",
+        "same_percent_reversal",
+        "income_comparison"
+      ],
+      "wrong_choice_rationales": {
+        "A": "Applies 3/(8+3), the rule for the opposite direction.",
+        "B": "Assumes the percent is the same both ways.",
+        "D": "Gives Asha's income as a percent of Ben's.",
+        "E": "Gives Ben's income as a percent of Asha's."
+      },
+      "variant_seed": {
+        "variables": "decrease = 3/8; reverse increase = 3/5."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_drill"
+    },
+    {
+      "id": "generated-percent-024",
+      "topic": "Percentages",
+      "subskill": "percent.constant_product",
+      "difficulty": "hard",
+      "time_target_sec": 120,
+      "stem": "After the price of rice falls by 20 percent, $200 buys 5 more kilograms than before. What is the new price per kilogram?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "$6.40"
+        },
+        {
+          "label": "B",
+          "text": "$8.00"
+        },
+        {
+          "label": "C",
+          "text": "$10.00"
+        },
+        {
+          "label": "D",
+          "text": "$12.00"
+        },
+        {
+          "label": "E",
+          "text": "$25.00"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Price down 1/5 → quantity up 1/(5-1) = 1/4.\nSo 5 kg is 1/4 of the old quantity: old = 20 kg, new = 25 kg.\nNew price = 200/25 = $8.",
+      "trap_tags": [
+        "stopped_early",
+        "old_new_confusion"
+      ],
+      "wrong_choice_rationales": {
+        "A": "Applies the 20% reduction a second time.",
+        "C": "Gives the original price.",
+        "D": "Increases the original price by 20%.",
+        "E": "Gives the new quantity in kilograms."
+      },
+      "variant_seed": {
+        "variables": "spend 200; price fall 20; extra 5 kg."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_drill"
+    },
+    {
+      "id": "generated-percent-025",
+      "topic": "Percentages",
+      "subskill": "percent.constant_product",
+      "difficulty": "hard",
+      "time_target_sec": 120,
+      "stem": "A store raised the price of an item by 20 percent, and revenue from the item increased by 8 percent. By what percent did the number of units sold decrease?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "6 2/3%"
+        },
+        {
+          "label": "B",
+          "text": "8%"
+        },
+        {
+          "label": "C",
+          "text": "10%"
+        },
+        {
+          "label": "D",
+          "text": "12%"
+        },
+        {
+          "label": "E",
+          "text": "16 2/3%"
+        }
+      ],
+      "answer": "C",
+      "explanation": "          Price  Units  Revenue\nBefore     10     10      100\nAfter      12      9      108\nUnits after = 108/12 = 9, a 10% decrease.",
+      "trap_tags": [
+        "subtracted_percents",
+        "constant_product_misapplied"
+      ],
+      "wrong_choice_rationales": {
+        "A": "Divides the 8% revenue increase by 120.",
+        "B": "Uses the revenue change.",
+        "D": "Subtracts 8 from 20.",
+        "E": "Assumes revenue stayed constant."
+      },
+      "variant_seed": {
+        "variables": "price +20; revenue +8; units = 1.08/1.2."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_drill"
+    },
+    {
+      "id": "generated-percent-026",
+      "topic": "Percentages",
+      "subskill": "percent.tax",
+      "difficulty": "easy",
+      "time_target_sec": 60,
+      "stem": "An item is priced at $80 before a 7.5 percent sales tax. What is the total price including tax?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "$6.00"
+        },
+        {
+          "label": "B",
+          "text": "$60.00"
+        },
+        {
+          "label": "C",
+          "text": "$74.00"
+        },
+        {
+          "label": "D",
+          "text": "$80.60"
+        },
+        {
+          "label": "E",
+          "text": "$86.00"
+        }
+      ],
+      "answer": "E",
+      "explanation": "7.5 per 100 on $80: 10% is 8 and 2.5% is 2, so 7.5% = 6.\nTotal = 80 + 6 = $86.",
+      "trap_tags": [
+        "stopped_early",
+        "decimal_conversion"
+      ],
+      "wrong_choice_rationales": {
+        "A": "Gives only the tax.",
+        "B": "Reads 7.5% as 0.75.",
+        "C": "Subtracts the tax.",
+        "D": "Takes 7.5% of $8 instead of $80."
+      },
+      "variant_seed": {
+        "variables": "price 80; tax 7.5."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_warmup"
+    },
+    {
+      "id": "generated-percent-027",
+      "topic": "Percentages",
+      "subskill": "percent.commission",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "A salesperson earns a 5 percent commission on the first $10,000 of sales and 8 percent on sales above $10,000. If her total commission was $1,300, what were her total sales?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "$10,000"
+        },
+        {
+          "label": "B",
+          "text": "$16,250"
+        },
+        {
+          "label": "C",
+          "text": "$20,000"
+        },
+        {
+          "label": "D",
+          "text": "$26,000"
+        },
+        {
+          "label": "E",
+          "text": "$26,250"
+        }
+      ],
+      "answer": "C",
+      "explanation": "First tier: 5% of 10,000 = 500.\nRemaining commission: 800, which is 8% of the excess, so excess = 10,000.\nTotal = $20,000.",
+      "trap_tags": [
+        "tiered_rate",
+        "stopped_early"
+      ],
+      "wrong_choice_rationales": {
+        "A": "Gives only the sales above the threshold.",
+        "B": "Applies 8% to all sales.",
+        "D": "Applies 5% to all sales.",
+        "E": "Applies 8% to all sales and then adds $10,000."
+      },
+      "variant_seed": {
+        "variables": "tiers 5 and 8; threshold 10,000; commission 1,300."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_drill"
+    },
+    {
+      "id": "generated-percent-028",
+      "topic": "Percentages",
+      "subskill": "percent.markup",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "A retailer marks an item 50 percent above cost and then sells it at a 20 percent discount for $96. What was the cost?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "$64.00"
+        },
+        {
+          "label": "B",
+          "text": "$76.80"
+        },
+        {
+          "label": "C",
+          "text": "$80.00"
+        },
+        {
+          "label": "D",
+          "text": "$120.00"
+        },
+        {
+          "label": "E",
+          "text": "$124.80"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Cost 100 → marked 150 → sold 120.\nSelling price is 6/5 of cost: cost = 96 × 5/6 = $80.",
+      "trap_tags": [
+        "added_percents",
+        "wrong_base"
+      ],
+      "wrong_choice_rationales": {
+        "A": "Reverses the markup but ignores the discount.",
+        "B": "Takes 20% off the selling price.",
+        "D": "Gives the marked price.",
+        "E": "Increases $96 by the net 30% from adding percents."
+      },
+      "variant_seed": {
+        "variables": "markup 50; discount 20; price 96."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_drill"
+    },
+    {
+      "id": "generated-percent-029",
+      "topic": "Percentages",
+      "subskill": "percent.discount",
+      "difficulty": "hard",
+      "time_target_sec": 120,
+      "stem": "A television was discounted 10 percent, and an 8 percent tax was then applied to the discounted price. If the total paid was $486, what was the price before the discount?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "$437.40"
+        },
+        {
+          "label": "B",
+          "text": "$450.00"
+        },
+        {
+          "label": "C",
+          "text": "$495.00"
+        },
+        {
+          "label": "D",
+          "text": "$500.00"
+        },
+        {
+          "label": "E",
+          "text": "$540.00"
+        }
+      ],
+      "answer": "D",
+      "explanation": "Before tax: 486 ÷ 1.08 = 450.\n450 is 90% = 9/10 of the original, so original = 450 × 10/9 = 500.",
+      "trap_tags": [
+        "same_percent_reversal",
+        "stopped_early"
+      ],
+      "wrong_choice_rationales": {
+        "A": "Takes 10% off the amount paid.",
+        "B": "Removes the tax but stops before reversing the discount.",
+        "C": "Reverses the discount by adding 10%.",
+        "E": "Reverses the discount but ignores the tax."
+      },
+      "variant_seed": {
+        "variables": "discount 10; tax 8; paid 486."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_drill"
+    },
+    {
+      "id": "generated-percent-039",
+      "topic": "Percentages",
+      "subskill": "percent.weighted_group",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "In a class, 40 percent of the students are women. If 75 percent of the women and 50 percent of the men passed a test, what percent of the class passed?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "30%"
+        },
+        {
+          "label": "B",
+          "text": "60%"
+        },
+        {
+          "label": "C",
+          "text": "62.5%"
+        },
+        {
+          "label": "D",
+          "text": "65%"
+        },
+        {
+          "label": "E",
+          "text": "125%"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Per 100 students: 40 women, 60 men.\nPassed: 3/4 × 40 = 30 and 1/2 × 60 = 30.\nTotal = 60 per 100 = 60%.",
+      "trap_tags": [
+        "simple_average",
+        "swapped_weights"
+      ],
+      "wrong_choice_rationales": {
+        "A": "Counts only the women or only the men who passed.",
+        "C": "Takes a simple average of 75 and 50.",
+        "D": "Swaps the group weights.",
+        "E": "Adds the two pass rates."
+      },
+      "variant_seed": {
+        "variables": "share 40; rates 75 and 50."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_drill"
+    },
+    {
+      "id": "generated-percent-040",
+      "topic": "Percentages",
+      "subskill": "percent.weighted_group",
+      "difficulty": "medium",
+      "time_target_sec": 90,
+      "stem": "The salaries in Department A were raised 5 percent, and those in Department B were raised 10 percent. If total salaries for the two departments rose 7 percent, Department A accounted for what percent of the original total?",
+      "choices": [
+        {
+          "label": "A",
+          "text": "20%"
+        },
+        {
+          "label": "B",
+          "text": "33 1/3%"
+        },
+        {
+          "label": "C",
+          "text": "40%"
+        },
+        {
+          "label": "D",
+          "text": "50%"
+        },
+        {
+          "label": "E",
+          "text": "60%"
+        }
+      ],
+      "answer": "E",
+      "explanation": "Distances from 7%: A is 2 points away, B is 3 points away.\nWeights are inverse: A : B = 3 : 2.\nA = 3/5 = 60%.",
+      "trap_tags": [
+        "ratio_reversal",
+        "simple_average"
+      ],
+      "wrong_choice_rationales": {
+        "A": "Divides the 2-point gap by 10.",
+        "B": "Uses the ratio of the raises, 5 to 10.",
+        "C": "Reverses the weights and finds Department B.",
+        "D": "Assumes the departments are equal."
+      },
+      "variant_seed": {
+        "variables": "rates 5 and 10; combined 7."
+      },
+      "source": "Generated",
+      "format": "problem_solving",
+      "pool": "generated_drill"
+    }
+  ]
+}

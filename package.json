@@ -1,0 +1,6 @@
+{
+  "scripts": {
+    "build": "mkdir -p dist/assets dist/content/percentages && cp drill.html dist/drill.html && cp drill.html dist/index.html && cp drill-percentages.css drill-percentages.js manifest.webmanifest sw.js .nojekyll dist/ && cp assets/icon.svg dist/assets/ && cp content/percentages/percentages_bank.js content/percentages/percentages_bank.json dist/content/percentages/",
+    "start": "python3 -m http.server 5173 --bind 0.0.0.0"
+  }
+}
